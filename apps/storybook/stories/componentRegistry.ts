@@ -164,7 +164,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     ],
     tokens: [
       { name: '--ui-color-surface', kind: 'color', role: 'Input background fill' },
-      { name: '--ui-color-border-strong', kind: 'color', role: 'Interactive input border' },
+      { name: '--ui-color-border-input', kind: 'color', role: 'Input, checkbox and switch outline (3:1 on every surface)' },
+      { name: '--ui-color-focus-halo', kind: 'color', role: 'Soft halo around the focused field' },
       { name: '--ui-color-accent', kind: 'color', role: 'Checked state & slider track fill' },
       { name: '--ui-color-danger-text', kind: 'color', role: 'Inline validation error text & border' },
       { name: '--ui-radius-md', kind: 'radius', role: 'Input & control corner radius' },
@@ -254,7 +255,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     ],
     tokens: [
       { name: '--ui-color-surface', kind: 'color', role: 'Digit cell fill' },
-      { name: '--ui-color-border-strong', kind: 'color', role: 'Cell outline' },
+      { name: '--ui-color-border-input', kind: 'color', role: 'Cell outline' },
       { name: '--ui-color-focus-ring', kind: 'color', role: 'Active digit focus ring' },
       { name: '--ui-radius-md', kind: 'radius', role: 'Cell corner radius' },
     ],
@@ -350,15 +351,15 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.1',
     sourcePath: 'packages/ui/src/data/index.tsx',
     cssPath: 'packages/ui/src/data/data.css',
-    imports: ['Table', 'Card', 'Badge', 'Tag', 'Avatar', 'Accordion', 'EmptyState'],
-    summary: 'Core data presentation primitives: sortable Table, multi-surface Card, semantic Badges, removable Tags, Avatars and Accordion.',
+    imports: ['Table', 'Card', 'Badge', 'Tag', 'Avatar', 'AvatarGroup', 'Accordion', 'EmptyState'],
+    summary: 'Core data presentation primitives: sortable Table, multi-surface Card, semantic Badges, removable Tags, name-coloured Avatars, AvatarGroup and Accordion.',
     aria: 'Semantic tables · aria-expanded',
     keyboard: [
       { keys: ['↑', '↓'], action: 'Move between Accordion triggers' },
       { keys: ['Enter', 'Space'], action: 'Expand/collapse Accordion item or trigger interactive Table row' },
     ],
     tokens: [
-      { name: '--ui-color-surface', kind: 'color', role: 'Default card & table surface' },
+      { name: '--ui-color-surface-raised', kind: 'color', role: 'Card & table surface (one step lighter than the page in dark mode)' },
       { name: '--ui-card-radius', kind: 'radius', role: 'Card corner radius override (defaults to --ui-radius-lg)' },
       { name: '--ui-color-border', kind: 'color', role: 'Card & row borders' },
       { name: '--ui-shadow-md', kind: 'shadow', role: 'Elevated card shadow' },
@@ -467,7 +468,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     sourcePath: 'packages/ui/src/feedback/index.tsx',
     cssPath: 'packages/ui/src/feedback/feedback.css',
     imports: ['Alert', 'Toaster', 'toast', 'Progress', 'Spinner', 'Skeleton'],
-    summary: 'Inline Alerts, imperative toast notifications (including toast.promise), Progress bars, Spinners and Skeletons.',
+    summary: 'Inline Alerts (soft, outline and accent variants), imperative toast notifications (including toast.promise), Progress bars, Spinners and Skeletons.',
     aria: 'ARIA live regions · progressbar',
     tokens: [
       { name: '--ui-color-info-subtle', kind: 'color', role: 'Info alert background' },

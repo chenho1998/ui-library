@@ -71,7 +71,7 @@ export const Dashboard: Story = {
             </Button>
           </header>
           <Stack gap={6} style={{ padding: 28 }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16 }}>
+            <Grid minChildWidth="180px" gap={4} stretch>
               <Card variant="outline">
                 <Stat label="Monthly revenue" value="RM 14,504" change={12.4} changeLabel="vs October" icon={<ChartIcon size="sm" />} />
               </Card>
@@ -84,8 +84,8 @@ export const Dashboard: Story = {
               <Card variant="outline">
                 <Stat label="Uptime SLA" value="99.98%" change={0.1} changeLabel="30-day avg" icon={<CheckIcon size="sm" />} />
               </Card>
-            </div>
-            <Grid minChildWidth="320px" gap={4}>
+            </Grid>
+            <Grid minChildWidth="320px" gap={4} stretch>
               <Card variant="outline">
                 <Card.Header>
                   <Card.Title level={2}>Workspace onboarding</Card.Title>

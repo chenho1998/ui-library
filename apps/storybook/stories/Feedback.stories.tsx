@@ -14,11 +14,13 @@ export const Alerts: Story = {
   render: () => (
     <DemoFrame
       title="Inline alerts"
-      description="Contextual section feedback in four semantic tones, with optional actions and dismiss."
-      badge="4 tones"
+      description="Contextual section feedback in four semantic tones and three variants: soft (default), outline and accent."
+      badge="4 tones · 3 variants"
       maxWidth={760}
       code={`<Alert tone="info" title="Scheduled maintenance">Read-only on Sunday 02:00–03:00.</Alert>
-<Alert tone="warning" title="Trial ends in 3 days" actions={<Button size="sm">Upgrade</Button>} onDismiss={() => {}} />`}
+<Alert tone="warning" title="Trial ends in 3 days" actions={<Button size="sm">Upgrade</Button>} onDismiss={() => {}} />
+<Alert tone="success" variant="outline" title="Backup complete" />
+<Alert tone="danger" variant="accent" title="Payment failed" />`}
     >
       <Stack gap={3}>
         <Alert tone="info" title="Scheduled maintenance">The dashboard will be read-only on Sunday 02:00–03:00.</Alert>
@@ -27,6 +29,8 @@ export const Alerts: Story = {
           Upgrade to keep your projects and history.
         </Alert>
         <Alert tone="danger" title="Couldn't save changes">Check your connection and try again.</Alert>
+        <Alert tone="success" variant="outline" title="Backup complete">variant=&quot;outline&quot; draws a tone border on the surface.</Alert>
+        <Alert tone="danger" variant="accent" title="Payment failed">variant=&quot;accent&quot; adds a bar on the starting edge.</Alert>
       </Stack>
     </DemoFrame>
   ),

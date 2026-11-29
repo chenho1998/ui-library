@@ -358,7 +358,7 @@ export function IntroLanding() {
           <Stack gap={4}>
             <Stack direction="row" gap={2} align="center" wrap>
               <Badge tone="accent" variant="subtle">v0.3</Badge>
-              <Badge tone="neutral" variant="outline">50 Components</Badge>
+              <Badge tone="neutral" variant="outline">51 Components</Badge>
               <Badge tone="neutral" variant="outline">40 Icons</Badge>
               <Badge tone="success" variant="subtle">114 Tests · WCAG AA</Badge>
             </Stack>

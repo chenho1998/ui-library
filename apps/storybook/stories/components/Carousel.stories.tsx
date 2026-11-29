@@ -52,7 +52,7 @@ const items = [
     tag: 'Accessibility',
     metric: '114 automated tests',
     title: 'Keyboard and screen-reader ready',
-    body: 'WAI-ARIA patterns, focus management and automated axe checks across all 50 production components.',
+    body: 'WAI-ARIA patterns, focus management and automated axe checks across all 51 production components.',
     icon: <CheckIcon size="sm" />,
   },
   {
