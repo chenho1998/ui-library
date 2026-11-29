@@ -116,8 +116,12 @@
 .ui-color__hex-row {
   display: flex; align-items: center; gap: var(--ui-space-2);
   padding: 0 var(--ui-space-2); height: var(--ui-control-sm);
-  border: 1px solid var(--ui-color-border-strong); border-radius: var(--ui-radius-md); background: var(--ui-color-surface);
+  border: 1px solid var(--ui-color-border-input); border-radius: var(--ui-radius-md); background: var(--ui-color-surface);
+  box-shadow: var(--ui-shadow-xs);
 }
+/* The row draws the field focus ring, like TextField, so the inner input drops the global outline */
+.ui-color__hex-row:focus-within { border-color: var(--ui-color-accent); box-shadow: 0 0 0 1px var(--ui-color-accent), 0 0 0 calc(1px + var(--ui-focus-halo-width)) var(--ui-color-focus-halo); }
+.ui-color__hex:focus-visible { outline: none; }
 .ui-color__hex {
   flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
   color: var(--ui-color-text-primary); font-family: var(--ui-font-mono); font-size: var(--ui-text-sm);
@@ -129,7 +133,7 @@
   border: 1px solid color-mix(in srgb, var(--ui-color-text-primary) 20%, transparent);
   color: #fff; cursor: pointer; padding: 0;
 }
-.ui-color__swatch[data-active] { outline: 2px solid var(--ui-color-focus-ring); outline-offset: 2px; }
+.ui-color__swatch[data-active] { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: var(--ui-focus-ring-offset); }
 
 /* Resizable */
 .ui-resizable { display: flex; width: 100%; height: 100%; min-width: 0; min-height: 0; }

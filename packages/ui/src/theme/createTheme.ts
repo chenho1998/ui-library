@@ -19,6 +19,11 @@ export interface ThemeOptions {
   components?: Scale;
   /** Opt-in component style shipped in styles.css, e.g. `'anime'`. Default: the standard style. */
   style?: string;
+  /**
+   * Density: multiplies spacing, control heights, icon sizes and type. `0.9` gives 36 px default controls,
+   * `1.1` gives 44 px. Use 0.9–1.1. Default `1` (unchanged). Explicit `tokens.space` overrides are not scaled.
+   */
+  scaling?: number;
 }
 
 export interface Theme {
@@ -28,6 +33,8 @@ export interface Theme {
   schemes: { light: Record<string, string>; dark: Record<string, string> };
   /** Component style name, set on the theme root as `data-ui-style`. */
   style?: string;
+  /** Density multiplier, set on the theme root as `data-ui-scaling` and `--ui-scaling`. */
+  scaling?: number;
 }
 
 const v = (name: string) => `--ui-${name}`;
@@ -58,8 +65,12 @@ export function createTheme(options: ThemeOptions = {}): Theme {
 
   const scheme = (map?: Scale) =>
     Object.fromEntries(Object.entries(map ?? {}).map(([k, val]) => [v(`color-${k}`), val]));
+  const { scaling } = options;
+  if (scaling !== undefined && Number.isFinite(scaling) && scaling > 0 && scaling !== 1) vars[v('scaling')] = String(scaling);
+
   const theme: Theme = { vars, schemes: { light: scheme(options.colors?.light), dark: scheme(options.colors?.dark) } };
   if (options.style) theme.style = options.style;
+  if (vars[v('scaling')]) theme.scaling = scaling;
   return theme;
 }
 

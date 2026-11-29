@@ -15,7 +15,7 @@
   border-radius: var(--ui-radius-sm);
 }
 .ui-tabs__trigger:hover { color: var(--ui-color-text-primary); }
-.ui-tabs__trigger:focus-visible { outline: 2px solid var(--ui-color-focus-ring); outline-offset: 2px; }
+.ui-tabs__trigger:focus-visible { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: var(--ui-focus-ring-offset); }
 .ui-tabs__trigger:disabled { color: var(--ui-color-text-disabled); cursor: not-allowed; }
 .ui-tabs[data-variant='line'] .ui-tabs__trigger[data-state='active'] { color: var(--ui-color-text-primary); }
 .ui-tabs[data-variant='line'] .ui-tabs__trigger[data-state='active']::after {
@@ -24,7 +24,7 @@
 }
 .ui-tabs[data-variant='pill'] .ui-tabs__trigger { height: calc(var(--ui-control-md) - 8px); padding-inline: var(--ui-space-3); }
 .ui-tabs[data-variant='pill'] .ui-tabs__trigger[data-state='active'] { background: var(--ui-color-surface); color: var(--ui-color-text-primary); box-shadow: var(--ui-shadow-sm); }
-.ui-tabs__content:focus-visible { outline: 2px solid var(--ui-color-focus-ring); outline-offset: 2px; border-radius: var(--ui-radius-sm); }
+.ui-tabs__content:focus-visible { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: var(--ui-focus-ring-offset); border-radius: var(--ui-radius-sm); }
 
 /* Breadcrumbs */
 .ui-breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-1); list-style: none; margin: 0; padding: 0; font-size: var(--ui-text-sm); line-height: var(--ui-leading-sm); }

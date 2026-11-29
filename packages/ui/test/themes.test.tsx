@@ -17,6 +17,7 @@ const PAIRS: Array<[string, string, number]> = [
   ['accent-text', 'bg', 4.5], ['danger-text', 'danger-subtle', 4.5], ['success-text', 'success-subtle', 4.5],
   ['warning-text', 'warning-subtle', 4.5], ['info-text', 'info-subtle', 4.5], ['border-strong', 'bg', 3],
   ['focus-ring', 'bg', 3], ['danger', 'bg', 3], ['text-on-accent', 'danger', 4.5],
+  ['border-input', 'bg', 3], ['border-input', 'surface', 3],
 ];
 
 /** The semantic colours a theme ends up with: defaults, its brand palette, then its own overrides. */
