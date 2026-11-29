@@ -65,6 +65,8 @@ export interface Locale {
   colorHex?: string;
   /** Resizable split handle. */
   resizePanel?: string;
+  /** AvatarGroup: read for the "+N" avatar, e.g. "3 more". */
+  moreItems?: (count: number) => string;
 }
 
 export const defaultLocale: Locale = {
@@ -222,7 +224,15 @@ export const ThemeProvider = /* @__PURE__ */ React.forwardRef<HTMLDivElement, Th
 
   return (
     <ThemeContext.Provider value={value}>
-      <div ref={ref} data-theme={colorScheme} data-ui-style={theme?.style} className={cx('ui-theme', className)} style={themeStyle} {...rest}>
+      <div
+        ref={ref}
+        data-theme={colorScheme}
+        data-ui-style={theme?.style}
+        data-ui-scaling={theme?.scaling}
+        className={cx('ui-theme', className)}
+        style={themeStyle}
+        {...rest}
+      >
         {children}
         <div ref={setPortalContainer} data-ui-portal-root="" />
       </div>

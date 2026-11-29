@@ -17,6 +17,8 @@ const toneIcon: Record<StatusTone, React.ReactNode> = {
 export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Default `'info'`. */
   tone?: StatusTone;
+  /** `soft` (default) tints the background, `outline` draws a tone border, `accent` adds a bar on the starting edge. */
+  variant?: 'soft' | 'outline' | 'accent';
   title?: React.ReactNode;
   /** Replace the tone's default icon, or pass `null` for none. */
   icon?: React.ReactNode;
@@ -30,12 +32,12 @@ export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
 
 /** A persistent message about the state of a page or section. */
 export const Alert = /* @__PURE__ */ React.forwardRef<HTMLDivElement, AlertProps>(function Alert(
-  { tone = 'info', title, icon, actions, onDismiss, live, className, children, ...rest },
+  { tone = 'info', variant = 'soft', title, icon, actions, onDismiss, live, className, children, ...rest },
   ref,
 ) {
   const locale = useLocaleOverrides();
   return (
-    <div ref={ref} role={live ? 'alert' : undefined} className={cx('ui-alert', className)} data-tone={tone} {...rest}>
+    <div ref={ref} role={live ? 'alert' : undefined} className={cx('ui-alert', className)} data-tone={tone} data-variant={variant} {...rest}>
       {icon === null ? null : <span className="ui-alert__icon">{icon ?? toneIcon[tone]}</span>}
       <div className="ui-alert__body">
         {title ? <p className="ui-alert__title">{title}</p> : null}

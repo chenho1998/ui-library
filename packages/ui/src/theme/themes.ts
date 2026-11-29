@@ -61,7 +61,7 @@ export const pixelTheme = /* @__PURE__ */ createTheme({
     'style-backdrop-size': '4px 4px',
   },
   colors: {
-    light: { bg: '#f4f1e6', 'text-secondary': '#5f646b', 'style-ink': '#1d1b33', 'style-shadow': '#1d1b33' },
+    light: { bg: '#f4f1e6', 'text-secondary': '#5f646b', 'border-input': '#828890', 'style-ink': '#1d1b33', 'style-shadow': '#1d1b33' },
     dark: {
       bg: '#0f1020', surface: '#191a30', 'surface-subtle': '#21233d', 'surface-muted': '#2a2d4a', border: '#3a3d5e',
       'style-ink': '#e6e8ff', 'style-shadow': '#3d5afe',
@@ -124,7 +124,7 @@ export const sketchTheme = /* @__PURE__ */ createTheme({
   colors: {
     light: { bg: '#fdfbf3', 'style-ink': '#33302b', 'style-shadow': 'rgb(51 48 43 / 28%)' },
     dark: {
-      bg: '#141e19', surface: '#1b2821', 'surface-subtle': '#213128', 'surface-muted': '#293b31', border: '#384e42',
+      bg: '#141e19', surface: '#1b2821', 'surface-subtle': '#213128', 'surface-muted': '#293b31', border: '#384e42', 'border-input': '#6b7a72',
       'border-strong': '#6a8275', 'style-ink': '#efeadb', 'style-shadow': 'rgb(0 0 0 / 45%)',
     },
   },
@@ -152,7 +152,7 @@ export const neonTheme = /* @__PURE__ */ createTheme({
     'style-page-size': '40px 40px',
   },
   colors: {
-    light: { bg: '#f8f4ff', 'style-ink': '#9b1fb8', 'style-shadow': 'rgb(0 190 220 / 55%)' },
+    light: { bg: '#f8f4ff', 'border-input': '#828890', 'style-ink': '#9b1fb8', 'style-shadow': 'rgb(0 190 220 / 55%)' },
     dark: {
       bg: '#0c0420', surface: '#150a33', 'surface-subtle': '#1d0f44', 'surface-muted': '#271556', border: '#3a2172',
       'style-ink': '#2de2e6', 'style-shadow': 'rgb(255 47 214 / 70%)',

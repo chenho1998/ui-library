@@ -19,7 +19,7 @@
 }
 .ui-segmented__item:hover:not(:disabled) { color: var(--ui-color-text-primary); }
 .ui-segmented__item[data-state='on'] { background: var(--ui-color-surface); color: var(--ui-color-text-primary); box-shadow: var(--ui-shadow-sm); }
-.ui-segmented__item:focus-visible { outline: 2px solid var(--ui-color-focus-ring); outline-offset: 1px; }
+.ui-segmented__item:focus-visible { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: 1px; }
 .ui-segmented__item:disabled { color: var(--ui-color-text-disabled); cursor: not-allowed; }
 .ui-segmented__icon { display: inline-flex; }
 
@@ -27,14 +27,15 @@
 .ui-pin { display: flex; gap: var(--ui-space-2); }
 .ui-pin__box {
   width: 44px; height: 52px; padding: 0;
-  border: var(--ui-border-thin) solid var(--ui-color-border-strong); border-radius: var(--ui-radius-md);
-  background: var(--ui-color-surface); color: var(--ui-color-text-primary);
+  border: var(--ui-border-thin) solid var(--ui-color-border-input); border-radius: var(--ui-radius-md);
+  background: var(--ui-color-surface); color: var(--ui-color-text-primary); box-shadow: var(--ui-shadow-xs);
   font: inherit; font-size: var(--ui-text-xl); font-weight: var(--ui-font-weight-semibold); font-variant-numeric: tabular-nums; text-align: center;
   caret-color: var(--ui-color-accent);
 }
-.ui-pin__box:focus { outline: none; border-color: var(--ui-color-accent); box-shadow: 0 0 0 1px var(--ui-color-accent); }
+.ui-pin__box:focus { outline: none; border-color: var(--ui-color-accent); box-shadow: 0 0 0 1px var(--ui-color-accent), 0 0 0 calc(1px + var(--ui-focus-halo-width)) var(--ui-color-focus-halo); }
 .ui-pin__box[aria-invalid='true'] { border-color: var(--ui-color-danger); }
-.ui-pin__box:disabled { background: var(--ui-color-surface-subtle); color: var(--ui-color-text-disabled); }
+.ui-pin__box[aria-invalid='true']:focus { box-shadow: 0 0 0 1px var(--ui-color-danger), 0 0 0 calc(1px + var(--ui-focus-halo-width)) color-mix(in srgb, var(--ui-color-danger) 25%, transparent); }
+.ui-pin__box:disabled { background: var(--ui-color-surface-subtle); color: var(--ui-color-text-disabled); box-shadow: none; }
 
 /* FileUpload */
 .ui-upload { display: grid; gap: var(--ui-space-2); }
@@ -53,7 +54,7 @@
   padding: 0; border: 0; background: none; color: var(--ui-color-accent-text);
   font: inherit; font-weight: var(--ui-font-weight-semibold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
-.ui-upload__browse:focus-visible { outline: 2px solid var(--ui-color-focus-ring); outline-offset: 2px; border-radius: 2px; }
+.ui-upload__browse:focus-visible { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: var(--ui-focus-ring-offset); border-radius: 2px; }
 .ui-upload__list { display: grid; gap: var(--ui-space-1); margin: 0; padding: 0; list-style: none; }
 .ui-upload__file {
   display: flex; align-items: center; gap: var(--ui-space-2); padding: var(--ui-space-2) var(--ui-space-3);
@@ -83,7 +84,7 @@
 .ui-rating__stars:hover .ui-rating__option .ui-rating__star { fill: currentcolor; }
 .ui-rating__option:hover ~ .ui-rating__option { color: var(--ui-color-border-strong) !important; }
 .ui-rating__option:hover ~ .ui-rating__option .ui-rating__star { fill: none !important; }
-.ui-rating__option:has(:focus-visible) { outline: 2px solid var(--ui-color-focus-ring); outline-offset: 1px; }
+.ui-rating__option:has(:focus-visible) { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: 1px; }
 .ui-rating:disabled .ui-rating__option { cursor: not-allowed; opacity: 0.5; }
 .ui-rating[data-readonly] .ui-rating__stars { color: var(--ui-color-border-strong); }
 
@@ -93,7 +94,7 @@
   width: 64px; max-height: 224px; overflow-y: auto; margin: 0; padding: 2px; list-style: none;
   border-radius: var(--ui-radius-sm); scrollbar-width: thin;
 }
-.ui-time__column:focus-visible { outline: 2px solid var(--ui-color-focus-ring); outline-offset: 0; }
+.ui-time__column:focus-visible { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: 0; }
 .ui-time__option {
   padding: var(--ui-space-1) 0; border-radius: var(--ui-radius-sm);
   font-size: var(--ui-text-sm); font-variant-numeric: tabular-nums; text-align: center; cursor: pointer;

@@ -16,14 +16,17 @@
   display: flex;
   gap: var(--ui-space-3);
   padding: var(--ui-space-3) var(--ui-space-4);
-  border: 1px solid color-mix(in srgb, var(--_tone) 35%, transparent);
-  border-inline-start: 4px solid var(--_tone);
+  border: 1px solid transparent;
   border-radius: var(--ui-radius-md);
   background: var(--_tone-bg);
   color: var(--ui-color-text-primary);
   font-size: var(--ui-text-sm);
   line-height: var(--ui-leading-sm);
 }
+/* soft (default): tint only. outline: tone border on the surface. accent: tint plus a bar on the starting edge. */
+.ui-alert[data-variant='outline'] { background: var(--ui-color-surface-raised); border-color: color-mix(in srgb, var(--_tone) 55%, transparent); }
+/* The bar is 2px wider than the other edges, so the padding gives those 2px back and text lines up across variants */
+.ui-alert[data-variant='accent'] { border-inline-start: 3px solid var(--_tone); border-radius: var(--ui-radius-sm); padding-inline-start: calc(var(--ui-space-4) - 2px); }
 .ui-alert__icon { color: var(--_tone-text); display: flex; padding-top: 0; }
 .ui-alert__body { flex: 1; min-width: 0; display: grid; gap: var(--ui-space-1); }
 .ui-alert__title { margin: 0; font-weight: var(--ui-font-weight-semibold); color: var(--_tone-text); }
@@ -86,11 +89,11 @@
   pointer-events: auto;
   display: flex; gap: var(--ui-space-3); align-items: flex-start;
   padding: var(--ui-space-3) var(--ui-space-4);
-  background: var(--ui-color-surface);
+  background: var(--ui-color-surface-overlay);
   color: var(--ui-color-text-primary);
   border: 1px solid var(--ui-color-border);
   border-radius: var(--ui-radius-lg);
-  box-shadow: var(--ui-shadow-xl);
+  box-shadow: inset 0 1px 0 var(--ui-color-surface-highlight), var(--ui-shadow-xl);
   font-size: var(--ui-text-sm); line-height: var(--ui-leading-sm);
   animation: ui-slide-up var(--ui-duration-normal) var(--ui-easing-enter);
   touch-action: pan-y;
@@ -98,7 +101,7 @@
   transition: transform 200ms var(--ui-easing-standard), opacity 200ms var(--ui-easing-standard);
 }
 .ui-toast[data-swiping] { transition: none; cursor: grabbing; user-select: none; }
-.ui-toast:focus-visible { outline: 2px solid var(--ui-color-focus-ring); outline-offset: 2px; }
+.ui-toast:focus-visible { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: var(--ui-focus-ring-offset); }
 .ui-toast__icon { color: var(--_tone-text); display: flex; }
 .ui-toast__body { flex: 1; min-width: 0; }
 .ui-toast__title { margin: 0; font-weight: var(--ui-font-weight-semibold); }
