@@ -38,6 +38,12 @@ const themes: Array<{ name: string; tag: string; theme?: Theme; code: string }> 
   { name: 'Neon', tag: 'Expressive', theme: neonTheme, code: 'theme={neonTheme}' },
 ];
 
+const densities = [
+  { label: 'Compact', scaling: 0.9, note: '36 px controls' },
+  { label: 'Default', scaling: 1, note: '40 px controls' },
+  { label: 'Comfortable', scaling: 1.1, note: '44 px controls' },
+].map((d) => ({ ...d, theme: createTheme({ scaling: d.scaling }) }));
+
 function Sample({ name, tag, code }: { name: string; tag: string; code: string }) {
   return (
     <Card variant="outline" style={{ height: '100%' }}>
@@ -98,7 +104,7 @@ export const Gallery: Story = {
           <Stack gap={1}>
             <Heading level={1} size="xl">Themes gallery</Heading>
             <Text size="sm" tone="secondary">
-              Every theme restyles all 50 components from a single <code>ThemeProvider</code> prop. Switch the Scheme toolbar to compare light and dark modes.
+              Every theme restyles all 51 components from a single <code>ThemeProvider</code> prop. Switch the Scheme toolbar to compare light and dark modes.
             </Text>
           </Stack>
           <Stack direction="row" gap={2}>
@@ -127,6 +133,34 @@ export const Gallery: Story = {
             </ThemeProvider>
           ))}
         </div>
+        <section style={{ padding: '24px 28px 28px', borderBottom: '1px solid var(--ui-color-border)' }} aria-labelledby="density-heading">
+          <Stack gap={1} style={{ marginBottom: 16 }}>
+            <Heading level={2} size="lg" id="density-heading">Density</Heading>
+            <Text size="sm" tone="secondary">
+              <code>createTheme({'{'} scaling {'}'})</code> scales spacing, control heights, icons and type together. It works with any theme.
+            </Text>
+          </Stack>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
+            {densities.map(({ label, scaling, note, theme }) => (
+              <ThemeProvider key={label} theme={theme} colorScheme={scheme} style={{ background: 'transparent' }}>
+                <Card variant="outline">
+                  <Stack gap={3}>
+                    <Stack direction="row" justify="between" align="center" gap={2}>
+                      <Heading level={3} size="md">{label}</Heading>
+                      <Badge tone="neutral" size="sm">scaling: {scaling} · {note}</Badge>
+                    </Stack>
+                    <TextField label="Workspace" defaultValue="Acme Design" />
+                    <Switch label="Weekly digest" />
+                    <Stack direction="row" gap={2}>
+                      <Button size="md">Save</Button>
+                      <Button size="md" variant="outline" tone="neutral">Cancel</Button>
+                    </Stack>
+                  </Stack>
+                </Card>
+              </ThemeProvider>
+            ))}
+          </div>
+        </section>
       </div>
     );
   },

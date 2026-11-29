@@ -10,6 +10,21 @@ import { DocFooterNav, GuideHeader } from './DocsChrome';
   badge="v0.3.0"
 />
 
+## Upgrading to v0.4 (next release)
+
+v0.4 refreshes the default look. No props were removed; each visual change below can be switched back.
+
+| Change | Why | To keep the v0.3 look |
+| --- | --- | --- |
+| Inputs, checkboxes, switches and outline buttons use the new `--ui-color-border-input` (3:1, lighter than `border-strong`) with a faint shadow | Calmer forms while keeping WCAG 1.4.11 contrast on every surface | `createTheme({ colors: { light: { 'border-input': '#828890' }, dark: { 'border-input': '#58657f' } } })` |
+| Focused fields show the accent edge plus a soft halo (`--ui-color-focus-halo`, `--ui-focus-halo-width`) | One field focus style everywhere, closer to current libraries | `createTheme({ components: { 'focus-halo-width': '0px' } })` |
+| The switch's off state is a light track with an outline instead of a solid grey bar | Lighter than the on state, as in most libraries | — |
+| `Alert` defaults to `variant="soft"` (tint only) | One emphasis instead of three | `variant="accent"` for a bar on the starting edge, or `variant="outline"` |
+| `Avatar` initials are coloured from the name (`tone="auto"`) | Neighbours are easy to tell apart | `tone="accent"` |
+| In dark mode, cards, tables and overlays sit on `--ui-color-surface-raised` / `--ui-color-surface-overlay` with a faint light edge | Shadows barely show on dark pages | `createTheme({ colors: { dark: { 'surface-raised': '#10131c', 'surface-overlay': '#10131c' } } })` |
+
+New in v0.4: <a href="?path=/docs/data-display-tables-cards--docs" target="_top"><code>AvatarGroup</code></a>, `Grid stretch`, and `createTheme({ scaling })` for density (`0.9` gives 36 px controls, `1.1` gives 44 px; see the <a href="?path=/story/getting-started-themes--gallery" target="_top">Themes gallery</a>).
+
 ## Upgrading to v0.3
 
 ### 1. Node.js 22+ for local development & tooling
