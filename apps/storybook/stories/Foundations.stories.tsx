@@ -121,7 +121,7 @@ export const Explorer: Story = {
         </Stack>
 
         <Stack direction="row" gap={2} align="center" wrap>
-          <Badge tone="success" size="sm">30 contrast pairs verified</Badge>
+          <Badge tone="success" size="sm">44 contrast checks verified</Badge>
           <Badge tone="neutral" variant="outline" size="sm">Click any token to copy var(--ui-*)</Badge>
           <Text size="xs" tone="secondary">
             Switch the Scheme or Theme toolbar above to inspect live remapped values.
@@ -321,6 +321,33 @@ export const Explorer: Story = {
                       }}
                     />
                     <Text size="xs" style={{ fontFamily: 'var(--ui-font-mono)' }}>shadow-{k}</Text>
+                  </Card>
+                ))}
+              </Stack>
+            </Stack>
+
+            <Stack gap={3}>
+              <Heading level={3} size="md">Focus ring &amp; halo</Heading>
+              <Stack direction="row" gap={4} wrap>
+                {Object.entries(tokens.focus).map(([k, v]) => (
+                  <Card
+                    key={k}
+                    variant="outline"
+                    padding="sm"
+                    interactive
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => copyVar(`--ui-focus-${k}`)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        copyVar(`--ui-focus-${k}`);
+                      }
+                    }}
+                    style={{ alignItems: 'center', minWidth: 140, gap: 6 }}
+                  >
+                    <Text size="md" weight="semibold">{v}</Text>
+                    <Text size="xs" style={{ fontFamily: 'var(--ui-font-mono)' }}>focus-{k}</Text>
                   </Card>
                 ))}
               </Stack>

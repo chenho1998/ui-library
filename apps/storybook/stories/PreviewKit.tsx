@@ -295,8 +295,8 @@ const guideCards = [
   },
   {
     title: 'Migration Guide',
-    badge: 'v0.3',
-    desc: 'Upgrading to v0.3, standalone @yourorg/icons, lighter primitives and new APIs.',
+    badge: 'v0.4',
+    desc: 'Upgrading to v0.4 & v0.3, surface/focus foundations, standalone @yourorg/icons and new APIs.',
     href: '?path=/docs/getting-started-migration-guide--docs',
     icon: <ExternalLinkIcon size="sm" />,
   },
@@ -360,7 +360,7 @@ export function IntroLanding() {
               <Badge tone="accent" variant="subtle">v0.3</Badge>
               <Badge tone="neutral" variant="outline">51 Components</Badge>
               <Badge tone="neutral" variant="outline">40 Icons</Badge>
-              <Badge tone="success" variant="subtle">114 Tests · WCAG AA</Badge>
+              <Badge tone="success" variant="subtle">125 Tests · WCAG AA</Badge>
             </Stack>
 
             <div style={{ maxWidth: 680 }}>
@@ -445,7 +445,7 @@ export function IntroLanding() {
               >
                 Everything inside this frame uses <code>{active.snippet}</code> in {scheme} mode.
               </Banner>
-              <Grid minChildWidth="320px" gap={4}>
+              <Grid minChildWidth="320px" gap={4} stretch>
                 <Card variant="outline">
                   <Card.Header>
                     <Card.Title level={3}>Release settings</Card.Title>
@@ -471,14 +471,14 @@ export function IntroLanding() {
                     <Card.Description>Automated contrast, a11y and bundle budgets.</Card.Description>
                   </Card.Header>
                   <Stack gap={3}>
-                    <Progress label="CSS budget (13.6 / 16 KB)" value={progress} showValue />
+                    <Progress label="CSS budget (14.5 / 16 KB)" value={progress} showValue />
                     <Stack direction="row" gap={2} wrap>
-                      <Badge tone="success">114 tests</Badge>
+                      <Badge tone="success">125 tests</Badge>
                       <Badge tone="info">16 visual checks</Badge>
                       <Badge tone="accent">Tree-shakeable</Badge>
                     </Stack>
                     <Alert tone="success" title="All contrast checks passed">
-                      30 semantic token pairs verified in light and dark.
+                      22 semantic token pairs (44 checks) verified in light and dark.
                     </Alert>
                   </Stack>
                 </Card>

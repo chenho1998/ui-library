@@ -30,6 +30,7 @@ const acme = createTheme({
   tokens: { radius: { md: '6px' } },        // global token overrides
   colors: { dark: { bg: '#0b0b10' } },      // per-scheme semantic overrides
   components: { 'button-radius': '999px' }, // component tokens
+  scaling: 0.9,                             // density: 0.9 → 36 px controls, 1.1 → 44 px
 });
 
 <ThemeProvider theme={acme}>…</ThemeProvider>
@@ -61,7 +62,7 @@ OpenDyslexic on any page.
     </tr>
     <tr>
       <td><strong>Data Display</strong></td>
-      <td>DataTable, Carousel, Table, Card, Avatar, Badge, Tag, Accordion, EmptyState, Timeline, TreeView, Stat, DescriptionList</td>
+      <td>DataTable, Carousel, Table, Card, Avatar, AvatarGroup, Badge, Tag, Accordion, EmptyState, Timeline, TreeView, Stat, DescriptionList</td>
       <td><a href="?path=/docs/data-display-datatable--docs" target="_top">DataTable</a> · <a href="?path=/docs/data-display-carousel--docs" target="_top">Carousel</a> · <a href="?path=/docs/data-display-tables-cards--docs" target="_top">Tables &amp; Cards</a></td>
     </tr>
     <tr>

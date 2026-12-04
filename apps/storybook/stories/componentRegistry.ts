@@ -97,15 +97,16 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     sourcePath: 'packages/tokens/src/tokens.json',
     cssPath: 'packages/ui/src/styles/themes.css',
     imports: ['tokens', 'STEPS', 'createTheme'],
-    summary: 'OKLCH colour scales, build-verified WCAG AA semantic roles, typography, spacing, radius and elevation tokens.',
-    aria: '30 contrast pairs verified',
+    summary: 'OKLCH colour scales, build-verified WCAG AA semantic roles, layered dark surfaces, density scaling, typography, spacing, radius and elevation tokens.',
+    aria: '44 contrast checks verified',
     tokens: [
       { name: '--ui-color-accent', kind: 'color', role: 'Primary brand action & active highlight' },
-      { name: '--ui-color-surface', kind: 'color', role: 'Default card & container surface' },
-      { name: '--ui-color-border', kind: 'color', role: 'Subtle structural hairline border' },
-      { name: '--ui-color-focus-ring', kind: 'color', role: 'Keyboard focus indicator ring' },
+      { name: '--ui-color-surface-raised', kind: 'color', role: 'Card & table surface (elevated in dark mode)' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Dialog, popover, menu & toast surface' },
+      { name: '--ui-color-border-input', kind: 'color', role: '3:1 input, checkbox & switch outline' },
+      { name: '--ui-color-focus-halo', kind: 'color', role: 'Soft field focus halo' },
     ],
-    themeSnippet: `const acme = createTheme({\n  brand: '#7c3aed',\n  tokens: { radius: { md: '8px' } },\n});`,
+    themeSnippet: `const acme = createTheme({\n  brand: '#7c3aed',\n  tokens: { radius: { md: '8px' } },\n  scaling: 0.9,\n});`,
   },
 
   'Foundations/Icons': {
@@ -188,8 +189,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { keys: ['Esc'], action: 'Close the colour popover and return focus to trigger' },
     ],
     tokens: [
-      { name: '--ui-color-surface', kind: 'color', role: 'Trigger & popover surface' },
-      { name: '--ui-color-border', kind: 'color', role: 'Popover & swatch hairline border' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Floating colour popover surface' },
+      { name: '--ui-color-border-input', kind: 'color', role: 'Hex field & trigger outline' },
       { name: '--ui-color-focus-ring', kind: 'color', role: 'Thumb & swatch focus ring' },
       { name: '--ui-radius-md', kind: 'radius', role: 'Trigger & swatch radius' },
       { name: '--ui-shadow-md', kind: 'shadow', role: 'Floating popover elevation' },
@@ -213,7 +214,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     tokens: [
       { name: '--ui-color-accent', kind: 'color', role: 'Selected date & range endpoints' },
       { name: '--ui-color-accent-subtle', kind: 'color', role: 'In-range day highlight' },
-      { name: '--ui-color-surface', kind: 'color', role: 'Calendar popover surface' },
+      { name: '--ui-color-border-input', kind: 'color', role: 'Picker trigger outline' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Calendar popover surface' },
       { name: '--ui-radius-md', kind: 'radius', role: 'Day cell & popover radius' },
     ],
   },
@@ -316,7 +318,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { keys: ['Enter', 'Space'], action: 'Toggle column sort direction or select focused row' },
     ],
     tokens: [
-      { name: '--ui-color-surface', kind: 'color', role: 'Table body background' },
+      { name: '--ui-color-surface-raised', kind: 'color', role: 'Table body background' },
       { name: '--ui-color-surface-subtle', kind: 'color', role: 'Header & bulk-action bar fill' },
       { name: '--ui-color-accent-subtle', kind: 'color', role: 'Selected row tint' },
       { name: '--ui-color-border', kind: 'color', role: 'Row & frame divider lines' },
@@ -560,7 +562,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { keys: ['Esc'], action: 'Dismiss open menu and restore focus' },
     ],
     tokens: [
-      { name: '--ui-color-surface', kind: 'color', role: 'Menu surface fill' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Menu surface fill' },
       { name: '--ui-color-border', kind: 'color', role: 'Menu border & separators' },
       { name: '--ui-shadow-md', kind: 'shadow', role: 'Floating menu elevation' },
       { name: '--ui-radius-md', kind: 'radius', role: 'Menu & item corner radius' },
@@ -624,7 +626,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     ],
     tokens: [
       { name: '--ui-color-overlay', kind: 'color', role: 'Backdrop scrim colour' },
-      { name: '--ui-color-surface', kind: 'color', role: 'Palette modal background' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Palette modal background' },
       { name: '--ui-color-accent-subtle', kind: 'color', role: 'Highlighted command row' },
       { name: '--ui-shadow-lg', kind: 'shadow', role: 'Modal elevation' },
     ],
@@ -645,7 +647,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     ],
     tokens: [
       { name: '--ui-color-overlay', kind: 'color', role: 'Modal & drawer backdrop scrim' },
-      { name: '--ui-color-surface', kind: 'color', role: 'Overlay container surface' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Overlay container surface' },
       { name: '--ui-radius-lg', kind: 'radius', role: 'Dialog & drawer corner radius' },
       { name: '--ui-shadow-lg', kind: 'shadow', role: 'Overlay elevation shadow' },
     ],
@@ -661,7 +663,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     summary: 'Pointer preview card anchored to a trigger link for non-essential supplementary details.',
     aria: 'Pointer preview only',
     tokens: [
-      { name: '--ui-color-surface', kind: 'color', role: 'Floating card background' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Floating card background' },
       { name: '--ui-color-border', kind: 'color', role: 'Card border' },
       { name: '--ui-shadow-md', kind: 'shadow', role: 'Card shadow' },
       { name: '--ui-radius-lg', kind: 'radius', role: 'Card corner radius' },

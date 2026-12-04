@@ -78,7 +78,7 @@ Interactive components follow one consistent convention (powered by `useControll
 ## Accessibility checklist
 
 1. Always render `<ThemeProvider>` once at the root of your app (overlays portal inside it to inherit tokens and colour scheme).
-2. Give icon-only buttons (`IconButton`), `SegmentedControl`, `ToggleGroup`, <a href="?path=/docs/data-display-treeview--docs" target="_top"><code>TreeView</code></a>, <a href="?path=/docs/data-display-carousel--docs" target="_top"><code>Carousel</code></a>, and <a href="?path=/docs/navigation-layout-resizable--docs" target="_top"><code>Resizable.Handle</code></a> an `aria-label`.
+2. Give icon-only buttons (`IconButton`), `SegmentedControl`, `ToggleGroup`, <a href="?path=/docs/data-display-tables-cards--docs" target="_top"><code>AvatarGroup</code></a>, <a href="?path=/docs/data-display-treeview--docs" target="_top"><code>TreeView</code></a>, <a href="?path=/docs/data-display-carousel--docs" target="_top"><code>Carousel</code></a>, and <a href="?path=/docs/navigation-layout-resizable--docs" target="_top"><code>Resizable.Handle</code></a> an `aria-label`.
 3. Every `Table` / `DataTable` requires a `caption` (hide it visually with `hideCaption` when a heading already introduces the table).
 4. Keep heading levels sequential (`h1` → `h2` → `h3`); pass `size` on `Heading` or `level` on `Card.Title` / `Accordion.Item` to decouple visual size from semantic level.
 5. Respect reduced motion: all library animations and `Carousel` auto-play automatically honour `prefers-reduced-motion: reduce`.
