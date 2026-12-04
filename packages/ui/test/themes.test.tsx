@@ -90,6 +90,12 @@ describe('withFont', () => {
   });
 
   it('names the same families the Fontsource packages register', () => {
+    expect(FONT_STACKS.roboto).toMatch(/^Roboto,/);
+    expect(FONT_STACKS.plusJakartaSans).toMatch(/^'Plus Jakarta Sans',/);
+    expect(FONT_STACKS.dmSans).toMatch(/^'DM Sans',/);
+    expect(FONT_STACKS.ibmPlexSans).toMatch(/^'IBM Plex Sans',/);
+    expect(FONT_STACKS.lora).toMatch(/^Lora,/);
+    expect(FONT_STACKS.jetbrainsMono).toMatch(/^'JetBrains Mono',/);
     expect(FONT_STACKS.openDyslexic).toMatch(/^OpenDyslexic,/);
     expect(FONT_STACKS.mPlusRounded).toMatch(/^'M PLUS Rounded 1c',/);
     expect(FONT_STACKS.mochiyPopOne).toMatch(/^'Mochiy Pop One',/);

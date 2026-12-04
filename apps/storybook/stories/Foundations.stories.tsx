@@ -2,7 +2,7 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { tokens, STEPS } from '@yourorg/tokens';
 import {
-  Badge, Card, Grid, Heading, SearchIcon, SegmentedControl, Stack, Text, TextField, toast,
+  Badge, Card, FONT_STACKS, Grid, Heading, SearchIcon, SegmentedControl, Stack, Text, TextField, toast,
 } from '@yourorg/ui';
 
 const meta = {
@@ -27,6 +27,24 @@ const copyVar = (varName: string) => {
   void navigator.clipboard?.writeText(`var(${varName})`);
   toast.success(`Copied var(${varName})`);
 };
+
+const copySnippet = (snippet: string) => {
+  void navigator.clipboard?.writeText(snippet);
+  toast.success(`Copied ${snippet}`);
+};
+
+const FONT_FAMILIES: Array<{ key: keyof typeof FONT_STACKS; name: string; category: string; pkg?: string }> = [
+  { key: 'inter', name: 'Inter', category: 'Default Sans', pkg: '@fontsource/inter' },
+  { key: 'roboto', name: 'Roboto', category: 'UI Sans', pkg: '@fontsource/roboto' },
+  { key: 'plusJakartaSans', name: 'Plus Jakarta Sans', category: 'Geometric Sans', pkg: '@fontsource/plus-jakarta-sans' },
+  { key: 'dmSans', name: 'DM Sans', category: 'Geometric Sans', pkg: '@fontsource/dm-sans' },
+  { key: 'ibmPlexSans', name: 'IBM Plex Sans', category: 'Technical Sans', pkg: '@fontsource/ibm-plex-sans' },
+  { key: 'spaceGrotesk', name: 'Space Grotesk', category: 'Display / Brutalist', pkg: '@fontsource/space-grotesk' },
+  { key: 'lora', name: 'Lora', category: 'Editorial Serif', pkg: '@fontsource/lora' },
+  { key: 'jetbrainsMono', name: 'JetBrains Mono', category: 'Monospace', pkg: '@fontsource/jetbrains-mono' },
+  { key: 'openDyslexic', name: 'OpenDyslexic', category: 'Accessibility', pkg: '@fontsource/opendyslexic' },
+  { key: 'system', name: 'System UI', category: 'Zero-download' },
+];
 
 function SemanticCard({ name, varName }: { name: string; varName: string }) {
   return (
@@ -88,6 +106,9 @@ export const Explorer: Story = {
     const fontEntries = Object.entries(tokens.font.size)
       .reverse()
       .filter(([k]) => !q || k.toLowerCase().includes(q) || `text-${k}`.includes(q));
+    const fontFamilyEntries = FONT_FAMILIES.filter(
+      (f) => !q || f.name.toLowerCase().includes(q) || f.key.toLowerCase().includes(q) || f.category.toLowerCase().includes(q),
+    );
     const spaceEntries = Object.entries(tokens.space)
       .filter(([k]) => k !== '0')
       .filter(([k, v]) => !q || k.includes(q) || String(v).includes(q));
@@ -180,41 +201,94 @@ export const Explorer: Story = {
         ) : null}
 
         {tab === 'typography' ? (
-          <Card variant="outline">
-            <Stack gap={4}>
-              {fontEntries.map(([k, [size, lh]]) => (
-                <div
-                  key={k}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '160px 1fr',
-                    gap: 16,
-                    alignItems: 'baseline',
-                    paddingBottom: 12,
-                    borderBottom: '1px solid var(--ui-color-border)',
-                  }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => copyVar(`--ui-text-${k}`)}
-                    style={{
-                      border: 0,
-                      background: 'transparent',
-                      padding: 0,
-                      textAlign: 'left',
-                      cursor: 'pointer',
-                      fontFamily: 'var(--ui-font-mono)',
-                      fontSize: 12,
-                      color: 'var(--ui-color-text-secondary)',
+          <Stack gap={6}>
+            <Stack gap={3}>
+              <Stack gap={1}>
+                <Heading level={3} size="md">Font families (FONT_STACKS)</Heading>
+                <Text size="xs" tone="secondary">
+                  Apply any stack across your app with <code>withFont(theme, FONT_STACKS.roboto)</code>. Click a card to copy its constant.
+                </Text>
+              </Stack>
+              <Grid minChildWidth="260px" gap={3} stretch>
+                {fontFamilyEntries.map((f) => (
+                  <Card
+                    key={f.key}
+                    variant="outline"
+                    padding="sm"
+                    interactive
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => copySnippet(`FONT_STACKS.${f.key}`)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        copySnippet(`FONT_STACKS.${f.key}`);
+                      }
                     }}
+                    style={{ gap: 8 }}
                   >
-                    --ui-text-{k} · {size}/{lh}
-                  </button>
-                  <Text size={k as never}>Build interfaces people trust</Text>
-                </div>
-              ))}
+                    <Stack direction="row" justify="between" align="center" gap={2}>
+                      <Text size="sm" weight="semibold">{f.name}</Text>
+                      <Badge size="sm" tone="neutral">{f.category}</Badge>
+                    </Stack>
+                    <div
+                      style={{
+                        fontFamily: FONT_STACKS[f.key],
+                        fontSize: 18,
+                        lineHeight: 1.4,
+                        color: 'var(--ui-color-text-primary)',
+                        padding: '4px 0',
+                      }}
+                    >
+                      Aa — Build interfaces people trust
+                    </div>
+                    <Text size="xs" tone="secondary" style={{ fontFamily: 'var(--ui-font-mono)', fontSize: 11.5 }}>
+                      FONT_STACKS.{f.key}{f.pkg ? ` · ${f.pkg}` : ''}
+                    </Text>
+                  </Card>
+                ))}
+              </Grid>
             </Stack>
-          </Card>
+
+            <Stack gap={3}>
+              <Heading level={3} size="md">Type scale</Heading>
+              <Card variant="outline">
+                <Stack gap={4}>
+                  {fontEntries.map(([k, [size, lh]]) => (
+                    <div
+                      key={k}
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: '160px 1fr',
+                        gap: 16,
+                        alignItems: 'baseline',
+                        paddingBottom: 12,
+                        borderBottom: '1px solid var(--ui-color-border)',
+                      }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => copyVar(`--ui-text-${k}`)}
+                        style={{
+                          border: 0,
+                          background: 'transparent',
+                          padding: 0,
+                          textAlign: 'left',
+                          cursor: 'pointer',
+                          fontFamily: 'var(--ui-font-mono)',
+                          fontSize: 12,
+                          color: 'var(--ui-color-text-secondary)',
+                        }}
+                      >
+                        --ui-text-{k} · {size}/{lh}
+                      </button>
+                      <Text size={k as never}>Build interfaces people trust</Text>
+                    </div>
+                  ))}
+                </Stack>
+              </Card>
+            </Stack>
+          </Stack>
         ) : null}
 
         {tab === 'spacing' ? (

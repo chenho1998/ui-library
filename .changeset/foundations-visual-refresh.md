@@ -23,5 +23,6 @@ contrast. Each change can be switched back; see the migration guide.
 - `Grid` gains `stretch` (CSS `auto-fit`) so a short row fills its width.
 - `createTheme({ scaling })` and `withScaling(theme, scaling)` set density: spacing, control heights, icon sizes and type
   scale together (`0.9` → 36 px controls, `1.1` → 44 px), composable with any custom or built-in theme. Default unchanged.
+- `FONT_STACKS` adds `roboto`, `plusJakartaSans`, `dmSans`, `ibmPlexSans`, `lora` and `jetbrainsMono` for 1-line `withFont()` theming.
 - pixelTheme and neonTheme (light) and sketchTheme (dark) set their own `border-input` to keep 3:1 on their tinted pages.
 - styles.css: 13.6 → 14.5 KB gzip (budget 16 KB).

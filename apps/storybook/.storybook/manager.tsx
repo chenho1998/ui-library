@@ -71,6 +71,16 @@ const DENSITY_OPTIONS = [
   { id: '1.1', label: '1.1×', title: 'Comfortable density (1.1× — 44px controls)' },
 ] as const;
 
+const FONT_OPTIONS = [
+  { id: 'theme', label: 'Auto', title: "Use each theme's default font" },
+  { id: 'roboto', label: 'Roboto', title: 'Roboto (FONT_STACKS.roboto)' },
+  { id: 'plusJakartaSans', label: 'Jakarta', title: 'Plus Jakarta Sans (FONT_STACKS.plusJakartaSans)' },
+  { id: 'dmSans', label: 'DM Sans', title: 'DM Sans (FONT_STACKS.dmSans)' },
+  { id: 'ibmPlexSans', label: 'Plex', title: 'IBM Plex Sans (FONT_STACKS.ibmPlexSans)' },
+  { id: 'lora', label: 'Lora', title: 'Lora Serif (FONT_STACKS.lora)' },
+  { id: 'openDyslexic', label: 'Dyslexic', title: 'OpenDyslexic (FONT_STACKS.openDyslexic)' },
+] as const;
+
 function SunSvg() {
   return (
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -101,7 +111,7 @@ function resolveScheme(raw: unknown): 'light' | 'dark' {
  * - Direct Light / Dark segmented toggle (syncs BOTH Manager shell and Docs/Canvas iframe)
  * - Direct inline Theme colour-dot pills (1 click switches all 8 themes)
  * - Direct inline Density segmented switch (0.9× Compact / 1× Default / 1.1× Comfortable)
- * - Direct 1-click OpenDyslexic font toggle
+ * - Direct inline Font family switch (Auto, Roboto, Jakarta, DM Sans, Plex, Lora, Dyslexic)
  */
 function InlinePreviewToolbar() {
   const [globals, updateGlobals] = useGlobals();
@@ -110,7 +120,7 @@ function InlinePreviewToolbar() {
   const scheme = resolveScheme(globals.scheme);
   const currentTheme = (globals.theme as string) || 'default';
   const currentScaling = globals.scaling === '0.9' || globals.scaling === '1.1' ? globals.scaling : '1';
-  const isDyslexic = globals.font === 'openDyslexic';
+  const currentFont = FONT_OPTIONS.some((f) => f.id === globals.font) ? (globals.font as string) : 'theme';
 
   React.useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -190,17 +200,25 @@ function InlinePreviewToolbar() {
 
       <span className="ui-tb-sep" aria-hidden="true" />
 
-      {/* Direct 1-click OpenDyslexic toggle */}
-      <button
-        type="button"
-        className={`ui-tb-font-btn${isDyslexic ? ' is-active' : ''}`}
-        aria-pressed={isDyslexic}
-        onClick={() => updateGlobals({ font: isDyslexic ? 'theme' : 'openDyslexic' })}
-        title="Toggle OpenDyslexic font everywhere"
-      >
-        <span className="ui-tb-aa" aria-hidden="true">Aa</span>
-        <span>Dyslexic</span>
-      </button>
+      {/* Direct inline Font family switch */}
+      <div className="ui-tb-fonts" role="group" aria-label="Font family">
+        <span className="ui-tb-aa-chip" aria-hidden="true">Aa</span>
+        {FONT_OPTIONS.map((f) => {
+          const active = currentFont === f.id;
+          return (
+            <button
+              key={f.id}
+              type="button"
+              className={`ui-tb-font-pill${active ? ' is-active' : ''}`}
+              aria-pressed={active}
+              onClick={() => updateGlobals({ font: f.id })}
+              title={f.title}
+            >
+              {f.label}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

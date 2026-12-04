@@ -2,9 +2,9 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Alert, Badge, Button, Card, Heading, Progress, Stack, Switch, Text, TextField, ThemeProvider, animeTheme, brutalistTheme,
-  createTheme, neonTheme, pixelTheme, sketchTheme, withScaling, type ColorScheme, type Theme,
+  createTheme, neonTheme, pixelTheme, sketchTheme, withFont, withScaling, type ColorScheme, type Theme,
 } from '@yourorg/ui';
-import { resolveStorybookScaling, resolveStorybookTheme } from './themeConfig';
+import { resolveStorybookScaling, resolveStorybookTheme, storybookFonts } from './themeConfig';
 
 const meta = {
   title: 'Getting Started/Themes',
@@ -89,6 +89,7 @@ export const Gallery: Story = {
   render: (_args, { globals }) => {
     const scheme = (globals.scheme as ColorScheme) ?? 'light';
     const scaling = resolveStorybookScaling(globals.scaling);
+    const fontSpec = storybookFonts[String(globals.font ?? 'theme')];
     const activeToolbarTheme = resolveStorybookTheme(globals.theme, globals.font);
     return (
       <div>
@@ -121,20 +122,26 @@ export const Gallery: Story = {
             gridTemplateColumns: 'repeat(auto-fill, minmax(max(265px, 25%), 1fr))',
           }}
         >
-          {themes.map(({ name, tag, theme, code }) => (
-            <ThemeProvider
-              key={name}
-              theme={scaling !== 1 ? withScaling(theme, scaling) : theme}
-              colorScheme={scheme}
-              style={{
-                padding: 20,
-                borderInlineEnd: '1px solid var(--ui-color-border)',
-                borderBlockEnd: '1px solid var(--ui-color-border)',
-              }}
-            >
-              <Sample name={name} tag={tag} code={code} />
-            </ThemeProvider>
-          ))}
+          {themes.map(({ name, tag, theme, code }) => {
+            const withSelectedFont = fontSpec
+              ? withFont(theme, fontSpec.stack, fontSpec.displayWeight !== undefined ? { displayWeight: fontSpec.displayWeight } : undefined)
+              : theme;
+            const resolvedCardTheme = scaling !== 1 ? withScaling(withSelectedFont, scaling) : withSelectedFont;
+            return (
+              <ThemeProvider
+                key={name}
+                theme={resolvedCardTheme}
+                colorScheme={scheme}
+                style={{
+                  padding: 20,
+                  borderInlineEnd: '1px solid var(--ui-color-border)',
+                  borderBlockEnd: '1px solid var(--ui-color-border)',
+                }}
+              >
+                <Sample name={name} tag={tag} code={code} />
+              </ThemeProvider>
+            );
+          })}
         </div>
         <section style={{ padding: '24px 28px 28px', borderBottom: '1px solid var(--ui-color-border)' }} aria-labelledby="density-heading">
           <Stack gap={1} style={{ marginBottom: 16 }}>

@@ -123,17 +123,19 @@ background).
 
 ### Fonts
 
-Any theme can use one font everywhere (except code):
+Any theme can use one font everywhere (except code) via `FONT_STACKS` (`inter`, `roboto`, `plusJakartaSans`, `dmSans`, `ibmPlexSans`, `spaceGrotesk`, `lora`, `openDyslexic`, `system`, `jetbrainsMono`, plus the expressive theme faces):
 
 ```tsx
 import { FONT_STACKS, withFont, animeTheme } from '@yourorg/ui';
 
+<ThemeProvider theme={withFont(undefined, FONT_STACKS.roboto)}>…</ThemeProvider>
 <ThemeProvider theme={withFont(animeTheme, FONT_STACKS.openDyslexic, { displayWeight: 700 })}>…</ThemeProvider>
 ```
 
 The library ships no font files. Load the faces a theme uses from Fontsource packages, so nothing depends on a font CDN:
 
 ```ts
+import '@fontsource/roboto/400.css';             // FONT_STACKS.roboto (also 500.css, 600.css, 700.css)
 import '@fontsource/opendyslexic/400.css';       // FONT_STACKS.openDyslexic (also 700.css)
 import '@fontsource/m-plus-rounded-1c/400.css';  // anime body (also 500.css, 700.css)
 import '@fontsource/mochiy-pop-one/400.css';     // anime headings
@@ -166,7 +168,7 @@ Overlays portal into the `ThemeProvider` root, so dialogs and menus inherit the 
 | TextField | 1.6 KB gzip (budget 4 KB) |
 | Dialog (incl. Radix focus trap and scroll lock) | 14.6 KB gzip (budget 15 KB) |
 | Typical page (Button, TextField, Dialog, ThemeProvider) | 16.6 KB gzip (budget 30 KB) |
-| Everything | 86.9 KB gzip (budget 90 KB) |
+| Everything | 87.0 KB gzip (budget 90 KB) |
 | `styles.css` (minified, all 51 components and 5 themes) | 14.5 KB gzip (budget 16 KB) |
 
 ## Known gaps (next steps)
