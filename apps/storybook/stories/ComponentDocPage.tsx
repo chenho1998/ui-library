@@ -140,7 +140,7 @@ export function ComponentDocPage() {
 
   return (
     <div className="ui-doc-page">
-      <ThemeProvider colorScheme={scheme as ColorScheme} theme={docsTheme} dir={dir} style={{ background: 'transparent' }}>
+      <ThemeProvider className="sb-unstyled" colorScheme={scheme as ColorScheme} theme={docsTheme} dir={dir} style={{ background: 'transparent' }}>
         {/* MUI-style Component Header */}
         <header
           style={{
@@ -163,16 +163,16 @@ export function ComponentDocPage() {
                 {category}
               </span>
               <span style={{ color: 'var(--ui-color-border-strong)' }}>·</span>
-              <Badge size="sm" tone="neutral" variant="outline">
+              <Badge tone="neutral" variant="outline" style={{ paddingInline: 9 }}>
                 {meta?.packageName ?? '@yourorg/ui'}
               </Badge>
               {meta?.since === 'v0.4' ? (
-                <Badge size="sm" tone="accent" variant="solid">New in v0.4</Badge>
+                <Badge tone="accent" variant="solid" style={{ paddingInline: 9 }}>New in v0.4</Badge>
               ) : meta?.since === 'v0.3' ? (
-                <Badge size="sm" tone="accent">v0.3</Badge>
+                <Badge tone="accent" style={{ paddingInline: 9 }}>v0.3</Badge>
               ) : null}
               {meta?.aria ? (
-                <Badge size="sm" tone="success" variant="subtle">{meta.aria}</Badge>
+                <Badge tone="success" variant="subtle" style={{ paddingInline: 9 }}>{meta.aria}</Badge>
               ) : null}
             </Stack>
 
@@ -314,7 +314,7 @@ export function ComponentDocPage() {
 
       {/* Keyboard & Accessibility reference table (MUI / Radix pattern) */}
       {meta?.keyboard && meta.keyboard.length > 0 ? (
-        <ThemeProvider colorScheme={scheme as ColorScheme} theme={docsTheme} dir={dir} style={{ background: 'transparent', marginTop: 32 }}>
+        <ThemeProvider className="sb-unstyled" colorScheme={scheme as ColorScheme} theme={docsTheme} dir={dir} style={{ background: 'transparent', marginTop: 32 }}>
           <section aria-labelledby="keyboard-heading">
             <h2 id="keyboard-heading" className="ui-doc-section-heading" style={{ marginBottom: 10 }}>
               Keyboard &amp; accessibility
@@ -354,7 +354,7 @@ export function ComponentDocPage() {
 
       {/* Scoped Design Tokens section (omitted on the full Design Tokens explorer page itself) */}
       {meta && meta.tokens.length > 0 && fullTitle !== 'Foundations/Design tokens' ? (
-        <ThemeProvider colorScheme={scheme as ColorScheme} theme={docsTheme} dir={dir} style={{ background: 'transparent', marginTop: 36 }}>
+        <ThemeProvider className="sb-unstyled" colorScheme={scheme as ColorScheme} theme={docsTheme} dir={dir} style={{ background: 'transparent', marginTop: 36 }}>
           <section aria-labelledby="design-tokens-heading">
             <div
               style={{

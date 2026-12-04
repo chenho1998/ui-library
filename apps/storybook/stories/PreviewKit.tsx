@@ -545,7 +545,7 @@ export function IntroLanding() {
     .filter((cat) => cat.items.length > 0);
 
   return (
-    <ThemeProvider colorScheme={docsScheme} theme={docsTheme} dir={docsDir} style={{ background: 'transparent' }}>
+    <ThemeProvider className="sb-unstyled" colorScheme={docsScheme} theme={docsTheme} dir={docsDir} style={{ background: 'transparent' }}>
       <Stack gap={10} style={{ marginBottom: 36 }}>
         {/* 1. Split Bento Hero */}
         <section
@@ -565,10 +565,10 @@ export function IntroLanding() {
           <Grid minChildWidth="320px" gap={6} stretch style={{ alignItems: 'center' }}>
             <Stack gap={4}>
               <Stack direction="row" gap={2} align="center" wrap>
-                <Badge tone="accent" variant="solid" size="sm">v0.4</Badge>
-                <Badge tone="neutral" variant="outline" size="sm">63 Components</Badge>
-                <Badge tone="neutral" variant="outline" size="sm">5 Locales · RTL</Badge>
-                <Badge tone="success" variant="subtle" size="sm">134 Tests · WCAG AA</Badge>
+                <Badge tone="accent" variant="solid" style={{ height: 24, paddingInline: 10 }}>v0.4</Badge>
+                <Badge tone="neutral" variant="outline" style={{ height: 24, paddingInline: 11 }}>63 Components</Badge>
+                <Badge tone="neutral" variant="outline" style={{ height: 24, paddingInline: 11 }}>5 Locales · RTL</Badge>
+                <Badge tone="success" variant="subtle" style={{ height: 24, paddingInline: 11 }}>134 Tests · WCAG AA</Badge>
               </Stack>
 
               <Stack gap={2}>

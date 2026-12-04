@@ -148,7 +148,7 @@ export function GuideHeader({
 }) {
   const { scheme, theme, dir } = useDocsGlobals();
   return (
-    <ThemeProvider colorScheme={scheme as ColorScheme} theme={theme} dir={dir} style={{ background: 'transparent' }}>
+    <ThemeProvider className="sb-unstyled" colorScheme={scheme as ColorScheme} theme={theme} dir={dir} style={{ background: 'transparent' }}>
       <header
         style={{
           paddingBottom: 22,
@@ -201,7 +201,7 @@ export function DocFooterNav({ currentTitle }: { currentTitle: string }) {
   if (!prev && !next) return null;
 
   return (
-    <ThemeProvider colorScheme={scheme as ColorScheme} theme={theme} dir={dir} style={{ background: 'transparent', marginTop: 48 }}>
+    <ThemeProvider className="sb-unstyled" colorScheme={scheme as ColorScheme} theme={theme} dir={dir} style={{ background: 'transparent', marginTop: 48 }}>
       <nav
         aria-label="Page pagination"
         style={{
