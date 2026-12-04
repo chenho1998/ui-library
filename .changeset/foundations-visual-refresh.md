@@ -19,7 +19,7 @@ contrast. Each change can be switched back; see the migration guide.
   with a faint light edge.
 - `Alert` gains `variant`: `soft` (new default, tint only), `outline` and `accent` (bar on the starting edge, RTL-aware).
 - `Avatar` gains `tone`: `auto` (new default, colour from the name, 5.3:1 or more in light and dark), `accent`, `neutral`, plus optional `status` presence dots (`online`, `busy`, `away`, `offline`).
-- New components (60 total): `AvatarGroup`, `CopyButton`, `SplitButton`, `Code` & `CodeBlock`, `TagInput`, `PasswordField` (visibility toggle + 4-bar strength meter), `Fieldset`, `Sparkline`, and `ProgressCircle`.
+- New components (63 total): `AvatarGroup`, `CopyButton`, `SplitButton`, `Code` & `CodeBlock`, `TagInput`, `PasswordField` (visibility toggle + 4-bar strength meter), `Fieldset`, `Sparkline`, `ProgressCircle`, `BarList`, `Meter`, and `Blockquote`.
 - `Combobox` gains `clearable` and `onCreateOption` inline creation; `Tabs` gains vertical styling, `fullWidth`, `icon` and `badge` slots; `Pagination` gains `totalItems`, `pageSizeOptions` and `compact` mobile mode; `Drawer` gains `side="bottom" | "top"` sheet mode with swipe-to-dismiss.
 - `ThemeProvider` gains `dir` (`'ltr' | 'rtl'`) and built-in `LOCALES` (`en`, `zh`, `ja`, `es`, `ar`).
 - Modular CSS entrypoints (`@yourorg/ui/core.css` 15.3 KB gzip, `@yourorg/ui/expressive.css`, `@yourorg/ui/styles.css` 16.2 KB gzip) and Tailwind CSS v4 `@theme` preset (`@yourorg/tokens/tailwind.css`).

@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  Badge, Card, Grid, ProgressCircle, Sparkline, Stack, Stat, Text, type SparklineProps,
+  Badge, BarList, Card, Grid, ProgressCircle, Sparkline, Stack, Stat, Text, type SparklineProps,
 } from '@yourorg/ui';
 import { DemoFrame } from '../PreviewKit';
 
@@ -115,6 +115,35 @@ export const RingSizesAndTones: Story = {
         <ProgressCircle value={24} size="md" tone="danger" showValue label="Danger progress" />
         <ProgressCircle value={null} size="md" tone="info" label="Syncing data" />
       </Stack>
+    </DemoFrame>
+  ),
+};
+
+export const RankedBarList: Story = {
+  name: 'BarList breakdown',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <DemoFrame
+      title="BarList categorical breakdown"
+      description="Proportional horizontal bars for top routes, referrers, endpoints or regional usage."
+      badge="v0.4"
+      maxWidth={680}
+      code={`<BarList
+  items={[
+    { name: '/docs/getting-started', value: 18420 },
+    { name: '/docs/components/button', value: 12310 },
+    { name: '/docs/foundations/tokens', value: 8940 },
+  ]}
+/>`}
+    >
+      <BarList
+        items={[
+          { name: '/docs/getting-started', value: 18420, href: '#getting-started' },
+          { name: '/docs/components/button', value: 12310, href: '#button' },
+          { name: '/docs/foundations/tokens', value: 8940, href: '#tokens' },
+          { name: '/story/theme-builder', value: 6410, href: '#builder' },
+        ]}
+      />
     </DemoFrame>
   ),
 };

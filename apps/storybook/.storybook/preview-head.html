@@ -359,4 +359,19 @@
   .sbdocs .toc-list-item a {
     transition: color 120ms ease;
   }
+  .ui-doc-token-row {
+    display: grid;
+    grid-template-columns: 32px minmax(190px, 240px) 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+  }
+  @media (max-width: 680px) {
+    .ui-doc-token-row {
+      grid-template-columns: 28px 1fr auto;
+    }
+    .ui-doc-token-row > .ui-text {
+      grid-column: 2 / -1;
+    }
+  }
 </style>

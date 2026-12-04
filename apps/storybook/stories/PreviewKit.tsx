@@ -1,8 +1,9 @@
 import * as React from 'react';
 import {
   Alert, Avatar, AvatarGroup, Badge, Banner, Button, Card, ChartIcon, CheckIcon, Code, CodeBlock, CopyButton, CopyIcon,
-  ExternalLinkIcon, FolderIcon, Grid, Heading, HomeIcon, MoonIcon, Progress, SearchIcon, SegmentedControl, SettingsIcon,
-  Stack, Stat, SunIcon, Switch, TagInput, Text, TextField, ThemeProvider, toast, type ColorScheme,
+  EmptyState, ExternalLinkIcon, FolderIcon, Grid, Heading, HomeIcon, Meter, MoonIcon, SearchIcon, SegmentedControl,
+  SettingsIcon, Sparkline, Stack, Stat, SunIcon, Switch, TagInput, Text, TextField, ThemeProvider, toast,
+  type ColorScheme,
 } from '@yourorg/ui';
 import { navigateTop, useDocsGlobals } from './DocsChrome';
 import { resolveStorybookTheme } from './themeConfig';
@@ -367,6 +368,7 @@ const DIRECTORY: DirectoryCategory[] = [
       { name: 'DataTable', href: '?path=/docs/data-display-datatable--docs' },
       { name: 'Sparkline', href: '?path=/docs/data-display-charts--docs', isNew: true },
       { name: 'ProgressCircle', href: '?path=/docs/data-display-charts--docs', isNew: true },
+      { name: 'BarList', href: '?path=/docs/data-display-charts--docs', isNew: true },
       { name: 'CodeBlock', href: '?path=/docs/data-display-codeblock--docs', isNew: true },
       { name: 'Code', href: '?path=/docs/data-display-codeblock--docs', isNew: true },
       { name: 'Carousel', href: '?path=/docs/data-display-carousel--docs' },
@@ -393,6 +395,7 @@ const DIRECTORY: DirectoryCategory[] = [
       { name: 'Alert', href: '?path=/docs/feedback-alerts-toasts--docs' },
       { name: 'Toaster & toast()', href: '?path=/docs/feedback-alerts-toasts--docs' },
       { name: 'Progress', href: '?path=/docs/feedback-alerts-toasts--docs' },
+      { name: 'Meter', href: '?path=/docs/feedback-alerts-toasts--docs', isNew: true },
       { name: 'Spinner', href: '?path=/docs/feedback-alerts-toasts--docs' },
       { name: 'Skeleton', href: '?path=/docs/feedback-alerts-toasts--docs' },
     ],
@@ -413,6 +416,7 @@ const DIRECTORY: DirectoryCategory[] = [
       { name: 'Collapsible', href: '?path=/docs/navigation-layout-collapsible--docs' },
       { name: 'Box / Stack / Grid', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
       { name: 'Container / Divider', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
+      { name: 'Blockquote', href: '?path=/docs/data-display-tables-cards--docs', isNew: true },
     ],
   },
   {
@@ -433,6 +437,7 @@ const DIRECTORY: DirectoryCategory[] = [
       { name: 'App Shell Template', href: '?path=/story/templates-app-shell--dashboard' },
       { name: 'Settings Template', href: '?path=/story/templates-settings-page--settings-page' },
       { name: 'Auth Template', href: '?path=/story/templates-authentication--authentication-flow', isNew: true },
+      { name: 'Pricing & Billing Template', href: '?path=/story/templates-pricing-billing--pricing-and-billing', isNew: true },
     ],
   },
 ];
@@ -561,9 +566,9 @@ export function IntroLanding() {
             <Stack gap={4}>
               <Stack direction="row" gap={2} align="center" wrap>
                 <Badge tone="accent" variant="solid" size="sm">v0.4</Badge>
-                <Badge tone="neutral" variant="outline" size="sm">60 Components</Badge>
+                <Badge tone="neutral" variant="outline" size="sm">63 Components</Badge>
                 <Badge tone="neutral" variant="outline" size="sm">5 Locales · RTL</Badge>
-                <Badge tone="success" variant="subtle" size="sm">WCAG AA · Tailwind v4</Badge>
+                <Badge tone="success" variant="subtle" size="sm">134 Tests · WCAG AA</Badge>
               </Stack>
 
               <Stack gap={2}>
@@ -577,8 +582,15 @@ export function IntroLanding() {
               </Stack>
 
               <Stack direction="row" gap={2} align="center" wrap>
-                <Button onClick={() => navigateTop('?path=/story/templates-app-shell--dashboard')}>
-                  Explore App Shell
+                <Button onClick={() => navigateTop('?path=/story/getting-started-theme-builder--builder')}>
+                  Open Theme Builder
+                </Button>
+                <Button
+                  variant="outline"
+                  tone="neutral"
+                  onClick={() => navigateTop('?path=/story/templates-app-shell--dashboard')}
+                >
+                  App Shell
                 </Button>
                 <Button
                   variant="outline"
@@ -690,7 +702,7 @@ export function IntroLanding() {
                 <Stack gap={3}>
                   <Grid minChildWidth="135px" gap={3} stretch>
                     <Card variant="subtle" padding="sm">
-                      <Stat label="Core CSS" value="15.3 KB" change={-4.4} invertTrend changeLabel="budget 16 KB" />
+                      <Stat label="Core CSS" value="15.6 KB" change={-2.5} invertTrend changeLabel="budget 16 KB" />
                     </Card>
                     <Card variant="subtle" padding="sm">
                       <Stat label="Contrast checks" value="44 / 44" change={46.7} changeLabel="WCAG AA" />
@@ -806,7 +818,7 @@ export function IntroLanding() {
                 </Stack>
               </div>
 
-              <ThemeProvider theme={studioResolvedTheme} colorScheme={studioScheme} style={{ padding: 24 }}>
+              <ThemeProvider theme={studioResolvedTheme} colorScheme={studioScheme} dir={docsDir} style={{ padding: 24 }}>
                 <Stack gap={4}>
                   <Banner
                     tone="accent"
@@ -853,17 +865,24 @@ export function IntroLanding() {
                         <Card.Description>Automated contrast, a11y and bundle budgets.</Card.Description>
                       </Card.Header>
                       <Stack gap={3}>
-                        <Progress label="CSS budget (15.2 / 16 KB)" value={progress} showValue />
+                        <Meter
+                          label="Core CSS budget"
+                          value={progress}
+                          low={75}
+                          high={92}
+                          optimum={50}
+                          valueLabel={`${((progress / 100) * 16).toFixed(1)} / 16 KB`}
+                        />
                         <Stack direction="row" gap={2} align="center" justify="between" wrap>
                           <AvatarGroup aria-label="Reviewers" size="sm" max={3}>
-                            <Avatar name="Aisha Rahman" />
-                            <Avatar name="Daniel Lim" />
-                            <Avatar name="Priya Nair" />
+                            <Avatar name="Aisha Rahman" status="online" />
+                            <Avatar name="Daniel Lim" status="online" />
+                            <Avatar name="Priya Nair" status="away" />
                             <Avatar name="Ravi Kumar" />
                           </AvatarGroup>
-                          <Stack direction="row" gap={1} wrap>
-                            <Badge tone="success">129 tests</Badge>
-                            <Badge tone="info">16 visual</Badge>
+                          <Stack direction="row" gap={2} align="center" wrap>
+                            <Sparkline data={[32, 38, 44, 49, 58, 66, 78]} tone="success" width={76} height={26} />
+                            <Badge tone="success">134 tests</Badge>
                           </Stack>
                         </Stack>
                         <Alert tone="success" title="All 44 contrast checks passed">
@@ -918,7 +937,7 @@ export function IntroLanding() {
                   Component directory
                 </Heading>
                 <Text size="sm" tone="secondary">
-                  Browse all 55 accessible components, theming utilities and full-page templates. Click any pill to open its interactive docs.
+                  Browse all 63 accessible components, theming utilities and full-page templates. Click any pill to open its interactive docs.
                 </Text>
               </Stack>
               <div style={{ width: 260, maxWidth: '100%' }}>
@@ -926,7 +945,7 @@ export function IntroLanding() {
                   size="sm"
                   label="Filter components"
                   hideLabel
-                  placeholder="Filter 55 components…"
+                  placeholder="Filter 63 components…"
                   value={dirQuery}
                   onChange={(e) => setDirQuery(e.target.value)}
                   startAdornment={<SearchIcon size="sm" />}
@@ -951,45 +970,67 @@ export function IntroLanding() {
               })}
             </Stack>
 
-            <Grid minChildWidth="300px" gap={4} stretch>
-              {filteredDirectory.map((cat) => (
-                <Card key={cat.id} variant="outline" padding="sm" style={{ gap: 12 }}>
-                  <Stack gap={1}>
-                    <Stack direction="row" justify="between" align="center" gap={2}>
-                      <Heading level={3} size="md" style={{ margin: 0 }}>{cat.title}</Heading>
-                      <Badge size="sm" tone="neutral">{cat.items.length}</Badge>
+            {filteredDirectory.length === 0 ? (
+              <Card variant="subtle" padding="sm">
+                <EmptyState
+                  title={`No components matching “${dirQuery}”`}
+                  description="Try searching by category (Forms, Data, Feedback, Overlays) or clear the filter."
+                  action={
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      tone="neutral"
+                      onClick={() => {
+                        setDirQuery('');
+                        setDirCategory('All');
+                      }}
+                    >
+                      Clear filter
+                    </Button>
+                  }
+                />
+              </Card>
+            ) : (
+              <Grid minChildWidth="300px" gap={4} stretch>
+                {filteredDirectory.map((cat) => (
+                  <Card key={cat.id} variant="outline" padding="sm" style={{ gap: 12 }}>
+                    <Stack gap={1}>
+                      <Stack direction="row" justify="between" align="center" gap={2}>
+                        <Heading level={3} size="md" style={{ margin: 0 }}>{cat.title}</Heading>
+                        <Badge size="sm" tone="neutral">{cat.items.length}</Badge>
+                      </Stack>
+                      <Text size="xs" tone="secondary">{cat.summary}</Text>
                     </Stack>
-                    <Text size="xs" tone="secondary">{cat.summary}</Text>
-                  </Stack>
-                  <Stack direction="row" gap={1} wrap>
-                    {cat.items.map((item) => (
-                      <Button
-                        key={item.name}
-                        size="sm"
-                        variant="outline"
-                        tone={item.isNew ? 'accent' : 'neutral'}
-                        onClick={() => navigateTop(item.href)}
-                        style={{ height: 28, paddingInline: 10, fontSize: 12 }}
-                      >
-                        {item.name}
-                        {item.isNew ? (
-                          <span
-                            style={{
-                              marginInlineStart: 4,
-                              fontSize: 10,
-                              fontWeight: 700,
-                              opacity: 0.85,
-                            }}
-                          >
-                            NEW
-                          </span>
-                        ) : null}
-                      </Button>
-                    ))}
-                  </Stack>
-                </Card>
-              ))}
-            </Grid>
+                    <Stack direction="row" gap={1} wrap>
+                      {cat.items.map((item) => (
+                        <Button
+                          key={item.name}
+                          size="sm"
+                          variant="outline"
+                          tone={item.isNew ? 'accent' : 'neutral'}
+                          onClick={() => navigateTop(item.href)}
+                          style={{ height: 28, paddingInline: 10, fontSize: 12 }}
+                        >
+                          {item.name}
+                          {item.isNew ? (
+                            <span
+                              style={{
+                                marginInlineStart: 4,
+                                fontSize: 10,
+                                fontWeight: 700,
+                                opacity: 0.85,
+                              }}
+                            >
+                              NEW
+                            </span>
+                          ) : null}
+                        </Button>
+                      ))}
+                    </Stack>
+                  </Card>
+                ))}
+              </Grid>
+            )}
           </Stack>
         </section>
 

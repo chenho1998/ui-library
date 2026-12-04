@@ -1,7 +1,8 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  Accordion, Avatar, AvatarGroup, Badge, Button, Card, EmptyState, Grid, PlusIcon, Stack, Table, Tag, Text, type TableSort,
+  Accordion, Avatar, AvatarGroup, Badge, Blockquote, Button, Card, EmptyState, Grid, PlusIcon, Stack, Table, Tag, Text,
+  type TableSort,
 } from '@yourorg/ui';
 import { DemoFrame } from './PreviewKit';
 
@@ -169,6 +170,30 @@ export const AccordionExample: Story = {
         <Accordion.Item value="b" title="Do you offer refunds?">Within 14 days of purchase, no questions asked.</Accordion.Item>
         <Accordion.Item value="c" title="Is my data encrypted?">Yes, at rest and in transit.</Accordion.Item>
       </Accordion>
+    </DemoFrame>
+  ),
+};
+
+export const BlockquoteExample: Story = {
+  name: 'Blockquote',
+  render: () => (
+    <DemoFrame
+      title="Blockquote"
+      description="Editorial pull-quotes with semantic <figure>, <blockquote>, optional attribution and tone bars."
+      badge="v0.4"
+      maxWidth={720}
+      code={`<Blockquote author="Dieter Rams, Ten Principles for Good Design">
+  Good design is as little design as possible — less, but better.
+</Blockquote>`}
+    >
+      <Stack gap={4}>
+        <Blockquote author="Dieter Rams, Ten Principles for Good Design">
+          Good design is as little design as possible — less, but better.
+        </Blockquote>
+        <Blockquote tone="success" author="WCAG 2.2 AA Verification">
+          Every semantic text and input-border pair is contrast-checked automatically during tokens build.
+        </Blockquote>
+      </Stack>
     </DemoFrame>
   ),
 };

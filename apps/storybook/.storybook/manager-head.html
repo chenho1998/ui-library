@@ -49,7 +49,7 @@
     box-shadow: inset 0 -1px 0 var(--sb-bar-border) !important;
   }
 
-  /* Hide noisy built-in developer debug icons & remaining dropdown buttons */
+  /* Hide noisy built-in developer debug icons, broken Open-in-Editor button & remaining dropdown buttons */
   .sb-bar button[aria-label='Reload story'],
   .sb-bar button[aria-label='Grid visibility'],
   .sb-bar button[aria-label='Preview background'],
@@ -57,7 +57,9 @@
   .sb-bar button[aria-label='Outline tool'],
   .sb-bar button[aria-label='Vision filter'],
   .sb-bar button[aria-label='Change zoom level'],
-  .sb-bar button[aria-label='Viewport size'] {
+  .sb-bar button[aria-label='Viewport size'],
+  .sb-bar button[aria-label*='editor' i],
+  .sb-bar button[title*='editor' i] {
     display: none !important;
   }
 
@@ -344,7 +346,8 @@
   #storybook-explorer-tree .sidebar-item > a ~ div,
   #storybook-explorer-tree .sidebar-item > a ~ a:not(:focus-visible),
   #storybook-explorer-tree .sidebar-subheading .sidebar-subheading-action,
-  .sidebar-container button[aria-label*='Create a new story' i] {
+  .sidebar-container button[aria-label*='Create' i],
+  .sidebar-container a[href*='create-new-story'] {
     display: none !important;
   }
 

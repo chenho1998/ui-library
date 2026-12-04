@@ -204,3 +204,75 @@ export const ProgressCircle = /* @__PURE__ */ React.forwardRef<HTMLDivElement, P
     );
   },
 );
+
+/* =====================================================================
+ * BarList
+ * ===================================================================== */
+export interface BarListItem {
+  key?: string;
+  /** Label rendered inside the proportional bar. */
+  name: React.ReactNode;
+  /** Numeric magnitude used to scale the bar against the maximum item. */
+  value: number;
+  /** Optional pre-formatted display string on the trailing edge. */
+  valueLabel?: React.ReactNode;
+  /** Optional URL turning the item label into a link. */
+  href?: string;
+  /** Optional leading icon before `name`. */
+  icon?: React.ReactNode;
+}
+
+export interface BarListProps extends React.HTMLAttributes<HTMLDivElement> {
+  items: BarListItem[];
+  tone?: ChartTone;
+  /** Sort items automatically or keep caller order (`'none'`). Default `'none'`. */
+  sortOrder?: 'none' | 'descending' | 'ascending';
+  /** Format numeric values when `item.valueLabel` is omitted. */
+  formatValue?: (value: number) => React.ReactNode;
+}
+
+/** Ranked horizontal bar breakdown for analytics, top pages, endpoints or regional spend. */
+export const BarList = /* @__PURE__ */ React.forwardRef<HTMLDivElement, BarListProps>(function BarList(
+  { items, tone = 'accent', sortOrder = 'none', formatValue, className, ...rest },
+  ref,
+) {
+  const formatter = React.useMemo(() => new Intl.NumberFormat(), []);
+  const ordered = React.useMemo(() => {
+    if (sortOrder === 'none') return items;
+    const copy = [...items];
+    copy.sort((a, b) => (sortOrder === 'descending' ? b.value - a.value : a.value - b.value));
+    return copy;
+  }, [items, sortOrder]);
+
+  const maxVal = React.useMemo(() => Math.max(0, ...ordered.map((i) => i.value)), [ordered]);
+
+  return (
+    <div ref={ref} role="list" className={cx('ui-bar-list', className)} data-tone={tone} {...rest}>
+      {ordered.map((item, idx) => {
+        const pct = maxVal > 0 ? Math.max(2, Math.round((item.value / maxVal) * 100)) : 0;
+        const formatted = item.valueLabel ?? (formatValue ? formatValue(item.value) : formatter.format(item.value));
+        const content = (
+          <>
+            {item.icon ? <span className="ui-bar-list__icon" aria-hidden="true">{item.icon}</span> : null}
+            <span className="ui-bar-list__name">{item.name}</span>
+          </>
+        );
+        return (
+          <div key={item.key ?? (typeof item.name === 'string' ? item.name : idx)} role="listitem" className="ui-bar-list__row">
+            <div className="ui-bar-list__track">
+              <div className="ui-bar-list__fill" style={{ width: `${pct}%` }} aria-hidden="true" />
+              {item.href ? (
+                <a href={item.href} className="ui-bar-list__label ui-bar-list__link">
+                  {content}
+                </a>
+              ) : (
+                <span className="ui-bar-list__label">{content}</span>
+              )}
+            </div>
+            <span className="ui-bar-list__value">{formatted}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+});

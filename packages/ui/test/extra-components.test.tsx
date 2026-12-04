@@ -3,9 +3,9 @@ import { act, fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import {
-  Avatar, Banner, Button, Carousel, Code, CodeBlock, ColorPicker, Combobox, CopyButton, DataTable, Drawer, DropdownMenu,
-  Fieldset, LOCALES, Pagination, PasswordField, ProgressCircle, Resizable, Sparkline, SplitButton, Tabs, TagInput,
-  ThemeProvider, type DataTableColumn,
+  Avatar, Banner, BarList, Blockquote, Button, Carousel, Code, CodeBlock, ColorPicker, Combobox, CopyButton, DataTable,
+  Drawer, DropdownMenu, Fieldset, LOCALES, Meter, Pagination, PasswordField, ProgressCircle, Resizable, Sparkline,
+  SplitButton, Tabs, TagInput, ThemeProvider, type DataTableColumn,
 } from '../src';
 import { axeViolations, renderUI } from './utils';
 
@@ -316,6 +316,9 @@ describe('Accessibility (axe) of extra components', () => {
         <SplitButton menu={<DropdownMenu.Item>Deploy staging</DropdownMenu.Item>}>Deploy</SplitButton>
         <Sparkline data={[10, 20, 15, 30]} label="Weekly growth" />
         <ProgressCircle value={75} showValue label="Completion" />
+        <Meter label="Storage" value={82} low={60} high={85} optimum={20} valueLabel="8.2 / 10 GB" />
+        <BarList items={[{ name: '/docs', value: 420 }]} />
+        <Blockquote author="Ada Lovelace">Imagination is the Discovering Faculty.</Blockquote>
       </main>,
     );
     expect(await axeViolations(container)).toEqual([]);
@@ -416,5 +419,28 @@ describe('Charts, Avatar status, Pagination, Tabs, Bottom Sheet & Locales/RTL', 
     await user.click(screen.getByRole('button', { name: 'Open sheet' }));
     expect(document.querySelector('.ui-drawer__handle')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'إغلاق' })).toBeInTheDocument();
+  });
+
+  it('computes Meter threshold tones automatically and sorts BarList items', () => {
+    const { rerender } = renderUI(
+      <div>
+        <Meter label="Disk" value={40} low={65} high={88} optimum={20} valueLabel="4 / 10 GB" />
+        <BarList
+          sortOrder="descending"
+          items={[
+            { name: 'Low route', value: 100 },
+            { name: 'Top route', value: 500, href: '#top' },
+          ]}
+        />
+        <Blockquote tone="info" author="Team"> fast &amp; accessible </Blockquote>
+      </div>,
+    );
+    const meter = screen.getByRole('meter', { name: 'Disk' });
+    expect(meter).toHaveAttribute('aria-valuenow', '40');
+    expect(meter).toHaveAttribute('aria-valuetext', '4 / 10 GB');
+    expect(meter.closest('.ui-meter')).toHaveAttribute('data-tone', 'success');
+
+    rerender(<Meter label="Disk" value={95} low={65} high={88} optimum={20} />);
+    expect(screen.getByRole('meter', { name: 'Disk' }).closest('.ui-meter')).toHaveAttribute('data-tone', 'danger');
   });
 });

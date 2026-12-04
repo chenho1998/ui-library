@@ -83,6 +83,7 @@ export const NAV_ORDER: NavEntry[] = [
   { title: 'Templates/App Shell', category: 'Templates', label: 'App Shell', href: '?path=/story/templates-app-shell--dashboard' },
   { title: 'Templates/Settings Page', category: 'Templates', label: 'Settings Page', href: '?path=/story/templates-settings-page--settings-page' },
   { title: 'Templates/Authentication', category: 'Templates', label: 'Authentication', href: '?path=/story/templates-authentication--authentication-flow' },
+  { title: 'Templates/Pricing & Billing', category: 'Templates', label: 'Pricing & Billing', href: '?path=/story/templates-pricing-billing--pricing-and-billing' },
 ];
 
 export function getAdjacentPages(currentTitle: string): { prev?: NavEntry; next?: NavEntry } {
@@ -359,8 +360,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.4',
     sourcePath: 'packages/ui/src/data/Charts.tsx',
     cssPath: 'packages/ui/src/styles/extra.css',
-    imports: ['Sparkline', 'ProgressCircle'],
-    summary: 'Zero-dependency SVG Sparkline trend charts and determinate/indeterminate ProgressCircle rings driven by semantic --ui-color-* tokens.',
+    imports: ['Sparkline', 'ProgressCircle', 'BarList'],
+    summary: 'Zero-dependency SVG Sparkline trend charts, determinate/indeterminate ProgressCircle rings and ranked BarList breakdowns driven by semantic --ui-color-* tokens.',
     aria: 'role="progressbar" · SVG aria-label',
     tokens: [
       { name: '--ui-color-accent', kind: 'color', role: 'Default trend line, fill & progress arc' },
@@ -417,8 +418,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.1',
     sourcePath: 'packages/ui/src/data/index.tsx',
     cssPath: 'packages/ui/src/data/data.css',
-    imports: ['Table', 'Card', 'Badge', 'Tag', 'Avatar', 'AvatarGroup', 'Accordion', 'EmptyState'],
-    summary: 'Core data presentation primitives: sortable Table, multi-surface Card, semantic Badges, removable Tags, name-coloured Avatars, AvatarGroup and Accordion.',
+    imports: ['Table', 'Card', 'Badge', 'Tag', 'Avatar', 'AvatarGroup', 'Accordion', 'EmptyState', 'Blockquote'],
+    summary: 'Core data presentation primitives: sortable Table, multi-surface Card, semantic Badges, removable Tags, name-coloured Avatars with presence dots, AvatarGroup, Blockquote and Accordion.',
     aria: 'Semantic tables · aria-expanded',
     keyboard: [
       { keys: ['↑', '↓'], action: 'Move between Accordion triggers' },
@@ -533,8 +534,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.1',
     sourcePath: 'packages/ui/src/feedback/index.tsx',
     cssPath: 'packages/ui/src/feedback/feedback.css',
-    imports: ['Alert', 'Toaster', 'toast', 'Progress', 'Spinner', 'Skeleton'],
-    summary: 'Inline Alerts (soft, outline and accent variants), imperative toast notifications (including toast.promise), Progress bars, Spinners and Skeletons.',
+    imports: ['Alert', 'Toaster', 'toast', 'Progress', 'Meter', 'Spinner', 'Skeleton'],
+    summary: 'Inline Alerts (soft, outline and accent variants), imperative toast notifications (including toast.promise), Progress bars, threshold-aware Meter gauges, Spinners and Skeletons.',
     aria: 'ARIA live regions · progressbar',
     tokens: [
       { name: '--ui-color-info-subtle', kind: 'color', role: 'Info alert background' },

@@ -203,3 +203,26 @@ export const VisuallyHidden = /* @__PURE__ */ React.forwardRef<HTMLSpanElement, 
     return <span ref={ref} className={cx('ui-visually-hidden', className)} {...rest} />;
   },
 );
+
+/* ---------- Blockquote ---------- */
+export interface BlockquoteProps extends React.BlockquoteHTMLAttributes<HTMLQuoteElement> {
+  /** Attribution line displayed beneath the quotation. */
+  author?: React.ReactNode;
+  /** Semantic accent bar colour. Default `'accent'`. */
+  tone?: 'accent' | 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+}
+
+/** Styled editorial pull-quote or callout quotation with optional attribution. */
+export const Blockquote = /* @__PURE__ */ React.forwardRef<HTMLQuoteElement, BlockquoteProps>(function Blockquote(
+  { author, tone = 'accent', className, children, ...rest },
+  ref,
+) {
+  return (
+    <figure className={cx('ui-blockquote', className)} data-tone={tone}>
+      <blockquote ref={ref} className="ui-blockquote__body" {...rest}>
+        {children}
+      </blockquote>
+      {author ? <figcaption className="ui-blockquote__author">— {author}</figcaption> : null}
+    </figure>
+  );
+});

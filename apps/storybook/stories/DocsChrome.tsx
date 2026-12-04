@@ -146,9 +146,9 @@ export function GuideHeader({
   description: string;
   badge?: string;
 }) {
-  const scheme = useDocsScheme();
+  const { scheme, theme, dir } = useDocsGlobals();
   return (
-    <ThemeProvider colorScheme={scheme as ColorScheme} style={{ background: 'transparent' }}>
+    <ThemeProvider colorScheme={scheme as ColorScheme} theme={theme} dir={dir} style={{ background: 'transparent' }}>
       <header
         style={{
           paddingBottom: 22,
@@ -196,12 +196,12 @@ export function GuideHeader({
 
 /** MUI-style Previous / Next page navigation cards rendered at the footer of Docs & Component pages. */
 export function DocFooterNav({ currentTitle }: { currentTitle: string }) {
-  const scheme = useDocsScheme();
+  const { scheme, theme, dir } = useDocsGlobals();
   const { prev, next } = getAdjacentPages(currentTitle);
   if (!prev && !next) return null;
 
   return (
-    <ThemeProvider colorScheme={scheme as ColorScheme} style={{ background: 'transparent', marginTop: 48 }}>
+    <ThemeProvider colorScheme={scheme as ColorScheme} theme={theme} dir={dir} style={{ background: 'transparent', marginTop: 48 }}>
       <nav
         aria-label="Page pagination"
         style={{

@@ -107,7 +107,7 @@ const preview: Preview = {
           'Feedback', ['Banner', 'Alerts & Toasts'],
           'Navigation & Layout', ['Resizable', 'Sidebar', 'Stepper', 'Menus', 'Tabs & Pagination', 'Collapsible'],
           'Overlays & Utilities', ['CommandPalette', 'Dialogs & Drawers', 'HoverCard', 'Kbd & ScrollArea'],
-          'Templates', ['App Shell', 'Settings Page', 'Authentication'],
+          'Templates', ['App Shell', 'Settings Page', 'Authentication', 'Pricing & Billing'],
         ],
       },
     },

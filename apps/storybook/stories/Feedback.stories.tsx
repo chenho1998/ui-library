@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Alert, Button, Progress, Skeleton, Spinner, Stack, toast } from '@yourorg/ui';
+import { Alert, Button, Meter, Progress, Skeleton, Spinner, Stack, toast } from '@yourorg/ui';
 import { DemoFrame } from './PreviewKit';
 
 const meta = {
@@ -87,4 +87,25 @@ export const ProgressAndLoading: Story = {
       </DemoFrame>
     );
   },
+};
+
+export const Meters: Story = {
+  name: 'Meter (Quota & Capacity)',
+  render: () => (
+    <DemoFrame
+      title="Meter capacity & threshold gauges"
+      description="WAI-ARIA role='meter' gauges that automatically shift tone (success → warning → danger) based on low, high and optimum thresholds."
+      badge="v0.4"
+      maxWidth={680}
+      code={`<Meter label="API quota" value={42} low={65} high={88} optimum={25} valueLabel="420k / 1M" />
+<Meter label="Team seats" value={80} low={65} high={88} optimum={25} valueLabel="20 / 25 seats" />
+<Meter label="Disk usage" value={94} low={65} high={88} optimum={25} valueLabel="9.4 / 10 GB" />`}
+    >
+      <Stack gap={4}>
+        <Meter label="API quota (healthy)" value={42} low={65} high={88} optimum={25} valueLabel="420k / 1M" />
+        <Meter label="Team seats (approaching limit)" value={80} low={65} high={88} optimum={25} valueLabel="20 / 25 seats" />
+        <Meter label="Disk usage (critical)" value={94} low={65} high={88} optimum={25} valueLabel="9.4 / 10 GB" />
+      </Stack>
+    </DemoFrame>
+  ),
 };
