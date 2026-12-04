@@ -334,6 +334,20 @@
   }
 
   /* ===== Clean MUI-style left sidebar (synced to Light/Dark) ===== */
+  /* Hide Storybook's dev-authoring overlays (••• context menu, + create story, expand-all) that collide with labels & v0.4 badges on hover */
+  #storybook-explorer-tree .sidebar-item button[data-testid='context-menu'],
+  #storybook-explorer-tree .sidebar-item button[aria-label='Open context menu'],
+  #storybook-explorer-tree .sidebar-item button[aria-label*='Create' i],
+  #storybook-explorer-tree .sidebar-item button[aria-label*='Add' i],
+  #storybook-explorer-tree .sidebar-item > a + button,
+  #storybook-explorer-tree .sidebar-item > a ~ button,
+  #storybook-explorer-tree .sidebar-item > a ~ div,
+  #storybook-explorer-tree .sidebar-item > a ~ a:not(:focus-visible),
+  #storybook-explorer-tree .sidebar-subheading .sidebar-subheading-action,
+  .sidebar-container button[aria-label*='Create a new story' i] {
+    display: none !important;
+  }
+
   #storybook-explorer-tree .sidebar-subheading {
     margin-top: 18px;
     margin-bottom: 4px;
@@ -352,16 +366,44 @@
     border-top: 0;
   }
 
+  #storybook-explorer-tree .sidebar-subheading button[data-action='collapse-root'] {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
+    transition: color 120ms ease;
+  }
+
+  #storybook-explorer-tree .sidebar-subheading button[data-action='collapse-root']:hover {
+    color: #111827 !important;
+  }
+
   #storybook-explorer-tree .sidebar-item {
     position: relative;
-    margin: 1px 8px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    border-radius: 8px;
+    margin: 1px 8px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    border-radius: 8px !important;
     font-size: 13px;
     font-weight: 500;
-    color: #363c46;
+    color: #363c46 !important;
+    background: transparent !important;
+    box-shadow: none !important;
     transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  #storybook-explorer-tree .sidebar-item > a,
+  #storybook-explorer-tree .sidebar-item > button:first-child {
+    padding-right: 10px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
+    border-radius: 6px !important;
+  }
+
+  #storybook-explorer-tree .sidebar-item > a:focus-visible,
+  #storybook-explorer-tree .sidebar-item > button:first-child:focus-visible {
+    outline: 2px solid var(--sb-accent) !important;
+    outline-offset: -2px !important;
   }
 
   #storybook-explorer-tree .sidebar-item svg {
@@ -370,17 +412,18 @@
     transition: color 120ms ease, opacity 120ms ease;
   }
 
-  #storybook-explorer-tree .sidebar-item:hover {
-    background: #edf1f7;
-    color: #111827;
+  #storybook-explorer-tree .sidebar-item:hover:not([data-selected='true']) {
+    background: #edf1f7 !important;
+    color: #111827 !important;
   }
 
-  #storybook-explorer-tree .sidebar-item:hover svg {
+  #storybook-explorer-tree .sidebar-item:hover:not([data-selected='true']) svg {
     color: #4b5563 !important;
     opacity: 1;
   }
 
-  #storybook-explorer-tree .sidebar-item[data-selected='true'] {
+  #storybook-explorer-tree .sidebar-item[data-selected='true'],
+  #storybook-explorer-tree .sidebar-item[data-selected='true']:hover {
     background: #e8f0ff !important;
     color: #1c47d1 !important;
     font-weight: 600;
@@ -402,17 +445,13 @@
     opacity: 1;
   }
 
-  #storybook-explorer-tree .sidebar-item[data-selected='true'] button {
-    background: transparent !important;
-    color: #1c47d1 !important;
-  }
-
   .ui-sb-label {
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     min-width: 0;
+    flex: 1;
     width: 100%;
   }
 
@@ -434,6 +473,18 @@
     line-height: 16px;
     flex-shrink: 0;
     white-space: nowrap;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  #storybook-explorer-tree .sidebar-item:hover:not([data-selected='true']) .ui-sb-badge {
+    background: #dbe7ff;
+    border-color: #b4ccff;
+  }
+
+  #storybook-explorer-tree .sidebar-item[data-selected='true'] .ui-sb-badge {
+    background: #d6e4ff;
+    border-color: #acc6ff;
+    color: #183ec2;
   }
 
   /* Synced obsidian Dark Mode for left sidebar & shell */
@@ -441,32 +492,45 @@
     color: #64748b;
     border-top-color: #1b2232;
   }
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-subheading button[data-action='collapse-root']:hover {
+    color: #f1f5f9 !important;
+  }
   html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item {
-    color: #cbd5e1;
+    color: #cbd5e1 !important;
   }
   html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item svg {
     color: #64748b !important;
   }
-  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item:hover {
-    background: #151b28;
-    color: #f8fafc;
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item:hover:not([data-selected='true']) {
+    background: #171e2e !important;
+    color: #f8fafc !important;
   }
-  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item:hover svg {
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item:hover:not([data-selected='true']) svg {
     color: #94a3b8 !important;
   }
-  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true'] {
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true'],
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true']:hover {
     background: #162447 !important;
     color: #a6c2fe !important;
   }
   html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true']::before {
     background: #4c7dfe;
   }
-  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true'] :is(svg, button) {
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true'] svg {
     color: #769fff !important;
   }
   html[data-ui-manager-scheme='dark'] .ui-sb-badge {
     background: #162447;
     color: #a6c2fe;
     border-color: #273e78;
+  }
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item:hover:not([data-selected='true']) .ui-sb-badge {
+    background: #1d2f5c;
+    border-color: #335096;
+  }
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true'] .ui-sb-badge {
+    background: #1f3466;
+    border-color: #3b5cb0;
+    color: #c3d7ff;
   }
 </style>
