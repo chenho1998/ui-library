@@ -88,3 +88,8 @@
 .ui-link:hover { text-decoration-thickness: 2px; }
 .ui-link[data-variant='standalone'] { text-decoration: none; font-weight: var(--ui-font-weight-medium); }
 .ui-link[data-variant='standalone']:hover { text-decoration: underline; }
+
+.ui-copy-button[data-copied] {
+  --_fg: var(--ui-color-success-text);
+  --_border: color-mix(in srgb, var(--ui-color-success) 55%, transparent);
+}

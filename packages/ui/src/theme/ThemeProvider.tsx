@@ -67,6 +67,9 @@ export interface Locale {
   resizePanel?: string;
   /** AvatarGroup: read for the "+N" avatar, e.g. "3 more". */
   moreItems?: (count: number) => string;
+  /** CopyButton controls and polite announcement. */
+  copy?: string;
+  copied?: string;
 }
 
 export const defaultLocale: Locale = {

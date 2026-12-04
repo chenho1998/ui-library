@@ -250,10 +250,11 @@ addons.setConfig({
     renderLabel: (item) => {
       const tags = (item as { tags?: string[] }).tags;
       const isLeaf = item.type === 'docs' || item.type === 'story' || item.type === 'component';
-      return isLeaf && tags?.includes('new') ? (
+      const badge = tags?.includes('v04') ? 'v0.4' : tags?.includes('new') ? 'v0.3' : null;
+      return isLeaf && badge ? (
         <span className="ui-sb-label">
           <span className="ui-sb-name">{item.name}</span>
-          <span className="ui-sb-badge">v0.3</span>
+          <span className="ui-sb-badge">{badge}</span>
         </span>
       ) : (
         item.name

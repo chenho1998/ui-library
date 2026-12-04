@@ -277,12 +277,22 @@
     }
   }
 
+  /* At <=1320px, collapse inactive font pills to [Aa Active] until hovered/focused so all 4 groups fit on 1024px–1280px screens */
+  @media (max-width: 1320px) {
+    .ui-tb-fonts:not(:hover):not(:focus-within) .ui-tb-font-pill:not(.is-active) {
+      display: none;
+    }
+  }
+
   @media (max-width: 960px) {
     .ui-tb-seg-btn span {
       display: none;
     }
     .ui-tb-seg-btn {
       padding: 0 7px;
+    }
+    .ui-tb-segment[aria-label='Density']:not(:hover):not(:focus-within) .ui-tb-density-btn:not(.is-active) {
+      display: none;
     }
   }
 

@@ -12,7 +12,7 @@ export interface KeyboardShortcut {
 export interface ComponentDocMeta {
   packageName: '@yourorg/ui' | '@yourorg/icons' | '@yourorg/tokens';
   version: string;
-  since: 'v0.1' | 'v0.2' | 'v0.3';
+  since: 'v0.1' | 'v0.2' | 'v0.3' | 'v0.4';
   sourcePath: string;
   cssPath?: string;
   imports: string[];
@@ -31,7 +31,7 @@ export interface NavEntry {
 }
 
 export const REPO_URL = 'https://github.com/chenho1998/ui-library';
-export const CURRENT_VERSION = 'v0.3.0';
+export const CURRENT_VERSION = 'v0.4.0';
 
 export function githubBlobUrl(filePath: string) {
   return `${REPO_URL}/blob/main/${filePath}`;
@@ -51,6 +51,7 @@ export const NAV_ORDER: NavEntry[] = [
   { title: 'Foundations/Icons', category: 'Foundations', label: 'Icons', href: '?path=/docs/foundations-icons--docs' },
   { title: 'Inputs & Actions/Button', category: 'Inputs & Actions', label: 'Button', href: '?path=/docs/inputs-actions-button--docs' },
   { title: 'Inputs & Actions/Text & Forms', category: 'Inputs & Actions', label: 'Text & Forms', href: '?path=/docs/inputs-actions-text-forms--docs' },
+  { title: 'Inputs & Actions/TagInput', category: 'Inputs & Actions', label: 'TagInput', href: '?path=/docs/inputs-actions-taginput--docs' },
   { title: 'Inputs & Actions/ColorPicker', category: 'Inputs & Actions', label: 'ColorPicker', href: '?path=/docs/inputs-actions-colorpicker--docs' },
   { title: 'Inputs & Actions/Date & Time Pickers', category: 'Inputs & Actions', label: 'Date & Time Pickers', href: '?path=/docs/inputs-actions-date-time-pickers--docs' },
   { title: 'Inputs & Actions/FileUpload', category: 'Inputs & Actions', label: 'FileUpload', href: '?path=/docs/inputs-actions-fileupload--docs' },
@@ -58,6 +59,7 @@ export const NAV_ORDER: NavEntry[] = [
   { title: 'Inputs & Actions/Rating', category: 'Inputs & Actions', label: 'Rating', href: '?path=/docs/inputs-actions-rating--docs' },
   { title: 'Inputs & Actions/SegmentedControl', category: 'Inputs & Actions', label: 'SegmentedControl', href: '?path=/docs/inputs-actions-segmentedcontrol--docs' },
   { title: 'Data Display/DataTable', category: 'Data Display', label: 'DataTable', href: '?path=/docs/data-display-datatable--docs' },
+  { title: 'Data Display/CodeBlock', category: 'Data Display', label: 'CodeBlock', href: '?path=/docs/data-display-codeblock--docs' },
   { title: 'Data Display/Carousel', category: 'Data Display', label: 'Carousel', href: '?path=/docs/data-display-carousel--docs' },
   { title: 'Data Display/Tables & Cards', category: 'Data Display', label: 'Tables & Cards', href: '?path=/docs/data-display-tables-cards--docs' },
   { title: 'Data Display/DescriptionList', category: 'Data Display', label: 'DescriptionList', href: '?path=/docs/data-display-descriptionlist--docs' },
@@ -130,8 +132,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.1',
     sourcePath: 'packages/ui/src/actions/index.tsx',
     cssPath: 'packages/ui/src/actions/actions.css',
-    imports: ['Button', 'IconButton', 'ButtonGroup', 'Link'],
-    summary: 'Triggers actions and navigation with four visual weights, three semantic tones, loading states and attached button groups.',
+    imports: ['Button', 'IconButton', 'CopyButton', 'ButtonGroup', 'Link'],
+    summary: 'Triggers actions, clipboard copies and navigation with four visual weights, three semantic tones, loading states and attached button groups.',
     aria: 'Native <button> · aria-busy',
     keyboard: [
       { keys: ['Tab'], action: 'Move focus to the button' },
@@ -171,6 +173,28 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { name: '--ui-color-danger-text', kind: 'color', role: 'Inline validation error text & border' },
       { name: '--ui-radius-md', kind: 'radius', role: 'Input & control corner radius' },
       { name: '--ui-control-md', kind: 'size', role: 'Standard 40px control height' },
+    ],
+  },
+
+  'Inputs & Actions/TagInput': {
+    packageName: '@yourorg/ui',
+    version: CURRENT_VERSION,
+    since: 'v0.4',
+    sourcePath: 'packages/ui/src/forms/inputs.tsx',
+    cssPath: 'packages/ui/src/forms/more.css',
+    imports: ['TagInput'],
+    summary: 'Multi-value keyword, topic or email chip input with delimiter commit, paste splitting, duplicate prevention, maxTags cap and native form submission.',
+    aria: 'Field label/error · Accessible remove',
+    keyboard: [
+      { keys: ['Enter', ','], action: 'Commit the typed text as a new tag' },
+      { keys: ['Backspace'], action: 'Remove the last tag when the text input is empty' },
+      { keys: ['⌘', 'V'], action: 'Paste a comma- or newline-delimited list into individual tags' },
+    ],
+    tokens: [
+      { name: '--ui-color-surface', kind: 'color', role: 'Tag input container fill' },
+      { name: '--ui-color-border-input', kind: 'color', role: '3:1 field outline' },
+      { name: '--ui-color-focus-halo', kind: 'color', role: 'Focused field halo' },
+      { name: '--ui-color-accent-subtle', kind: 'color', role: 'Committed tag chip fill' },
     ],
   },
 
@@ -323,6 +347,27 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { name: '--ui-color-accent-subtle', kind: 'color', role: 'Selected row tint' },
       { name: '--ui-color-border', kind: 'color', role: 'Row & frame divider lines' },
       { name: '--ui-radius-lg', kind: 'radius', role: 'Outer table container radius' },
+    ],
+  },
+
+  'Data Display/CodeBlock': {
+    packageName: '@yourorg/ui',
+    version: CURRENT_VERSION,
+    since: 'v0.4',
+    sourcePath: 'packages/ui/src/data/CodeBlock.tsx',
+    cssPath: 'packages/ui/src/styles/extra.css',
+    imports: ['CodeBlock', 'Code', 'CopyButton'],
+    summary: 'Multi-line source & terminal frame with dark or theme-adaptive surfaces, line numbers, highlighted lines, inline Code tokens and 1-click CopyButton.',
+    aria: 'Polite copy status · Semantic <pre>',
+    keyboard: [
+      { keys: ['Tab'], action: 'Focus the Copy button or custom header actions' },
+      { keys: ['Enter', 'Space'], action: 'Copy the source snippet to clipboard with live confirmation' },
+    ],
+    tokens: [
+      { name: '--ui-color-surface-raised', kind: 'color', role: 'Surface-mode code card background' },
+      { name: '--ui-color-surface-subtle', kind: 'color', role: 'Header bar & inline Code background' },
+      { name: '--ui-color-border', kind: 'color', role: 'Frame & header hairline border' },
+      { name: '--ui-radius-lg', kind: 'radius', role: 'CodeBlock corner radius' },
     ],
   },
 

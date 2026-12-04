@@ -1,10 +1,11 @@
 import * as React from 'react';
 import {
-  Alert, Badge, Banner, Button, Card, ChartIcon, CheckIcon, CopyIcon, ExternalLinkIcon, FolderIcon, Grid, Heading,
-  HomeIcon, MoonIcon, Progress, SettingsIcon, Stack, SunIcon, Switch, Text, TextField, ThemeProvider, animeTheme,
-  brutalistTheme, neonTheme, pixelTheme, sketchTheme, toast, type ColorScheme, type Theme,
+  Alert, Avatar, AvatarGroup, Badge, Banner, Button, Card, ChartIcon, CheckIcon, Code, CodeBlock, CopyButton, CopyIcon,
+  ExternalLinkIcon, FolderIcon, Grid, Heading, HomeIcon, MoonIcon, Progress, SearchIcon, SegmentedControl, SettingsIcon,
+  Stack, Stat, SunIcon, Switch, TagInput, Text, TextField, ThemeProvider, toast, type ColorScheme,
 } from '@yourorg/ui';
-import { useDocsScheme } from './DocsChrome';
+import { navigateTop, useDocsGlobals } from './DocsChrome';
+import { resolveStorybookTheme } from './themeConfig';
 
 function CodeGlyph() {
   return (
@@ -242,370 +243,799 @@ export function DemoFrame({
   );
 }
 
-const themeChoices: Array<{ id: string; label: string; theme?: Theme; snippet: string }> = [
-  { id: 'default', label: 'Default', snippet: '<ThemeProvider>' },
-  { id: 'anime', label: 'Anime', theme: animeTheme, snippet: '<ThemeProvider theme={animeTheme}>' },
-  { id: 'pixel', label: 'Pixel', theme: pixelTheme, snippet: '<ThemeProvider theme={pixelTheme}>' },
-  { id: 'brutalist', label: 'Brutalist', theme: brutalistTheme, snippet: '<ThemeProvider theme={brutalistTheme}>' },
-  { id: 'sketch', label: 'Sketch', theme: sketchTheme, snippet: '<ThemeProvider theme={sketchTheme}>' },
-  { id: 'neon', label: 'Neon', theme: neonTheme, snippet: '<ThemeProvider theme={neonTheme}>' },
-];
+const STUDIO_THEMES = [
+  { id: 'default', label: 'Default', dot: '#2c5df5', expr: 'undefined' },
+  { id: 'violet', label: 'Violet', dot: '#7c3aed', expr: "createTheme({ brand: '#7c3aed' })" },
+  { id: 'teal', label: 'Teal', dot: '#0d9488', expr: "createTheme({ brand: '#0d9488' })" },
+  { id: 'anime', label: 'Anime', dot: '#ff2e88', expr: 'animeTheme' },
+  { id: 'pixel', label: 'Pixel', dot: '#3d5afe', expr: 'pixelTheme' },
+  { id: 'brutalist', label: 'Brutalist', dot: '#eab308', expr: 'brutalistTheme' },
+  { id: 'sketch', label: 'Sketch', dot: '#2457c5', expr: 'sketchTheme' },
+  { id: 'neon', label: 'Neon', dot: '#d946ef', expr: 'neonTheme' },
+] as const;
 
-const installCommands = {
-  pnpm: 'pnpm add @yourorg/ui\n# Optional standalone icons package:\npnpm add @yourorg/icons',
-  npm: 'npm install @yourorg/ui\n# Optional standalone icons package:\nnpm install @yourorg/icons',
-  yarn: 'yarn add @yourorg/ui\n# Optional standalone icons package:\nyarn add @yourorg/icons',
+const STUDIO_FONTS = [
+  { id: 'theme', label: 'Auto', stackKey: null },
+  { id: 'roboto', label: 'Roboto', stackKey: 'roboto' },
+  { id: 'plusJakartaSans', label: 'Jakarta', stackKey: 'plusJakartaSans' },
+  { id: 'dmSans', label: 'DM Sans', stackKey: 'dmSans' },
+  { id: 'ibmPlexSans', label: 'Plex', stackKey: 'ibmPlexSans' },
+  { id: 'lora', label: 'Lora', stackKey: 'lora' },
+  { id: 'openDyslexic', label: 'Dyslexic', stackKey: 'openDyslexic' },
+] as const;
+
+const INSTALL_COMMANDS = {
+  pnpm: 'pnpm add @yourorg/ui @yourorg/icons',
+  npm: 'npm install @yourorg/ui @yourorg/icons',
+  yarn: 'yarn add @yourorg/ui @yourorg/icons',
 } as const;
 
-const guideCards = [
+const QUICK_USAGE_CODE = `import '@yourorg/ui/styles.css';
+import { ThemeProvider, Toaster, Button, toast } from '@yourorg/ui';
+
+export function App() {
+  return (
+    <ThemeProvider defaultColorScheme="system" storageKey="color-scheme">
+      <Button onClick={() => toast.success('Saved changes')}>
+        Save changes
+      </Button>
+      <Toaster />
+    </ThemeProvider>
+  );
+}`;
+
+const CUSTOM_THEME_CODE = `import { createTheme, withFont, FONT_STACKS } from '@yourorg/ui';
+
+const acme = createTheme({
+  brand: '#7c3aed',                         // OKLCH 50–950 brand scale
+  tokens: { radius: { md: '6px' } },        // global token overrides
+  colors: { dark: { bg: '#0b0b10' } },      // per-scheme semantic colours
+  components: { 'button-radius': '999px' }, // component-level tokens
+  scaling: 0.9,                             // 0.9 → 36px, 1.1 → 44px
+});
+
+export const acmeRoboto = withFont(acme, FONT_STACKS.roboto);`;
+
+interface DirectoryItem {
+  name: string;
+  href: string;
+  isNew?: boolean;
+}
+
+interface DirectoryCategory {
+  id: string;
+  title: string;
+  summary: string;
+  items: DirectoryItem[];
+}
+
+const DIRECTORY: DirectoryCategory[] = [
+  {
+    id: 'Foundations',
+    title: 'Foundations & Theming',
+    summary: 'OKLCH colour scales, 44 WCAG contrast checks, 8 themes, density scaling, 17 font stacks and 40 SVG icons.',
+    items: [
+      { name: 'Design tokens', href: '?path=/docs/foundations-design-tokens--docs' },
+      { name: 'ThemeProvider', href: '?path=/story/getting-started-themes--gallery' },
+      { name: 'createTheme', href: '?path=/story/getting-started-themes--gallery' },
+      { name: 'withFont', href: '?path=/docs/foundations-design-tokens--docs' },
+      { name: 'withScaling', href: '?path=/story/getting-started-themes--gallery', isNew: true },
+      { name: 'Icons (40)', href: '?path=/docs/foundations-icons--docs' },
+    ],
+  },
+  {
+    id: 'Inputs & Actions',
+    title: 'Inputs & Actions',
+    summary: 'Buttons, clipboard actions, accessible fields, pickers, chips and multi-select comboboxes.',
+    items: [
+      { name: 'Button', href: '?path=/docs/inputs-actions-button--docs' },
+      { name: 'IconButton', href: '?path=/docs/inputs-actions-button--docs' },
+      { name: 'CopyButton', href: '?path=/docs/inputs-actions-button--docs', isNew: true },
+      { name: 'ButtonGroup', href: '?path=/docs/inputs-actions-button--docs' },
+      { name: 'Link', href: '?path=/docs/inputs-actions-button--docs' },
+      { name: 'Field', href: '?path=/docs/inputs-actions-text-forms--docs' },
+      { name: 'TextField', href: '?path=/docs/inputs-actions-text-forms--docs' },
+      { name: 'Textarea', href: '?path=/docs/inputs-actions-text-forms--docs' },
+      { name: 'TagInput', href: '?path=/docs/inputs-actions-taginput--docs', isNew: true },
+      { name: 'Select', href: '?path=/docs/inputs-actions-text-forms--docs' },
+      { name: 'Combobox', href: '?path=/docs/inputs-actions-text-forms--docs' },
+      { name: 'NumberField', href: '?path=/docs/inputs-actions-text-forms--docs' },
+      { name: 'Checkbox', href: '?path=/docs/inputs-actions-text-forms--docs' },
+      { name: 'RadioGroup', href: '?path=/docs/inputs-actions-text-forms--docs' },
+      { name: 'Switch', href: '?path=/docs/inputs-actions-text-forms--docs' },
+      { name: 'Slider', href: '?path=/docs/inputs-actions-text-forms--docs' },
+      { name: 'ColorPicker', href: '?path=/docs/inputs-actions-colorpicker--docs' },
+      { name: 'DatePicker', href: '?path=/docs/inputs-actions-date-time-pickers--docs' },
+      { name: 'DateRangePicker', href: '?path=/docs/inputs-actions-date-time-pickers--docs' },
+      { name: 'TimePicker', href: '?path=/docs/inputs-actions-date-time-pickers--docs' },
+      { name: 'Calendar', href: '?path=/docs/inputs-actions-date-time-pickers--docs' },
+      { name: 'SegmentedControl', href: '?path=/docs/inputs-actions-segmentedcontrol--docs' },
+      { name: 'ToggleGroup', href: '?path=/docs/inputs-actions-segmentedcontrol--docs' },
+      { name: 'PinInput', href: '?path=/docs/inputs-actions-pininput--docs' },
+      { name: 'FileUpload', href: '?path=/docs/inputs-actions-fileupload--docs' },
+      { name: 'Rating', href: '?path=/docs/inputs-actions-rating--docs' },
+    ],
+  },
+  {
+    id: 'Data Display',
+    title: 'Data Display',
+    summary: 'Sortable data grids, syntax code blocks, carousels, name-coloured avatars, trees, stats and timelines.',
+    items: [
+      { name: 'DataTable', href: '?path=/docs/data-display-datatable--docs' },
+      { name: 'CodeBlock', href: '?path=/docs/data-display-codeblock--docs', isNew: true },
+      { name: 'Code', href: '?path=/docs/data-display-codeblock--docs', isNew: true },
+      { name: 'Carousel', href: '?path=/docs/data-display-carousel--docs' },
+      { name: 'Table', href: '?path=/docs/data-display-tables-cards--docs' },
+      { name: 'Card', href: '?path=/docs/data-display-tables-cards--docs' },
+      { name: 'Avatar', href: '?path=/docs/data-display-tables-cards--docs' },
+      { name: 'AvatarGroup', href: '?path=/docs/data-display-tables-cards--docs', isNew: true },
+      { name: 'Badge', href: '?path=/docs/data-display-tables-cards--docs' },
+      { name: 'Tag', href: '?path=/docs/data-display-tables-cards--docs' },
+      { name: 'Accordion', href: '?path=/docs/data-display-tables-cards--docs' },
+      { name: 'EmptyState', href: '?path=/docs/data-display-tables-cards--docs' },
+      { name: 'Stat', href: '?path=/docs/data-display-stat--docs' },
+      { name: 'DescriptionList', href: '?path=/docs/data-display-descriptionlist--docs' },
+      { name: 'Timeline', href: '?path=/docs/data-display-timeline--docs' },
+      { name: 'TreeView', href: '?path=/docs/data-display-treeview--docs' },
+    ],
+  },
+  {
+    id: 'Feedback',
+    title: 'Feedback',
+    summary: 'Page-wide banners, soft/outline/accent inline alerts, promise toasts, progress bars and skeletons.',
+    items: [
+      { name: 'Banner', href: '?path=/docs/feedback-banner--docs' },
+      { name: 'Alert', href: '?path=/docs/feedback-alerts-toasts--docs' },
+      { name: 'Toaster & toast()', href: '?path=/docs/feedback-alerts-toasts--docs' },
+      { name: 'Progress', href: '?path=/docs/feedback-alerts-toasts--docs' },
+      { name: 'Spinner', href: '?path=/docs/feedback-alerts-toasts--docs' },
+      { name: 'Skeleton', href: '?path=/docs/feedback-alerts-toasts--docs' },
+    ],
+  },
+  {
+    id: 'Navigation & Layout',
+    title: 'Navigation & Layout',
+    summary: 'Collapsible sidebars, split-pane resizables, steppers, desktop menubars, tabs and responsive grids.',
+    items: [
+      { name: 'Sidebar', href: '?path=/docs/navigation-layout-sidebar--docs' },
+      { name: 'Resizable', href: '?path=/docs/navigation-layout-resizable--docs' },
+      { name: 'Stepper', href: '?path=/docs/navigation-layout-stepper--docs' },
+      { name: 'Menubar', href: '?path=/docs/navigation-layout-menus--docs' },
+      { name: 'ContextMenu', href: '?path=/docs/navigation-layout-menus--docs' },
+      { name: 'Tabs', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
+      { name: 'Breadcrumbs', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
+      { name: 'Pagination', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
+      { name: 'Collapsible', href: '?path=/docs/navigation-layout-collapsible--docs' },
+      { name: 'Box / Stack / Grid', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
+      { name: 'Container / Divider', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
+    ],
+  },
+  {
+    id: 'Overlays & Utilities',
+    title: 'Overlays & Templates',
+    summary: '⌘K command palette, focus-trapped dialogs, drawers, popovers, hover cards and full-page templates.',
+    items: [
+      { name: 'CommandPalette', href: '?path=/docs/overlays-utilities-commandpalette--docs' },
+      { name: 'Dialog', href: '?path=/docs/overlays-utilities-dialogs-drawers--docs' },
+      { name: 'AlertDialog', href: '?path=/docs/overlays-utilities-dialogs-drawers--docs' },
+      { name: 'Drawer', href: '?path=/docs/overlays-utilities-dialogs-drawers--docs' },
+      { name: 'DropdownMenu', href: '?path=/docs/overlays-utilities-dialogs-drawers--docs' },
+      { name: 'Popover', href: '?path=/docs/overlays-utilities-dialogs-drawers--docs' },
+      { name: 'Tooltip', href: '?path=/docs/overlays-utilities-dialogs-drawers--docs' },
+      { name: 'HoverCard', href: '?path=/docs/overlays-utilities-hovercard--docs' },
+      { name: 'Kbd', href: '?path=/docs/overlays-utilities-kbd-scrollarea--docs' },
+      { name: 'ScrollArea', href: '?path=/docs/overlays-utilities-kbd-scrollarea--docs' },
+      { name: 'App Shell Template', href: '?path=/story/templates-app-shell--dashboard' },
+      { name: 'Settings Template', href: '?path=/story/templates-settings-page--settings-page' },
+    ],
+  },
+];
+
+const GUIDE_CARDS = [
   {
     title: 'Themes Gallery',
-    badge: '8 themes',
-    desc: 'Compare Default, Violet, Teal, Anime, Pixel, Brutalist, Sketch and Neon side by side.',
+    badge: '8 themes · 3 densities',
+    desc: 'Compare Default, Violet, Teal, Anime, Pixel, Brutalist, Sketch and Neon across light, dark and density scales.',
     href: '?path=/story/getting-started-themes--gallery',
     icon: <SunIcon size="sm" />,
   },
   {
     title: 'Design Tokens',
-    badge: 'OKLCH',
-    desc: 'Interactive explorer for WCAG AA semantic colours, palettes, typography, radius and spacing.',
+    badge: 'OKLCH · 17 fonts',
+    desc: 'Inspect 44 contrast-checked semantic roles, palettes, font stacks, spacing, focus halos and shadows.',
     href: '?path=/docs/foundations-design-tokens--docs',
     icon: <ChartIcon size="sm" />,
   },
   {
     title: 'Icons Library',
     badge: '40 icons',
-    desc: 'Search and copy tree-shakeable SVG icons from @yourorg/icons or build your own.',
+    desc: 'Search and copy tree-shakeable stroke icons from @yourorg/icons or build custom icons with createIcon().',
     href: '?path=/docs/foundations-icons--docs',
     icon: <FolderIcon size="sm" />,
   },
   {
     title: 'App Shell Template',
     badge: 'Live demo',
-    desc: 'Full workspace dashboard with Sidebar, Banner, CommandPalette, Stats and Timeline.',
+    desc: 'Production workspace dashboard combining Sidebar, Banner, CommandPalette, Stats, Stepper and Timeline.',
     href: '?path=/story/templates-app-shell--dashboard',
     icon: <HomeIcon size="sm" />,
   },
   {
     title: 'Usage Guidelines',
-    badge: 'Guide',
-    desc: 'When to pick Banner vs Alert vs Toast, DataTable vs Table, accessibility & SSR.',
+    badge: 'Best practices',
+    desc: 'When to choose Banner vs Alert vs Toast, DataTable vs Table, controlled state patterns, a11y and SSR.',
     href: '?path=/docs/getting-started-usage-guidelines--docs',
     icon: <SettingsIcon size="sm" />,
   },
   {
     title: 'Migration Guide',
     badge: 'v0.4',
-    desc: 'Upgrading to v0.4 & v0.3, surface/focus foundations, standalone @yourorg/icons and new APIs.',
+    desc: 'Upgrading to v0.4 & v0.3: layered dark surfaces, field focus halos, density scaling and opt-out recipes.',
     href: '?path=/docs/getting-started-migration-guide--docs',
     icon: <ExternalLinkIcon size="sm" />,
   },
 ];
 
+function buildStudioSnippet(themeId: string, fontId: string, scalingId: string, scheme: ColorScheme): string {
+  const themeEntry = STUDIO_THEMES.find((t) => t.id === themeId) ?? STUDIO_THEMES[0]!;
+  const fontEntry = STUDIO_FONTS.find((f) => f.id === fontId) ?? STUDIO_FONTS[0]!;
+  let expr = themeEntry.expr;
+  if (fontEntry.stackKey) {
+    expr = `withFont(${expr}, FONT_STACKS.${fontEntry.stackKey})`;
+  }
+  if (scalingId !== '1') {
+    expr = `withScaling(${expr}, ${scalingId})`;
+  }
+  if (expr === 'undefined') {
+    return `<ThemeProvider colorScheme="${scheme}">\n  <App />\n</ThemeProvider>`;
+  }
+  return `<ThemeProvider theme={${expr}} colorScheme="${scheme}">\n  <App />\n</ThemeProvider>`;
+}
+
 /**
- * MUI-inspired Docs landing experience rendered at the top of Introduction.mdx:
- * hero header, metrics strip, interactive live theme playground, quick-install tabs and start-here grid.
+ * Flagship Docs landing page rendered in Introduction.mdx:
+ * synced to the global Scheme / Theme / Density / Font toolbar, with split Bento hero,
+ * interactive 8-theme studio, CodeBlock quick-start pair, searchable component directory and guides grid.
  */
 export function IntroLanding() {
-  const docsScheme = useDocsScheme();
-  const [selectedTheme, setSelectedTheme] = React.useState('default');
-  const [schemeOverride, setSchemeOverride] = React.useState<ColorScheme | null>(null);
+  const { scheme: docsScheme, themeId: docsThemeId, font: docsFont, scaling: docsScaling, theme: docsTheme } = useDocsGlobals();
+
+  const [heroTab, setHeroTab] = React.useState('controls');
   const [pkgMgr, setPkgMgr] = React.useState<'pnpm' | 'npm' | 'yarn'>('pnpm');
-  const [copiedCmd, setCopiedCmd] = React.useState(false);
-  const [progress, setProgress] = React.useState(68);
+  const [studioThemeOverride, setStudioThemeOverride] = React.useState<{ base: string; value: string } | null>(null);
+  const [studioSchemeOverride, setStudioSchemeOverride] = React.useState<{ base: ColorScheme; value: ColorScheme } | null>(null);
+  const [studioScalingOverride, setStudioScalingOverride] = React.useState<{ base: string; value: string } | null>(null);
+  const [studioFontOverride, setStudioFontOverride] = React.useState<{ base: string; value: string } | null>(null);
+
+  const [progress, setProgress] = React.useState(72);
   const [notified, setNotified] = React.useState(true);
+  const [dirCategory, setDirCategory] = React.useState<string>('All');
+  const [dirQuery, setDirQuery] = React.useState('');
 
-  const scheme: ColorScheme = schemeOverride ?? docsScheme;
-  const setScheme = (next: ColorScheme | ((prev: ColorScheme) => ColorScheme)) => {
-    setSchemeOverride((prev) => {
-      const current = prev ?? docsScheme;
-      return typeof next === 'function' ? next(current) : next;
-    });
-  };
+  const normalizedDocsScaling = docsScaling === '0.9' || docsScaling === '1.1' ? docsScaling : '1';
+  const studioThemeId = studioThemeOverride?.base === docsThemeId ? studioThemeOverride.value : docsThemeId;
+  const studioScheme: ColorScheme = studioSchemeOverride?.base === docsScheme ? studioSchemeOverride.value : docsScheme;
+  const studioScaling = studioScalingOverride?.base === normalizedDocsScaling ? studioScalingOverride.value : normalizedDocsScaling;
+  const studioFont = studioFontOverride?.base === docsFont ? studioFontOverride.value : docsFont;
 
-  const active = themeChoices.find((t) => t.id === selectedTheme) ?? themeChoices[0]!;
+  const studioResolvedTheme = React.useMemo(
+    () => resolveStorybookTheme(studioThemeId, studioFont, studioScaling),
+    [studioThemeId, studioFont, studioScaling],
+  );
+  const studioSnippet = buildStudioSnippet(studioThemeId, studioFont, studioScaling, studioScheme);
 
-  const navigate = (href: string) => {
-    if (typeof window !== 'undefined') {
-      const target = window.top ?? window;
-      target.location.href = `${target.location.pathname}${href}`;
-    }
-  };
-
-  const copyInstall = () => {
-    void navigator.clipboard?.writeText(installCommands[pkgMgr]);
-    setCopiedCmd(true);
-    window.setTimeout(() => setCopiedCmd(false), 1500);
-  };
+  const q = dirQuery.trim().toLowerCase();
+  const filteredDirectory = DIRECTORY
+    .filter((cat) => dirCategory === 'All' || cat.id === dirCategory)
+    .map((cat) => ({
+      ...cat,
+      items: cat.items.filter((item) => !q || item.name.toLowerCase().includes(q) || cat.title.toLowerCase().includes(q)),
+    }))
+    .filter((cat) => cat.items.length > 0);
 
   return (
-    <ThemeProvider colorScheme={docsScheme} style={{ background: 'transparent' }}>
-      <Stack gap={8} style={{ marginBottom: 32 }}>
-        {/* Hero section */}
-        <div
+    <ThemeProvider colorScheme={docsScheme} theme={docsTheme} style={{ background: 'transparent' }}>
+      <Stack gap={10} style={{ marginBottom: 36 }}>
+        {/* 1. Split Bento Hero */}
+        <section
+          aria-label="Library overview"
           style={{
             position: 'relative',
-            padding: '36px 32px',
-            borderRadius: 18,
+            padding: '32px 28px',
+            borderRadius: 'var(--ui-radius-xl)',
             border: '1px solid var(--ui-color-border)',
             background:
               docsScheme === 'dark'
-                ? 'radial-gradient(640px 260px at 90% -15%, rgba(76, 125, 254, 0.2), transparent 65%), linear-gradient(180deg, #101420 0%, #0b0e16 100%)'
-                : 'radial-gradient(640px 260px at 92% -10%, color-mix(in srgb, var(--ui-color-accent) 14%, transparent), transparent 65%), linear-gradient(180deg, var(--ui-color-surface) 0%, var(--ui-color-surface-subtle) 100%)',
-            boxShadow: 'var(--ui-shadow-sm)',
+                ? 'radial-gradient(620px 280px at 88% -10%, color-mix(in srgb, var(--ui-color-accent) 24%, transparent), transparent 68%), linear-gradient(180deg, var(--ui-color-surface-raised) 0%, var(--ui-color-bg) 100%)'
+                : 'radial-gradient(620px 280px at 90% -12%, color-mix(in srgb, var(--ui-color-accent) 15%, transparent), transparent 68%), linear-gradient(180deg, var(--ui-color-surface) 0%, var(--ui-color-surface-subtle) 100%)',
+            boxShadow: 'inset 0 1px 0 var(--ui-color-surface-highlight), var(--ui-shadow-sm)',
           }}
         >
-          <Stack gap={4}>
-            <Stack direction="row" gap={2} align="center" wrap>
-              <Badge tone="accent" variant="subtle">v0.3</Badge>
-              <Badge tone="neutral" variant="outline">51 Components</Badge>
-              <Badge tone="neutral" variant="outline">40 Icons</Badge>
-              <Badge tone="success" variant="subtle">126 Tests · WCAG AA</Badge>
-            </Stack>
-
-            <div style={{ maxWidth: 680 }}>
-              <Heading level={1} size="4xl" style={{ margin: '0 0 10px', letterSpacing: '-0.03em' }}>
-                Build accessible, themeable React interfaces faster
-              </Heading>
-              <Text size="lg" tone="secondary" style={{ margin: 0 }}>
-                A complete React 18/19 component library powered by OKLCH design tokens, CSS cascade layers, Radix focus
-                &amp; ARIA primitives, and one-prop expressive themes.
-              </Text>
-            </div>
-
-            <Stack direction="row" gap={3} align="center" wrap style={{ paddingTop: 4 }}>
-              <Button onClick={() => navigate('?path=/story/templates-app-shell--dashboard')}>
-                Explore App Shell
-              </Button>
-              <Button variant="outline" tone="neutral" onClick={() => navigate('?path=/story/getting-started-themes--gallery')}>
-                Browse Themes
-              </Button>
-              <Button variant="ghost" tone="neutral" onClick={() => navigate('?path=/docs/foundations-design-tokens--docs')}>
-                Design Tokens
-              </Button>
-              <Button
-                asChild
-                variant="link"
-                tone="neutral"
-                endIcon={<ExternalLinkIcon size={14} />}
-              >
-                <a href="https://github.com/chenho1998/ui-library" target="_blank" rel="noopener noreferrer">
-                  GitHub
-                </a>
-              </Button>
-            </Stack>
-          </Stack>
-        </div>
-
-        {/* Interactive live theme showcase */}
-        <DemoFrame
-          title="Interactive theme switcher"
-          description="Try switching themes and light/dark mode — every control updates from one ThemeProvider prop."
-          badge={active.snippet}
-          flush
-          actions={
-            <Stack direction="row" gap={1} align="center" wrap>
-              {themeChoices.map((t) => (
-                <Button
-                  key={t.id}
-                  size="sm"
-                  variant={selectedTheme === t.id ? 'solid' : 'ghost'}
-                  tone={selectedTheme === t.id ? 'accent' : 'neutral'}
-                  onClick={() => {
-                    setSelectedTheme(t.id);
-                    if (t.id === 'neon') setScheme('dark');
-                  }}
-                >
-                  {t.label}
-                </Button>
-              ))}
-              <Button
-                size="sm"
-                variant="outline"
-                tone="neutral"
-                aria-label="Toggle light or dark scheme"
-                startIcon={scheme === 'dark' ? <SunIcon size={14} /> : <MoonIcon size={14} />}
-                onClick={() => setScheme((s) => (s === 'dark' ? 'light' : 'dark'))}
-              >
-                {scheme === 'dark' ? 'Light' : 'Dark'}
-              </Button>
-            </Stack>
-          }
-        >
-          <ThemeProvider theme={active.theme} colorScheme={scheme} style={{ padding: 24 }}>
+          <Grid minChildWidth="320px" gap={6} stretch style={{ alignItems: 'center' }}>
             <Stack gap={4}>
-              <Banner
-                tone="accent"
-                title="Live preview"
-                action={
-                  <Button size="sm" variant="outline" tone="neutral" onClick={() => setProgress((p) => (p >= 100 ? 25 : p + 16))}>
-                    Advance progress
-                  </Button>
-                }
-              >
-                Everything inside this frame uses <code>{active.snippet}</code> in {scheme} mode.
-              </Banner>
-              <Grid minChildWidth="320px" gap={4} stretch>
-                <Card variant="outline">
-                  <Card.Header>
-                    <Card.Title level={3}>Release settings</Card.Title>
-                    <Card.Description>Changes apply immediately across your workspace.</Card.Description>
-                  </Card.Header>
-                  <Stack gap={3}>
-                    <TextField label="Workspace name" defaultValue="Acme Design System" />
-                    <Switch
-                      label="Auto-publish Storybook"
-                      description="Deploy GitHub Pages on merge to main."
-                      checked={notified}
-                      onCheckedChange={setNotified}
-                    />
-                    <Stack direction="row" gap={2}>
-                      <Button size="sm" onClick={() => toast.success('Settings saved')}>Save</Button>
-                      <Button size="sm" variant="outline" tone="neutral">Cancel</Button>
-                    </Stack>
-                  </Stack>
-                </Card>
-                <Card variant="outline">
-                  <Card.Header>
-                    <Card.Title level={3}>Build health</Card.Title>
-                    <Card.Description>Automated contrast, a11y and bundle budgets.</Card.Description>
-                  </Card.Header>
-                  <Stack gap={3}>
-                    <Progress label="CSS budget (14.5 / 16 KB)" value={progress} showValue />
-                    <Stack direction="row" gap={2} wrap>
-                      <Badge tone="success">126 tests</Badge>
-                      <Badge tone="info">16 visual checks</Badge>
-                      <Badge tone="accent">Tree-shakeable</Badge>
-                    </Stack>
-                    <Alert tone="success" title="All contrast checks passed">
-                      22 semantic token pairs (44 checks) verified in light and dark.
-                    </Alert>
-                  </Stack>
-                </Card>
-              </Grid>
-            </Stack>
-          </ThemeProvider>
-        </DemoFrame>
+              <Stack direction="row" gap={2} align="center" wrap>
+                <Badge tone="accent" variant="solid" size="sm">v0.4</Badge>
+                <Badge tone="neutral" variant="outline" size="sm">55 Components</Badge>
+                <Badge tone="neutral" variant="outline" size="sm">40 Icons</Badge>
+                <Badge tone="success" variant="subtle" size="sm">129 Tests · WCAG AA</Badge>
+              </Stack>
 
-        {/* Quick Install bar with package-manager tabs & dark terminal block */}
-        <div
-          style={{
-            border: '1px solid var(--ui-color-border)',
-            borderRadius: 12,
-            overflow: 'hidden',
-            background: '#0b0f19',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '8px 12px',
-              borderBottom: '1px solid #1d2538',
-              background: '#0e1320',
-            }}
-          >
-            <Stack direction="row" gap={1}>
-              {(['pnpm', 'npm', 'yarn'] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setPkgMgr(m)}
-                  style={{
-                    height: 26,
-                    padding: '0 10px',
-                    borderRadius: 6,
-                    border: `1px solid ${pkgMgr === m ? '#3b5bdb' : 'transparent'}`,
-                    background: pkgMgr === m ? '#1a274c' : 'transparent',
-                    color: pkgMgr === m ? '#bfdbfe' : '#94a3b8',
-                    fontFamily: 'var(--ui-font-mono)',
-                    fontSize: 12,
-                    fontWeight: pkgMgr === m ? 600 : 500,
-                    cursor: 'pointer',
-                  }}
+              <Stack gap={2}>
+                <Heading level={1} size="4xl" style={{ margin: 0, letterSpacing: '-0.03em' }}>
+                  Accessible, expressive React interfaces built on OKLCH tokens
+                </Heading>
+                <Text size="md" tone="secondary" style={{ margin: 0, lineHeight: 1.65 }}>
+                  Production-ready React 18/19 primitives powered by Radix focus &amp; ARIA behaviour, CSS{' '}
+                  <Code>@layer</Code> styling, 8 expressive themes, live density scaling and 17 font stacks.
+                </Text>
+              </Stack>
+
+              <Stack direction="row" gap={2} align="center" wrap>
+                <Button onClick={() => navigateTop('?path=/story/templates-app-shell--dashboard')}>
+                  Explore App Shell
+                </Button>
+                <Button
+                  variant="outline"
+                  tone="neutral"
+                  startIcon={<SunIcon size="sm" />}
+                  onClick={() => navigateTop('?path=/story/getting-started-themes--gallery')}
                 >
-                  {m}
-                </button>
-              ))}
-            </Stack>
-            <button
-              type="button"
-              onClick={copyInstall}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5,
-                height: 26,
-                padding: '0 10px',
-                borderRadius: 6,
-                border: `1px solid ${copiedCmd ? '#166534' : '#26314a'}`,
-                background: copiedCmd ? '#0d2a1b' : '#141b2c',
-                color: copiedCmd ? '#86efac' : '#cbd5e1',
-                fontFamily: 'inherit',
-                fontSize: 12,
-                fontWeight: 500,
-                cursor: 'pointer',
-              }}
-            >
-              {copiedCmd ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
-              <span>{copiedCmd ? 'Copied!' : 'Copy'}</span>
-            </button>
-          </div>
-          <pre style={{ margin: 0, padding: '14px 18px', fontFamily: 'var(--ui-font-mono)', fontSize: 13, lineHeight: 1.65 }}>
-            <code>
-              {installCommands[pkgMgr].split('\n').map((line, i) => (
-                <div key={i}>{highlightLine(line, 'bash')}</div>
-              ))}
-            </code>
-          </pre>
-        </div>
+                  Themes Gallery
+                </Button>
+                <Button
+                  variant="outline"
+                  tone="neutral"
+                  startIcon={<ChartIcon size="sm" />}
+                  onClick={() => navigateTop('?path=/docs/foundations-design-tokens--docs')}
+                >
+                  Design Tokens
+                </Button>
+                <Button
+                  asChild
+                  variant="ghost"
+                  tone="neutral"
+                  endIcon={<ExternalLinkIcon size={14} />}
+                >
+                  <a href="https://github.com/chenho1998/ui-library" target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
+                </Button>
+              </Stack>
 
-        {/* Start here card grid */}
-        <Stack gap={3}>
-          <Heading level={2} size="xl" style={{ margin: 0 }}>Start exploring</Heading>
-          <Grid minChildWidth="260px" gap={4}>
-            {guideCards.map((item) => (
-              <Card
-                key={item.title}
-                variant="outline"
-                padding="sm"
-                interactive
-                role="button"
-                tabIndex={0}
-                onClick={() => navigate(item.href)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    navigate(item.href);
-                  }
+              <CodeBlock
+                language="bash"
+                title="Install"
+                code={INSTALL_COMMANDS[pkgMgr]}
+                actions={
+                  <Stack direction="row" gap={1}>
+                    {(['pnpm', 'npm', 'yarn'] as const).map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => setPkgMgr(m)}
+                        style={{
+                          height: 24,
+                          padding: '0 8px',
+                          borderRadius: 5,
+                          border: `1px solid ${pkgMgr === m ? '#3b5bdb' : 'transparent'}`,
+                          background: pkgMgr === m ? '#1a274c' : 'transparent',
+                          color: pkgMgr === m ? '#bfdbfe' : '#94a3b8',
+                          fontFamily: 'var(--ui-font-mono)',
+                          fontSize: 11.5,
+                          fontWeight: pkgMgr === m ? 600 : 500,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {m}
+                      </button>
+                    ))}
+                  </Stack>
+                }
+              />
+            </Stack>
+
+            {/* Right-column interactive showcase card */}
+            <Card variant="elevated" padding="sm" style={{ gap: 14 }}>
+              <Stack direction="row" justify="between" align="center" gap={2} wrap>
+                <Stack direction="row" gap={2} align="center">
+                  <AvatarGroup aria-label="Design system maintainers" size="xs" max={4}>
+                    <Avatar name="Aisha Rahman" />
+                    <Avatar name="Daniel Lim" />
+                    <Avatar name="Wei Ling Tan" />
+                    <Avatar name="Marcus Wong" />
+                    <Avatar name="Priya Nair" />
+                  </AvatarGroup>
+                  <Text size="xs" tone="secondary">v0.4 Foundations</Text>
+                </Stack>
+                <SegmentedControl
+                  size="sm"
+                  aria-label="Hero showcase view"
+                  value={heroTab}
+                  onValueChange={setHeroTab}
+                  items={[
+                    { value: 'controls', label: 'Controls' },
+                    { value: 'metrics', label: 'Budgets' },
+                  ]}
+                />
+              </Stack>
+
+              {heroTab === 'controls' ? (
+                <Stack gap={3}>
+                  <TagInput
+                    size="sm"
+                    label="Release capabilities"
+                    defaultValue={['OKLCH Tokens', 'Radix ARIA', 'Roboto']}
+                    placeholder="Add tag…"
+                    maxTags={5}
+                  />
+                  <Switch
+                    size="sm"
+                    label="Enforce 44 WCAG contrast checks on build"
+                    defaultChecked
+                  />
+                  <Stack direction="row" justify="between" align="center" gap={2} wrap>
+                    <CopyButton value="pnpm add @yourorg/ui" label="Copy install" />
+                    <Button size="sm" onClick={() => toast.success('Preview notification triggered')}>
+                      Trigger toast
+                    </Button>
+                  </Stack>
+                </Stack>
+              ) : (
+                <Stack gap={3}>
+                  <Grid minChildWidth="135px" gap={3} stretch>
+                    <Card variant="subtle" padding="sm">
+                      <Stat label="CSS bundle" value="15.2 KB" change={-4.8} invertTrend changeLabel="budget 16 KB" />
+                    </Card>
+                    <Card variant="subtle" padding="sm">
+                      <Stat label="Contrast checks" value="44 / 44" change={46.7} changeLabel="WCAG AA" />
+                    </Card>
+                  </Grid>
+                  <Alert tone="success" variant="accent" title="Zero runtime style overhead">
+                    Tokens compile to static CSS variables inside <Code>@layer ui</Code>.
+                  </Alert>
+                </Stack>
+              )}
+            </Card>
+          </Grid>
+        </section>
+
+        {/* 2. Interactive Theme, Density & Font Studio */}
+        <section aria-labelledby="live-studio">
+          <Stack gap={3}>
+            <Stack direction="row" justify="between" align="end" gap={2} wrap>
+              <Stack gap={1}>
+                <Heading level={2} size="xl" id="live-studio" style={{ margin: 0 }}>
+                  Interactive theme, density &amp; font studio
+                </Heading>
+                <Text size="sm" tone="secondary">
+                  Switch all 8 themes, density multipliers and fonts below — or use the global toolbar at the top of Storybook.
+                </Text>
+              </Stack>
+              <Badge tone="accent" variant="subtle">Synced with toolbar</Badge>
+            </Stack>
+
+            <DemoFrame
+              title="Live component matrix"
+              description="Every component inside this stage responds to one ThemeProvider prop."
+              badge={`${studioThemeId} · ${studioScaling}× · ${studioFont === 'theme' ? 'auto font' : studioFont}`}
+              flush
+              actions={
+                <Button
+                  size="sm"
+                  variant="outline"
+                  tone="neutral"
+                  aria-label="Toggle studio colour scheme"
+                  startIcon={studioScheme === 'dark' ? <SunIcon size={14} /> : <MoonIcon size={14} />}
+                  onClick={() => setStudioSchemeOverride({ base: docsScheme, value: studioScheme === 'dark' ? 'light' : 'dark' })}
+                >
+                  {studioScheme === 'dark' ? 'Light' : 'Dark'}
+                </Button>
+              }
+            >
+              {/* Studio Control Strip */}
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 10,
+                  padding: '12px 20px',
+                  borderBottom: '1px solid var(--ui-color-border)',
+                  background: 'var(--ui-color-surface-subtle)',
                 }}
               >
-                <Stack gap={2}>
-                  <Stack direction="row" justify="between" align="center">
-                    <span
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: 32,
-                        height: 32,
-                        borderRadius: 8,
-                        background: 'var(--ui-color-accent-subtle)',
-                        color: 'var(--ui-color-accent-text)',
-                      }}
-                    >
-                      {item.icon}
-                    </span>
-                    <Badge size="sm" tone="neutral">{item.badge}</Badge>
-                  </Stack>
-                  <Text weight="semibold" size="md">{item.title}</Text>
-                  <Text size="sm" tone="secondary">{item.desc}</Text>
+                <Stack direction="row" gap={1} align="center" wrap>
+                  {STUDIO_THEMES.map((t) => {
+                    const active = studioThemeId === t.id;
+                    return (
+                      <Button
+                        key={t.id}
+                        size="sm"
+                        variant={active ? 'solid' : 'ghost'}
+                        tone={active ? 'accent' : 'neutral'}
+                        startIcon={
+                          <span
+                            aria-hidden="true"
+                            style={{
+                              width: 8,
+                              height: 8,
+                              borderRadius: 999,
+                              background: active ? 'currentcolor' : t.dot,
+                            }}
+                          />
+                        }
+                        onClick={() => {
+                          setStudioThemeOverride({ base: docsThemeId, value: t.id });
+                          if (t.id === 'neon' && studioSchemeOverride === null && docsScheme === 'light') {
+                            setStudioSchemeOverride({ base: docsScheme, value: 'dark' });
+                          }
+                        }}
+                      >
+                        {t.label}
+                      </Button>
+                    );
+                  })}
                 </Stack>
-              </Card>
-            ))}
-          </Grid>
-        </Stack>
+
+                <Stack direction="row" gap={2} align="center" wrap>
+                  <SegmentedControl
+                    size="sm"
+                    aria-label="Studio density"
+                    value={studioScaling}
+                    onValueChange={(v) => setStudioScalingOverride({ base: normalizedDocsScaling, value: v })}
+                    items={[
+                      { value: '0.9', label: '0.9×' },
+                      { value: '1', label: '1×' },
+                      { value: '1.1', label: '1.1×' },
+                    ]}
+                  />
+                  <SegmentedControl
+                    size="sm"
+                    aria-label="Studio font"
+                    value={STUDIO_FONTS.some((f) => f.id === studioFont) ? studioFont : 'theme'}
+                    onValueChange={(v) => setStudioFontOverride({ base: docsFont, value: v })}
+                    items={STUDIO_FONTS.slice(0, 4).map((f) => ({ value: f.id, label: f.label }))}
+                  />
+                </Stack>
+              </div>
+
+              <ThemeProvider theme={studioResolvedTheme} colorScheme={studioScheme} style={{ padding: 24 }}>
+                <Stack gap={4}>
+                  <Banner
+                    tone="accent"
+                    title="Live themed stage"
+                    action={
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        tone="neutral"
+                        onClick={() => setProgress((p) => (p >= 100 ? 28 : Math.min(100, p + 18)))}
+                      >
+                        Advance progress
+                      </Button>
+                    }
+                  >
+                    Rendering in <strong>{studioScheme}</strong> mode at <strong>{studioScaling}×</strong> density.
+                  </Banner>
+
+                  <Grid minChildWidth="280px" gap={4} stretch>
+                    <Card variant="outline">
+                      <Card.Header>
+                        <Card.Title level={3}>Workspace settings</Card.Title>
+                        <Card.Description>Unified field outlines and soft focus halos.</Card.Description>
+                      </Card.Header>
+                      <Stack gap={3}>
+                        <TextField label="Workspace name" defaultValue="Acme Design System" />
+                        <TagInput label="Stack tags" defaultValue={['React', 'Tokens']} placeholder="Add tag…" maxTags={4} />
+                        <Switch
+                          label="Auto-publish Storybook"
+                          description="Deploy GitHub Pages on merge to main."
+                          checked={notified}
+                          onCheckedChange={setNotified}
+                        />
+                        <Stack direction="row" gap={2} wrap>
+                          <Button size="sm" onClick={() => toast.success('Settings saved')}>Save</Button>
+                          <Button size="sm" variant="outline" tone="neutral">Reset</Button>
+                        </Stack>
+                      </Stack>
+                    </Card>
+
+                    <Card variant="outline">
+                      <Card.Header>
+                        <Card.Title level={3}>Release readiness</Card.Title>
+                        <Card.Description>Automated contrast, a11y and bundle budgets.</Card.Description>
+                      </Card.Header>
+                      <Stack gap={3}>
+                        <Progress label="CSS budget (15.2 / 16 KB)" value={progress} showValue />
+                        <Stack direction="row" gap={2} align="center" justify="between" wrap>
+                          <AvatarGroup aria-label="Reviewers" size="sm" max={3}>
+                            <Avatar name="Aisha Rahman" />
+                            <Avatar name="Daniel Lim" />
+                            <Avatar name="Priya Nair" />
+                            <Avatar name="Ravi Kumar" />
+                          </AvatarGroup>
+                          <Stack direction="row" gap={1} wrap>
+                            <Badge tone="success">129 tests</Badge>
+                            <Badge tone="info">16 visual</Badge>
+                          </Stack>
+                        </Stack>
+                        <Alert tone="success" title="All 44 contrast checks passed">
+                          22 semantic pairs verified across light &amp; dark surfaces.
+                        </Alert>
+                        <CodeBlock surface="surface" language="tsx" title="Live snippet" code={studioSnippet} />
+                      </Stack>
+                    </Card>
+                  </Grid>
+                </Stack>
+              </ThemeProvider>
+            </DemoFrame>
+          </Stack>
+        </section>
+
+        {/* 3. Quick Usage & Custom Theming */}
+        <section aria-labelledby="quick-usage">
+          <Stack gap={3}>
+            <Stack gap={1}>
+              <Heading level={2} size="xl" id="quick-usage" style={{ margin: 0 }}>
+                Quick usage &amp; custom theming
+              </Heading>
+              <Text size="sm" tone="secondary">
+                Import <Code>@yourorg/ui/styles.css</Code> once, wrap your app in <Code>ThemeProvider</Code>, and customise palettes, density or fonts in a few lines.
+              </Text>
+            </Stack>
+            <Grid minChildWidth="340px" gap={4} stretch>
+              <CodeBlock
+                title="App.tsx"
+                language="tsx"
+                showLineNumbers
+                highlightLines={[6, 7]}
+                code={QUICK_USAGE_CODE}
+              />
+              <CodeBlock
+                title="theme.ts"
+                language="tsx"
+                showLineNumbers
+                highlightLines={[4, 8, 11]}
+                code={CUSTOM_THEME_CODE}
+              />
+            </Grid>
+          </Stack>
+        </section>
+
+        {/* 4. Interactive Searchable Component Directory */}
+        <section aria-labelledby="component-directory">
+          <Stack gap={4}>
+            <Stack direction="row" justify="between" align="end" gap={3} wrap>
+              <Stack gap={1}>
+                <Heading level={2} size="xl" id="component-directory" style={{ margin: 0 }}>
+                  Component directory
+                </Heading>
+                <Text size="sm" tone="secondary">
+                  Browse all 55 accessible components, theming utilities and full-page templates. Click any pill to open its interactive docs.
+                </Text>
+              </Stack>
+              <div style={{ width: 260, maxWidth: '100%' }}>
+                <TextField
+                  size="sm"
+                  label="Filter components"
+                  hideLabel
+                  placeholder="Filter 55 components…"
+                  value={dirQuery}
+                  onChange={(e) => setDirQuery(e.target.value)}
+                  startAdornment={<SearchIcon size="sm" />}
+                />
+              </div>
+            </Stack>
+
+            <Stack direction="row" gap={1} wrap>
+              {['All', ...DIRECTORY.map((c) => c.id)].map((cat) => {
+                const active = dirCategory === cat;
+                return (
+                  <Button
+                    key={cat}
+                    size="sm"
+                    variant={active ? 'solid' : 'outline'}
+                    tone={active ? 'accent' : 'neutral'}
+                    onClick={() => setDirCategory(cat)}
+                  >
+                    {cat}
+                  </Button>
+                );
+              })}
+            </Stack>
+
+            <Grid minChildWidth="300px" gap={4} stretch>
+              {filteredDirectory.map((cat) => (
+                <Card key={cat.id} variant="outline" padding="sm" style={{ gap: 12 }}>
+                  <Stack gap={1}>
+                    <Stack direction="row" justify="between" align="center" gap={2}>
+                      <Heading level={3} size="md" style={{ margin: 0 }}>{cat.title}</Heading>
+                      <Badge size="sm" tone="neutral">{cat.items.length}</Badge>
+                    </Stack>
+                    <Text size="xs" tone="secondary">{cat.summary}</Text>
+                  </Stack>
+                  <Stack direction="row" gap={1} wrap>
+                    {cat.items.map((item) => (
+                      <Button
+                        key={item.name}
+                        size="sm"
+                        variant="outline"
+                        tone={item.isNew ? 'accent' : 'neutral'}
+                        onClick={() => navigateTop(item.href)}
+                        style={{ height: 28, paddingInline: 10, fontSize: 12 }}
+                      >
+                        {item.name}
+                        {item.isNew ? (
+                          <span
+                            style={{
+                              marginInlineStart: 4,
+                              fontSize: 10,
+                              fontWeight: 700,
+                              opacity: 0.85,
+                            }}
+                          >
+                            NEW
+                          </span>
+                        ) : null}
+                      </Button>
+                    ))}
+                  </Stack>
+                </Card>
+              ))}
+            </Grid>
+          </Stack>
+        </section>
+
+        {/* 5. Guides & Templates */}
+        <section aria-labelledby="start-exploring">
+          <Stack gap={3}>
+            <Heading level={2} size="xl" id="start-exploring" style={{ margin: 0 }}>
+              Guides &amp; templates
+            </Heading>
+            <Grid minChildWidth="260px" gap={4} stretch>
+              {GUIDE_CARDS.map((item) => (
+                <Card
+                  key={item.title}
+                  variant="outline"
+                  padding="sm"
+                  interactive
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => navigateTop(item.href)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      navigateTop(item.href);
+                    }
+                  }}
+                >
+                  <Stack gap={2}>
+                    <Stack direction="row" justify="between" align="center" gap={2}>
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          width: 32,
+                          height: 32,
+                          borderRadius: 8,
+                          background: 'var(--ui-color-accent-subtle)',
+                          color: 'var(--ui-color-accent-text)',
+                        }}
+                      >
+                        {item.icon}
+                      </span>
+                      <Badge size="sm" tone="neutral">{item.badge}</Badge>
+                    </Stack>
+                    <Text weight="semibold" size="md">{item.title}</Text>
+                    <Text size="sm" tone="secondary">{item.desc}</Text>
+                  </Stack>
+                </Card>
+              ))}
+            </Grid>
+          </Stack>
+        </section>
       </Stack>
     </ThemeProvider>
   );

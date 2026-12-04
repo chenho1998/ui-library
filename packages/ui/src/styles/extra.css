@@ -16,13 +16,13 @@
 .ui-banner[data-variant='solid'] :is(.ui-banner__icon, .ui-banner__title, .ui-banner__close) { color: inherit; }
 .ui-banner[data-sticky] { position: sticky; top: 0; z-index: var(--ui-z-sticky); }
 .ui-banner__inner {
-  display: flex; align-items: center; gap: var(--ui-space-3);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-2) var(--ui-space-3);
   padding: var(--ui-space-2) var(--ui-space-4);
 }
 .ui-banner__icon { display: inline-flex; flex-shrink: 0; color: var(--_tone-text); }
-.ui-banner__content { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ui-space-2); }
+.ui-banner__content { flex: 1 1 220px; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ui-space-2); }
 .ui-banner__title { font-weight: var(--ui-font-weight-semibold); color: var(--_tone-text); }
-.ui-banner__action { flex-shrink: 0; display: inline-flex; align-items: center; gap: var(--ui-space-2); }
+.ui-banner__action { flex-shrink: 0; margin-inline-start: auto; display: inline-flex; align-items: center; gap: var(--ui-space-2); }
 .ui-banner__close {
   display: inline-flex; align-items: center; justify-content: center;
   width: 24px; height: 24px; flex-shrink: 0; border: 0; border-radius: var(--ui-radius-sm);
@@ -156,3 +156,46 @@
 }
 .ui-resizable__handle[data-orientation='vertical'] .ui-resizable__grip { width: 28px; height: 2px; }
 .ui-resizable__handle:is(:hover, [data-dragging], :focus-visible) .ui-resizable__grip { background: var(--ui-color-accent); }
+
+/* Code and CodeBlock */
+.ui-code {
+  padding: 2px 6px; border-radius: var(--ui-radius-sm);
+  background: var(--ui-color-surface-muted); color: var(--ui-color-text-primary);
+  border: 1px solid var(--ui-color-border);
+  font-family: var(--ui-font-mono); font-size: 0.875em;
+}
+.ui-code[data-tone='accent'] { background: var(--ui-color-accent-subtle); color: var(--ui-color-accent-text); border-color: color-mix(in srgb, var(--ui-color-accent) 28%, transparent); }
+.ui-codeblock {
+  --_bg: #0b0f19; --_bar: #0f1524; --_border: #1d2538; --_fg: #e2e8f0; --_muted: #64748b; --_hi: rgb(76 125 254 / 16%);
+
+  overflow: hidden; border-radius: var(--ui-radius-lg);
+  background: var(--_bg); color: var(--_fg); border: 1px solid var(--_border);
+}
+.ui-codeblock[data-surface='surface'] {
+  --_bg: var(--ui-color-surface-raised); --_bar: var(--ui-color-surface-subtle); --_border: var(--ui-color-border);
+  --_fg: var(--ui-color-text-primary); --_muted: var(--ui-color-text-secondary); --_hi: var(--ui-color-accent-subtle);
+}
+.ui-codeblock__header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ui-space-2);
+  padding: 6px var(--ui-space-3); background: var(--_bar); border-bottom: 1px solid var(--_border);
+}
+.ui-codeblock__meta { display: inline-flex; align-items: center; gap: var(--ui-space-2); min-width: 0; }
+.ui-codeblock__lang {
+  padding: 2px 6px; border-radius: var(--ui-radius-sm); border: 1px solid var(--_border);
+  color: var(--_muted); font-family: var(--ui-font-mono); font-size: 10.5px; font-weight: var(--ui-font-weight-semibold);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.ui-codeblock__title { font-family: var(--ui-font-mono); font-size: var(--ui-text-xs); color: var(--_fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-codeblock__actions { display: inline-flex; align-items: center; gap: var(--ui-space-2); margin-inline-start: auto; }
+.ui-codeblock[data-surface='dark'] .ui-codeblock__copy { color: #cbd5e1; }
+.ui-codeblock[data-surface='dark'] .ui-codeblock__copy:hover { background: #1a2338; color: #f8fafc; }
+.ui-codeblock[data-surface='dark'] .ui-codeblock__copy[data-copied] { color: #86efac; }
+.ui-codeblock__pre {
+  margin: 0; padding: var(--ui-space-3) var(--ui-space-4); overflow-x: auto;
+  font-family: var(--ui-font-mono); font-size: 12.5px; line-height: 1.65;
+}
+.ui-codeblock__code { display: grid; min-width: max-content; }
+.ui-codeblock__line { display: flex; gap: var(--ui-space-4); padding-inline: 4px; border-radius: 3px; }
+.ui-codeblock__line[data-highlighted] { background: var(--_hi); }
+.ui-codeblock__gutter { min-width: 20px; text-align: end; color: var(--_muted); user-select: none; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.ui-codeblock__text { white-space: pre; }

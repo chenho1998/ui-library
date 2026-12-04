@@ -2,7 +2,7 @@
 
 [![Live Storybook](https://img.shields.io/badge/Storybook-Live%20Preview-2c5df5?logo=storybook&logoColor=white)](https://chenho1998.github.io/ui-library/)
 
-A themeable, accessible React component library: **51 components** and **40 icons** built on design tokens, with Radix UI
+A themeable, accessible React component library: **55 components** and **40 icons** built on design tokens, with Radix UI
 handling complex overlay, focus, keyboard and ARIA behaviour.
 
 > **Live preview:** [chenho1998.github.io/ui-library](https://chenho1998.github.io/ui-library/) ·
@@ -29,7 +29,7 @@ pnpm install
 pnpm build            # tokens → icons → ui (contrast checks + minified CSS budget run here)
 pnpm lint             # ESLint (TypeScript, React hooks, jsx-a11y) and Stylelint
 pnpm typecheck        # tsc across @yourorg/icons and @yourorg/ui
-pnpm test             # 126 unit, interaction and axe accessibility tests
+pnpm test             # 129 unit, interaction and axe accessibility tests
 pnpm size             # bundle-size budgets
 pnpm storybook        # http://localhost:6006
 pnpm build-storybook  # static build in apps/storybook/storybook-static
@@ -149,8 +149,8 @@ Overlays portal into the `ThemeProvider` root, so dialogs and menus inherit the 
 | Category | Components | Preview |
 | --- | --- | --- |
 | Foundations | Design tokens (`@yourorg/tokens`), `ThemeProvider`, `createTheme`, `withFont`, `withScaling`, 5 built-in themes, `@yourorg/icons` (40 icons + `createIcon`) | [Design tokens](https://chenho1998.github.io/ui-library/?path=/docs/foundations-design-tokens--docs) · [Icons](https://chenho1998.github.io/ui-library/?path=/docs/foundations-icons--docs) · [Themes](https://chenho1998.github.io/ui-library/?path=/story/getting-started-themes--gallery) |
-| Inputs & Actions | [Button](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-button--docs), IconButton, ButtonGroup, Link, Field, TextField, Textarea, Checkbox, RadioGroup, Switch, Select, Slider, NumberField, Combobox (single, multiple, async), DatePicker (+ Calendar), DateRangePicker, TimePicker, [ColorPicker](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-colorpicker--docs), [SegmentedControl](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-segmentedcontrol--docs), ToggleGroup, [PinInput](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-pininput--docs), [FileUpload](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-fileupload--docs), [Rating](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-rating--docs) | [Button](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-button--docs) · [Text & Forms](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-text-forms--docs) · [Pickers](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-date-time-pickers--docs) |
-| Data Display | [DataTable](https://chenho1998.github.io/ui-library/?path=/docs/data-display-datatable--docs), [Carousel](https://chenho1998.github.io/ui-library/?path=/docs/data-display-carousel--docs), Card, Avatar (+ AvatarGroup), Badge, Tag, Accordion, Table, EmptyState, [Timeline](https://chenho1998.github.io/ui-library/?path=/docs/data-display-timeline--docs), [TreeView](https://chenho1998.github.io/ui-library/?path=/docs/data-display-treeview--docs), [Stat](https://chenho1998.github.io/ui-library/?path=/docs/data-display-stat--docs), [DescriptionList](https://chenho1998.github.io/ui-library/?path=/docs/data-display-descriptionlist--docs) | [DataTable](https://chenho1998.github.io/ui-library/?path=/docs/data-display-datatable--docs) · [Carousel](https://chenho1998.github.io/ui-library/?path=/docs/data-display-carousel--docs) · [Tables & Cards](https://chenho1998.github.io/ui-library/?path=/docs/data-display-tables-cards--docs) |
+| Inputs & Actions | [Button](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-button--docs), IconButton, CopyButton, ButtonGroup, Link, Field, TextField, Textarea, [TagInput](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-taginput--docs), Checkbox, RadioGroup, Switch, Select, Slider, NumberField, Combobox (single, multiple, async), DatePicker (+ Calendar), DateRangePicker, TimePicker, [ColorPicker](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-colorpicker--docs), [SegmentedControl](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-segmentedcontrol--docs), ToggleGroup, [PinInput](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-pininput--docs), [FileUpload](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-fileupload--docs), [Rating](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-rating--docs) | [Button](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-button--docs) · [Text & Forms](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-text-forms--docs) · [TagInput](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-taginput--docs) |
+| Data Display | [DataTable](https://chenho1998.github.io/ui-library/?path=/docs/data-display-datatable--docs), [CodeBlock](https://chenho1998.github.io/ui-library/?path=/docs/data-display-codeblock--docs) (+ Code), [Carousel](https://chenho1998.github.io/ui-library/?path=/docs/data-display-carousel--docs), Card, Avatar (+ AvatarGroup), Badge, Tag, Accordion, Table, EmptyState, [Timeline](https://chenho1998.github.io/ui-library/?path=/docs/data-display-timeline--docs), [TreeView](https://chenho1998.github.io/ui-library/?path=/docs/data-display-treeview--docs), [Stat](https://chenho1998.github.io/ui-library/?path=/docs/data-display-stat--docs), [DescriptionList](https://chenho1998.github.io/ui-library/?path=/docs/data-display-descriptionlist--docs) | [DataTable](https://chenho1998.github.io/ui-library/?path=/docs/data-display-datatable--docs) · [CodeBlock](https://chenho1998.github.io/ui-library/?path=/docs/data-display-codeblock--docs) · [Tables & Cards](https://chenho1998.github.io/ui-library/?path=/docs/data-display-tables-cards--docs) |
 | Feedback | [Banner](https://chenho1998.github.io/ui-library/?path=/docs/feedback-banner--docs), Alert (soft, outline, accent), Toast (`toast()` + `.info`/`.success`/`.warning`/`.error`/`.promise` + `<Toaster />`), Spinner, Progress, Skeleton | [Banner](https://chenho1998.github.io/ui-library/?path=/docs/feedback-banner--docs) · [Alerts & Toasts](https://chenho1998.github.io/ui-library/?path=/docs/feedback-alerts-toasts--docs) |
 | Navigation & Layout | [Resizable](https://chenho1998.github.io/ui-library/?path=/docs/navigation-layout-resizable--docs), [Sidebar](https://chenho1998.github.io/ui-library/?path=/docs/navigation-layout-sidebar--docs), [Stepper](https://chenho1998.github.io/ui-library/?path=/docs/navigation-layout-stepper--docs), [Menus](https://chenho1998.github.io/ui-library/?path=/docs/navigation-layout-menus--docs) (Menubar & ContextMenu), [Tabs & Pagination](https://chenho1998.github.io/ui-library/?path=/docs/navigation-layout-tabs-pagination--docs) (+ Breadcrumbs), [Collapsible](https://chenho1998.github.io/ui-library/?path=/docs/navigation-layout-collapsible--docs), Box, Stack, Grid, Container, Divider | [Resizable](https://chenho1998.github.io/ui-library/?path=/docs/navigation-layout-resizable--docs) · [Sidebar](https://chenho1998.github.io/ui-library/?path=/docs/navigation-layout-sidebar--docs) · [Tabs & Pagination](https://chenho1998.github.io/ui-library/?path=/docs/navigation-layout-tabs-pagination--docs) |
 | Overlays & Utilities | [CommandPalette](https://chenho1998.github.io/ui-library/?path=/docs/overlays-utilities-commandpalette--docs) (Cmd+K), Dialog, AlertDialog, Drawer, Popover, Tooltip, DropdownMenu (with submenus), [HoverCard](https://chenho1998.github.io/ui-library/?path=/docs/overlays-utilities-hovercard--docs), [Kbd & ScrollArea](https://chenho1998.github.io/ui-library/?path=/docs/overlays-utilities-kbd-scrollarea--docs), `useControllableState` | [CommandPalette](https://chenho1998.github.io/ui-library/?path=/docs/overlays-utilities-commandpalette--docs) · [Dialogs & Drawers](https://chenho1998.github.io/ui-library/?path=/docs/overlays-utilities-dialogs-drawers--docs) |
@@ -160,7 +160,7 @@ Overlays portal into the `ThemeProvider` root, so dialogs and menus inherit the 
 
 | Check | Result |
 | --- | --- |
-| Tests | 126 passing, including axe across all 51 components, open dialogs and drawers |
+| Tests | 129 passing, including axe across all 55 components, open dialogs and drawers |
 | Visual tests | 16 Playwright visual regression cases across light, dark and expressive themes (plus optional Chromatic in CI) |
 | Lint | ESLint and Stylelint clean, run in CI |
 | Contrast | 22 token pairs checked in light and dark (44 checks), all pass, including input outlines on every surface; all five built-in themes pass the core pairs |
@@ -168,8 +168,8 @@ Overlays portal into the `ThemeProvider` root, so dialogs and menus inherit the 
 | TextField | 1.6 KB gzip (budget 4 KB) |
 | Dialog (incl. Radix focus trap and scroll lock) | 14.6 KB gzip (budget 15 KB) |
 | Typical page (Button, TextField, Dialog, ThemeProvider) | 16.6 KB gzip (budget 30 KB) |
-| Everything | 87.0 KB gzip (budget 90 KB) |
-| `styles.css` (minified, all 51 components and 5 themes) | 14.5 KB gzip (budget 16 KB) |
+| Everything | 88.2 KB gzip (budget 90 KB) |
+| `styles.css` (minified, all 55 components and 5 themes) | 15.2 KB gzip (budget 16 KB) |
 
 ## Known gaps (next steps)
 

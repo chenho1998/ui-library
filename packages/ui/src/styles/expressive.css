@@ -8,7 +8,7 @@
 }
 
 /* Controls and surfaces share one recipe; --_ink and --_glow are per element so states can recolour them */
-[data-ui-style] :is(.ui-button:is([data-variant='solid'], [data-variant='outline']), .ui-input, .ui-select__trigger, .ui-textarea) {
+[data-ui-style] :is(.ui-button:is([data-variant='solid'], [data-variant='outline']), .ui-input, .ui-tag-input, .ui-select__trigger, .ui-textarea) {
   --_ink: var(--ui-color-style-ink, currentcolor);
   --_glow: var(--ui-color-style-shadow, transparent);
   --_lift: var(--ui-style-offset, 0px);
@@ -17,7 +17,7 @@
   box-shadow: var(--_ring, 0 0 transparent), var(--_lift) var(--_lift) var(--ui-style-blur, 0px) var(--_glow);
 }
 
-[data-ui-style] :is(.ui-card:not([data-variant='subtle']), .ui-dialog, .ui-popover, .ui-menu-surface, .ui-toast, .ui-alert, .ui-banner, .ui-table-wrap, .ui-carousel__viewport, .ui-tooltip, .ui-tabs[data-variant='pill'] .ui-tabs__list) {
+[data-ui-style] :is(.ui-card:not([data-variant='subtle']), .ui-codeblock, .ui-dialog, .ui-popover, .ui-menu-surface, .ui-toast, .ui-alert, .ui-banner, .ui-table-wrap, .ui-carousel__viewport, .ui-tooltip, .ui-tabs[data-variant='pill'] .ui-tabs__list) {
   --_ink: var(--ui-color-style-ink, currentcolor);
   --_glow: var(--ui-color-style-shadow, transparent);
   --_lift: calc(var(--ui-style-offset, 0px) * 1.6);
@@ -59,15 +59,15 @@
 [data-ui-style] :is(.ui-heading, .ui-dialog__title, .ui-card__title, .ui-empty__title) { text-shadow: var(--ui-style-heading-shadow, none); }
 
 /* Inputs: focus and errors recolour the outline and shadow */
-[data-ui-style] :is(.ui-input:focus-within, .ui-select__trigger:focus-visible, .ui-select__trigger[data-state='open'], .ui-textarea:focus) {
+[data-ui-style] :is(.ui-input:focus-within, .ui-tag-input:focus-within, .ui-select__trigger:focus-visible, .ui-select__trigger[data-state='open'], .ui-textarea:focus) {
   --_ink: var(--ui-color-accent);
   --_glow: var(--ui-color-accent);
 
   box-shadow: var(--_ring, 0 0 0 1px var(--_ink)), var(--_lift) var(--_lift) var(--ui-style-blur, 0px) var(--_glow);
 }
 
-[data-ui-style] :is(.ui-input, .ui-select__trigger, .ui-textarea):is([data-invalid], [aria-invalid='true']) { --_ink: var(--ui-color-danger); --_glow: var(--ui-color-danger); }
-[data-ui-style] :is(.ui-input, .ui-select__trigger, .ui-textarea):is([data-disabled], :disabled) { --_ink: var(--ui-color-border-strong); --_glow: transparent; }
+[data-ui-style] :is(.ui-input, .ui-tag-input, .ui-select__trigger, .ui-textarea):is([data-invalid], [aria-invalid='true']) { --_ink: var(--ui-color-danger); --_glow: var(--ui-color-danger); }
+[data-ui-style] :is(.ui-input, .ui-tag-input, .ui-select__trigger, .ui-textarea):is([data-disabled], :disabled) { --_ink: var(--ui-color-border-strong); --_glow: transparent; }
 [data-ui-style] :is(.ui-checkbox, .ui-radio, .ui-slider__thumb) { border: max(2px, var(--ui-style-border-width, 2px)) solid var(--ui-color-style-ink, currentcolor); }
 [data-ui-style] :is(.ui-switch, .ui-slider__track, .ui-progress__track) { box-shadow: 0 0 0 2px var(--ui-color-style-ink, currentcolor); }
 [data-ui-style] .ui-switch__thumb { box-shadow: 0 0 0 2px var(--ui-color-style-ink, currentcolor); }

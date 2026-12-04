@@ -2,7 +2,9 @@ import * as React from 'react';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { Banner, Button, Carousel, ColorPicker, DataTable, Resizable, type DataTableColumn } from '../src';
+import {
+  Banner, Button, Carousel, Code, CodeBlock, ColorPicker, CopyButton, DataTable, Resizable, TagInput, type DataTableColumn,
+} from '../src';
 import { axeViolations, renderUI } from './utils';
 
 describe('Banner', () => {
@@ -193,8 +195,94 @@ describe('Resizable', () => {
   });
 });
 
+describe('CopyButton, Code & CodeBlock', () => {
+  it('copies text, shows copied feedback and resets after timeout', () => {
+    vi.useFakeTimers();
+    try {
+      const writeText = vi.fn().mockResolvedValue(undefined);
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+      const onCopy = vi.fn();
+
+      renderUI(<CopyButton value="pnpm add @yourorg/ui" label="Copy cmd" copiedLabel="Copied!" timeout={800} onCopy={onCopy} />);
+      const btn = screen.getByRole('button', { name: 'Copy cmd' });
+      fireEvent.click(btn);
+      expect(writeText).toHaveBeenCalledWith('pnpm add @yourorg/ui');
+      expect(onCopy).toHaveBeenCalledWith('pnpm add @yourorg/ui');
+      expect(btn).toHaveTextContent('Copied!');
+      expect(btn).toHaveAttribute('data-copied', 'true');
+
+      act(() => {
+        vi.advanceTimersByTime(850);
+      });
+      expect(btn).toHaveTextContent('Copy cmd');
+      expect(btn).not.toHaveAttribute('data-copied');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('renders Code and CodeBlock with line numbers, highlighted lines and copy action', () => {
+    renderUI(
+      <div>
+        <Code tone="accent">ThemeProvider</Code>
+        <CodeBlock
+          title="App.tsx"
+          language="tsx"
+          showLineNumbers
+          highlightLines={[2]}
+          code={'import { Button } from "@yourorg/ui";\nexport const App = () => <Button>Hi</Button>;'}
+        />
+      </div>,
+    );
+    expect(screen.getByText('ThemeProvider')).toHaveAttribute('data-tone', 'accent');
+    expect(screen.getByText('App.tsx')).toBeInTheDocument();
+    expect(screen.getByText('tsx')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
+    const highlighted = document.querySelectorAll('.ui-codeblock__line[data-highlighted]');
+    expect(highlighted).toHaveLength(1);
+    expect(highlighted[0]).toHaveTextContent('export const App');
+  });
+});
+
+describe('TagInput', () => {
+  it('adds tags on Enter/comma, prevents duplicates, removes via Backspace or button, and populates hidden form input', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    renderUI(
+      <form data-testid="f">
+        <TagInput label="Topics" name="topics" defaultValue={['React']} maxTags={3} onValueChange={onValueChange} />
+      </form>,
+    );
+    const input = screen.getByLabelText('Topics');
+    await user.type(input, 'TypeScript{Enter}');
+    expect(onValueChange).toHaveBeenLastCalledWith(['React', 'TypeScript']);
+
+    // Case-insensitive duplicate is ignored
+    await user.type(input, 'react{Enter}');
+    expect(screen.getAllByText(/react/i)).toHaveLength(1);
+
+    // Comma delimiter commits and maxTags=3 caps input
+    await user.type(input, 'Design,Extra{Enter}');
+    expect(onValueChange).toHaveBeenLastCalledWith(['React', 'TypeScript', 'Design']);
+    expect(input).toBeDisabled();
+
+    // Removing a tag re-enables the input
+    await user.click(screen.getByRole('button', { name: 'Remove TypeScript' }));
+    expect(onValueChange).toHaveBeenLastCalledWith(['React', 'Design']);
+    expect(input).not.toBeDisabled();
+
+    // Backspace on empty input removes the last tag
+    input.focus();
+    await user.keyboard('{Backspace}');
+    expect(onValueChange).toHaveBeenLastCalledWith(['React']);
+
+    const hidden = screen.getByTestId('f').querySelector('input[type="hidden"][name="topics"]') as HTMLInputElement;
+    expect(hidden.value).toBe('React');
+  });
+});
+
 describe('Accessibility (axe) of extra components', () => {
-  it('has no violations across Banner, DataTable, Carousel, ColorPicker and Resizable', async () => {
+  it('has no violations across Banner, DataTable, Carousel, ColorPicker, Resizable, CopyButton, CodeBlock and TagInput', async () => {
     const { container } = renderUI(
       <main>
         <Banner tone="info" title="v0.3" onDismiss={() => {}}>New components available.</Banner>
@@ -217,6 +305,9 @@ describe('Accessibility (axe) of extra components', () => {
           <Resizable.Handle aria-label="Resize navigation" />
           <Resizable.Panel>Content</Resizable.Panel>
         </Resizable>
+        <CopyButton value="npm i @yourorg/ui" />
+        <CodeBlock title="install.sh" language="bash" code="pnpm add @yourorg/ui" />
+        <TagInput label="Skills" defaultValue={['Accessibility', 'Tokens']} />
       </main>,
     );
     expect(await axeViolations(container)).toEqual([]);

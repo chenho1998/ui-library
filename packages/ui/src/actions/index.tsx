@@ -1,7 +1,9 @@
 import * as React from 'react';
 import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cx, type Size } from '../utils';
+import { CheckIcon, CopyIcon } from '../icons';
 import { Spinner } from '../feedback/Spinner';
+import { useLocaleOverrides } from '../theme/ThemeProvider';
 
 /* ---------- Button ---------- */
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -140,5 +142,85 @@ export const Link = /* @__PURE__ */ React.forwardRef<HTMLAnchorElement, LinkProp
       <Slottable>{children}</Slottable>
       {external ? <span className="ui-visually-hidden"> (opens in a new tab)</span> : null}
     </Comp>
+  );
+});
+
+/* ---------- CopyButton ---------- */
+export interface CopyButtonProps extends Omit<ButtonProps, 'onClick' | 'children' | 'onCopy'> {
+  /** Text written to the clipboard when activated. */
+  value: string;
+  /** Visible text when idle. Omit (or set `iconOnly`) for a square icon-only button. */
+  label?: React.ReactNode;
+  /** Visible text shown after copying. Default `'Copied'`. */
+  copiedLabel?: React.ReactNode;
+  /** Render as a compact square icon-only button. Default `true` when `label` is omitted. */
+  iconOnly?: boolean;
+  /** Milliseconds before resetting copied state. Default `1600`. */
+  timeout?: number;
+  /** Called once `value` is copied. */
+  onCopy?: (value: string) => void;
+}
+
+/** Copies `value` to the clipboard with a visual checkmark swap and polite screen-reader confirmation. */
+export const CopyButton = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, CopyButtonProps>(function CopyButton(
+  {
+    value,
+    label,
+    copiedLabel,
+    iconOnly,
+    timeout = 1600,
+    onCopy,
+    variant = 'outline',
+    tone = 'neutral',
+    size = 'sm',
+    className,
+    'aria-label': ariaLabel,
+    ...rest
+  },
+  ref,
+) {
+  const locale = useLocaleOverrides();
+  const [copied, setCopied] = React.useState(false);
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const isIconOnly = iconOnly ?? label === undefined;
+  const idleAria = ariaLabel ?? locale.copy ?? 'Copy to clipboard';
+  const doneText = copiedLabel ?? locale.copied ?? 'Copied';
+  const icon = copied ? <CheckIcon size="sm" /> : <CopyIcon size="sm" />;
+
+  const handleCopy = () => {
+    void navigator.clipboard?.writeText(value);
+    setCopied(true);
+    onCopy?.(value);
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setCopied(false), timeout);
+  };
+
+  return (
+    <>
+      <Button
+        ref={ref}
+        variant={variant}
+        tone={tone}
+        size={size}
+        aria-label={isIconOnly ? (copied ? String(doneText) : idleAria) : ariaLabel}
+        startIcon={isIconOnly ? undefined : icon}
+        data-copied={copied || undefined}
+        className={cx('ui-copy-button', isIconOnly && 'ui-icon-button', className)}
+        onClick={handleCopy}
+        {...rest}
+      >
+        {isIconOnly ? icon : (copied ? doneText : label)}
+      </Button>
+      <span role="status" aria-live="polite" className="ui-visually-hidden">
+        {copied ? (locale.copied ?? 'Copied to clipboard') : ''}
+      </span>
+    </>
   );
 });

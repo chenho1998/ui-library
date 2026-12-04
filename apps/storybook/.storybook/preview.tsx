@@ -102,8 +102,8 @@ const preview: Preview = {
         order: [
           'Getting Started', ['Introduction', 'Usage guidelines', 'Themes', 'Migration guide'],
           'Foundations', ['Design tokens', 'Icons'],
-          'Inputs & Actions', ['Button', 'Text & Forms', 'ColorPicker', 'Date & Time Pickers', 'FileUpload', 'PinInput', 'Rating', 'SegmentedControl'],
-          'Data Display', ['DataTable', 'Carousel', 'Tables & Cards', 'DescriptionList', 'Stat', 'Timeline', 'TreeView'],
+          'Inputs & Actions', ['Button', 'Text & Forms', 'TagInput', 'ColorPicker', 'Date & Time Pickers', 'FileUpload', 'PinInput', 'Rating', 'SegmentedControl'],
+          'Data Display', ['DataTable', 'CodeBlock', 'Carousel', 'Tables & Cards', 'DescriptionList', 'Stat', 'Timeline', 'TreeView'],
           'Feedback', ['Banner', 'Alerts & Toasts'],
           'Navigation & Layout', ['Resizable', 'Sidebar', 'Stepper', 'Menus', 'Tabs & Pagination', 'Collapsible'],
           'Overlays & Utilities', ['CommandPalette', 'Dialogs & Drawers', 'HoverCard', 'Kbd & ScrollArea'],

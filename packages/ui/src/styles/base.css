@@ -62,7 +62,7 @@
   }
 
   /* Fields show focus with box-shadow, which forced-colours mode drops: use a system-colour outline instead. */
-  .ui-theme :is(.ui-input:focus-within, .ui-select__trigger:focus-visible, .ui-textarea:focus-visible, .ui-pin__box:focus, .ui-color__hex-row:focus-within) {
+  .ui-theme :is(.ui-input:focus-within, .ui-tag-input:focus-within, .ui-select__trigger:focus-visible, .ui-textarea:focus-visible, .ui-pin__box:focus, .ui-color__hex-row:focus-within) {
     outline: 2px solid Highlight;
     outline-offset: 0;
   }
