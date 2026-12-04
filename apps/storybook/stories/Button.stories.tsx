@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, ButtonGroup, CopyButton, IconButton, Link, MoreIcon, PlusIcon, Stack, Text, Tooltip, toast } from '@yourorg/ui';
+import { Button, ButtonGroup, CopyButton, DropdownMenu, IconButton, Link, MoreIcon, PlusIcon, SplitButton, Stack, Text, Tooltip, toast } from '@yourorg/ui';
 import { DemoFrame } from './PreviewKit';
 
 const meta = {
@@ -200,6 +200,57 @@ export const CopyButtons: Story = {
         <CopyButton value="pnpm add @yourorg/ui" label="Copy command" variant="solid" tone="accent" />
         <CopyButton value="https://chenho1998.github.io/ui-library/" label="Copy URL" />
         <CopyButton value="pk_live_98a7bc65d4" aria-label="Copy API key" />
+      </Stack>
+    </DemoFrame>
+  ),
+};
+
+export const SplitButtons: Story = {
+  name: 'SplitButton',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <DemoFrame
+      title="SplitButton"
+      description="Primary action paired with an attached DropdownMenu caret for secondary deployment or merge workflows."
+      badge="v0.4"
+      maxWidth={680}
+      code={`<SplitButton
+  onClick={() => toast.success('Merged pull request')}
+  menu={
+    <>
+      <DropdownMenu.Item>Create a merge commit</DropdownMenu.Item>
+      <DropdownMenu.Item>Rebase and merge</DropdownMenu.Item>
+    </>
+  }
+>
+  Squash and merge
+</SplitButton>`}
+    >
+      <Stack direction="row" gap={3} align="center" wrap>
+        <SplitButton
+          onClick={() => toast.success('Merged pull request')}
+          menu={
+            <>
+              <DropdownMenu.Item onSelect={() => toast.info('Merge commit selected')}>Create a merge commit</DropdownMenu.Item>
+              <DropdownMenu.Item onSelect={() => toast.info('Rebase selected')}>Rebase and merge</DropdownMenu.Item>
+            </>
+          }
+        >
+          Squash and merge
+        </SplitButton>
+        <SplitButton
+          variant="outline"
+          tone="neutral"
+          onClick={() => toast.info('Exported CSV')}
+          menu={
+            <>
+              <DropdownMenu.Item>Export as JSON</DropdownMenu.Item>
+              <DropdownMenu.Item>Export as Parquet</DropdownMenu.Item>
+            </>
+          }
+        >
+          Export CSV
+        </SplitButton>
       </Stack>
     </DemoFrame>
   ),

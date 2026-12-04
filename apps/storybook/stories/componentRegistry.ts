@@ -46,6 +46,7 @@ export const NAV_ORDER: NavEntry[] = [
   { title: 'Getting Started/Introduction', category: 'Getting Started', label: 'Introduction', href: '?path=/docs/getting-started-introduction--docs' },
   { title: 'Getting Started/Usage guidelines', category: 'Getting Started', label: 'Usage guidelines', href: '?path=/docs/getting-started-usage-guidelines--docs' },
   { title: 'Getting Started/Themes', category: 'Getting Started', label: 'Themes', href: '?path=/story/getting-started-themes--gallery' },
+  { title: 'Getting Started/Theme Builder', category: 'Getting Started', label: 'Theme Builder', href: '?path=/story/getting-started-theme-builder--builder' },
   { title: 'Getting Started/Migration guide', category: 'Getting Started', label: 'Migration guide', href: '?path=/docs/getting-started-migration-guide--docs' },
   { title: 'Foundations/Design tokens', category: 'Foundations', label: 'Design tokens', href: '?path=/docs/foundations-design-tokens--docs' },
   { title: 'Foundations/Icons', category: 'Foundations', label: 'Icons', href: '?path=/docs/foundations-icons--docs' },
@@ -59,6 +60,7 @@ export const NAV_ORDER: NavEntry[] = [
   { title: 'Inputs & Actions/Rating', category: 'Inputs & Actions', label: 'Rating', href: '?path=/docs/inputs-actions-rating--docs' },
   { title: 'Inputs & Actions/SegmentedControl', category: 'Inputs & Actions', label: 'SegmentedControl', href: '?path=/docs/inputs-actions-segmentedcontrol--docs' },
   { title: 'Data Display/DataTable', category: 'Data Display', label: 'DataTable', href: '?path=/docs/data-display-datatable--docs' },
+  { title: 'Data Display/Charts', category: 'Data Display', label: 'Charts', href: '?path=/docs/data-display-charts--docs' },
   { title: 'Data Display/CodeBlock', category: 'Data Display', label: 'CodeBlock', href: '?path=/docs/data-display-codeblock--docs' },
   { title: 'Data Display/Carousel', category: 'Data Display', label: 'Carousel', href: '?path=/docs/data-display-carousel--docs' },
   { title: 'Data Display/Tables & Cards', category: 'Data Display', label: 'Tables & Cards', href: '?path=/docs/data-display-tables-cards--docs' },
@@ -80,6 +82,7 @@ export const NAV_ORDER: NavEntry[] = [
   { title: 'Overlays & Utilities/Kbd & ScrollArea', category: 'Overlays & Utilities', label: 'Kbd & ScrollArea', href: '?path=/docs/overlays-utilities-kbd-scrollarea--docs' },
   { title: 'Templates/App Shell', category: 'Templates', label: 'App Shell', href: '?path=/story/templates-app-shell--dashboard' },
   { title: 'Templates/Settings Page', category: 'Templates', label: 'Settings Page', href: '?path=/story/templates-settings-page--settings-page' },
+  { title: 'Templates/Authentication', category: 'Templates', label: 'Authentication', href: '?path=/story/templates-authentication--authentication-flow' },
 ];
 
 export function getAdjacentPages(currentTitle: string): { prev?: NavEntry; next?: NavEntry } {
@@ -132,8 +135,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.1',
     sourcePath: 'packages/ui/src/actions/index.tsx',
     cssPath: 'packages/ui/src/actions/actions.css',
-    imports: ['Button', 'IconButton', 'CopyButton', 'ButtonGroup', 'Link'],
-    summary: 'Triggers actions, clipboard copies and navigation with four visual weights, three semantic tones, loading states and attached button groups.',
+    imports: ['Button', 'IconButton', 'CopyButton', 'SplitButton', 'ButtonGroup', 'Link'],
+    summary: 'Triggers actions, clipboard copies, split-menu workflows and navigation with four visual weights, three semantic tones and loading states.',
     aria: 'Native <button> · aria-busy',
     keyboard: [
       { keys: ['Tab'], action: 'Move focus to the button' },
@@ -157,8 +160,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.1',
     sourcePath: 'packages/ui/src/forms/index.tsx',
     cssPath: 'packages/ui/src/forms/forms.css',
-    imports: ['Field', 'TextField', 'Textarea', 'Select', 'Combobox', 'NumberField', 'Checkbox', 'RadioGroup', 'Switch', 'Slider'],
-    summary: 'Accessible form primitives wired with Field labels, hints, inline errors, adornments and native form submission.',
+    imports: ['Field', 'Fieldset', 'TextField', 'PasswordField', 'Textarea', 'Select', 'Combobox', 'NumberField', 'Checkbox', 'RadioGroup', 'Switch', 'Slider'],
+    summary: 'Accessible form primitives wired with Field/Fieldset labels, hints, inline errors, password visibility & strength scoring, creatable Combobox and native form submission.',
     aria: 'aria-describedby · aria-invalid',
     keyboard: [
       { keys: ['↑', '↓'], action: 'Navigate Select/Combobox options or step NumberField' },
@@ -347,6 +350,22 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { name: '--ui-color-accent-subtle', kind: 'color', role: 'Selected row tint' },
       { name: '--ui-color-border', kind: 'color', role: 'Row & frame divider lines' },
       { name: '--ui-radius-lg', kind: 'radius', role: 'Outer table container radius' },
+    ],
+  },
+
+  'Data Display/Charts': {
+    packageName: '@yourorg/ui',
+    version: CURRENT_VERSION,
+    since: 'v0.4',
+    sourcePath: 'packages/ui/src/data/Charts.tsx',
+    cssPath: 'packages/ui/src/styles/extra.css',
+    imports: ['Sparkline', 'ProgressCircle'],
+    summary: 'Zero-dependency SVG Sparkline trend charts and determinate/indeterminate ProgressCircle rings driven by semantic --ui-color-* tokens.',
+    aria: 'role="progressbar" · SVG aria-label',
+    tokens: [
+      { name: '--ui-color-accent', kind: 'color', role: 'Default trend line, fill & progress arc' },
+      { name: '--ui-color-success', kind: 'color', role: 'Positive KPI sparkline & completion ring' },
+      { name: '--ui-color-surface-muted', kind: 'color', role: 'Unfilled ring track stroke' },
     ],
   },
 
@@ -621,7 +640,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     sourcePath: 'packages/ui/src/navigation/index.tsx',
     cssPath: 'packages/ui/src/navigation/navigation.css',
     imports: ['Tabs', 'Breadcrumbs', 'Pagination'],
-    summary: 'Line and pill Tabs, semantic Breadcrumbs trail, and controlled/uncontrolled Pagination.',
+    summary: 'Line and pill Tabs (horizontal, vertical, fullWidth, icons & counter badges), semantic Breadcrumbs trail, and Pagination with item-range summaries, page-size selector and compact mobile mode.',
     aria: 'WAI-ARIA Tabs · nav landmarks',
     keyboard: [
       { keys: ['←', '→'], action: 'Move between tab triggers in Tabs.List' },
@@ -684,7 +703,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     sourcePath: 'packages/ui/src/overlays/index.tsx',
     cssPath: 'packages/ui/src/overlays/overlays.css',
     imports: ['Dialog', 'AlertDialog', 'Drawer', 'Popover', 'Tooltip', 'DropdownMenu'],
-    summary: 'Focus-trapped modals, destructive confirmations, edge Drawers, Popovers, Tooltips and DropdownMenus with submenus.',
+    summary: 'Focus-trapped modals, destructive confirmations, right/left/top/bottom Drawers & swipeable mobile Bottom Sheets, Popovers, Tooltips and DropdownMenus.',
     aria: 'Focus trap · Escape · Portal',
     keyboard: [
       { keys: ['Tab', 'Shift+Tab'], action: 'Cycle focus safely inside modal Dialog / AlertDialog / Drawer' },

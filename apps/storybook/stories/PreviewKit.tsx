@@ -331,10 +331,13 @@ const DIRECTORY: DirectoryCategory[] = [
       { name: 'Button', href: '?path=/docs/inputs-actions-button--docs' },
       { name: 'IconButton', href: '?path=/docs/inputs-actions-button--docs' },
       { name: 'CopyButton', href: '?path=/docs/inputs-actions-button--docs', isNew: true },
+      { name: 'SplitButton', href: '?path=/docs/inputs-actions-button--docs', isNew: true },
       { name: 'ButtonGroup', href: '?path=/docs/inputs-actions-button--docs' },
       { name: 'Link', href: '?path=/docs/inputs-actions-button--docs' },
       { name: 'Field', href: '?path=/docs/inputs-actions-text-forms--docs' },
+      { name: 'Fieldset', href: '?path=/docs/inputs-actions-text-forms--docs', isNew: true },
       { name: 'TextField', href: '?path=/docs/inputs-actions-text-forms--docs' },
+      { name: 'PasswordField', href: '?path=/docs/inputs-actions-text-forms--docs', isNew: true },
       { name: 'Textarea', href: '?path=/docs/inputs-actions-text-forms--docs' },
       { name: 'TagInput', href: '?path=/docs/inputs-actions-taginput--docs', isNew: true },
       { name: 'Select', href: '?path=/docs/inputs-actions-text-forms--docs' },
@@ -362,6 +365,8 @@ const DIRECTORY: DirectoryCategory[] = [
     summary: 'Sortable data grids, syntax code blocks, carousels, name-coloured avatars, trees, stats and timelines.',
     items: [
       { name: 'DataTable', href: '?path=/docs/data-display-datatable--docs' },
+      { name: 'Sparkline', href: '?path=/docs/data-display-charts--docs', isNew: true },
+      { name: 'ProgressCircle', href: '?path=/docs/data-display-charts--docs', isNew: true },
       { name: 'CodeBlock', href: '?path=/docs/data-display-codeblock--docs', isNew: true },
       { name: 'Code', href: '?path=/docs/data-display-codeblock--docs', isNew: true },
       { name: 'Carousel', href: '?path=/docs/data-display-carousel--docs' },
@@ -427,16 +432,17 @@ const DIRECTORY: DirectoryCategory[] = [
       { name: 'ScrollArea', href: '?path=/docs/overlays-utilities-kbd-scrollarea--docs' },
       { name: 'App Shell Template', href: '?path=/story/templates-app-shell--dashboard' },
       { name: 'Settings Template', href: '?path=/story/templates-settings-page--settings-page' },
+      { name: 'Auth Template', href: '?path=/story/templates-authentication--authentication-flow', isNew: true },
     ],
   },
 ];
 
 const GUIDE_CARDS = [
   {
-    title: 'Themes Gallery',
-    badge: '8 themes · 3 densities',
-    desc: 'Compare Default, Violet, Teal, Anime, Pixel, Brutalist, Sketch and Neon across light, dark and density scales.',
-    href: '?path=/story/getting-started-themes--gallery',
+    title: 'Theme Builder',
+    badge: 'v0.4 Studio',
+    desc: 'Customize OKLCH brand & neutral palettes, radius, density, font, RTL direction and locales, then export code.',
+    href: '?path=/story/getting-started-theme-builder--builder',
     icon: <SunIcon size="sm" />,
   },
   {
@@ -498,7 +504,7 @@ function buildStudioSnippet(themeId: string, fontId: string, scalingId: string, 
  * interactive 8-theme studio, CodeBlock quick-start pair, searchable component directory and guides grid.
  */
 export function IntroLanding() {
-  const { scheme: docsScheme, themeId: docsThemeId, font: docsFont, scaling: docsScaling, theme: docsTheme } = useDocsGlobals();
+  const { scheme: docsScheme, themeId: docsThemeId, font: docsFont, scaling: docsScaling, dir: docsDir, theme: docsTheme } = useDocsGlobals();
 
   const [heroTab, setHeroTab] = React.useState('controls');
   const [pkgMgr, setPkgMgr] = React.useState<'pnpm' | 'npm' | 'yarn'>('pnpm');
@@ -534,7 +540,7 @@ export function IntroLanding() {
     .filter((cat) => cat.items.length > 0);
 
   return (
-    <ThemeProvider colorScheme={docsScheme} theme={docsTheme} style={{ background: 'transparent' }}>
+    <ThemeProvider colorScheme={docsScheme} theme={docsTheme} dir={docsDir} style={{ background: 'transparent' }}>
       <Stack gap={10} style={{ marginBottom: 36 }}>
         {/* 1. Split Bento Hero */}
         <section
@@ -555,9 +561,9 @@ export function IntroLanding() {
             <Stack gap={4}>
               <Stack direction="row" gap={2} align="center" wrap>
                 <Badge tone="accent" variant="solid" size="sm">v0.4</Badge>
-                <Badge tone="neutral" variant="outline" size="sm">55 Components</Badge>
-                <Badge tone="neutral" variant="outline" size="sm">40 Icons</Badge>
-                <Badge tone="success" variant="subtle" size="sm">129 Tests · WCAG AA</Badge>
+                <Badge tone="neutral" variant="outline" size="sm">60 Components</Badge>
+                <Badge tone="neutral" variant="outline" size="sm">5 Locales · RTL</Badge>
+                <Badge tone="success" variant="subtle" size="sm">WCAG AA · Tailwind v4</Badge>
               </Stack>
 
               <Stack gap={2}>
@@ -684,7 +690,7 @@ export function IntroLanding() {
                 <Stack gap={3}>
                   <Grid minChildWidth="135px" gap={3} stretch>
                     <Card variant="subtle" padding="sm">
-                      <Stat label="CSS bundle" value="15.2 KB" change={-4.8} invertTrend changeLabel="budget 16 KB" />
+                      <Stat label="Core CSS" value="15.3 KB" change={-4.4} invertTrend changeLabel="budget 16 KB" />
                     </Card>
                     <Card variant="subtle" padding="sm">
                       <Stat label="Contrast checks" value="44 / 44" change={46.7} changeLabel="WCAG AA" />

@@ -1,6 +1,7 @@
 // Theme
 export { ThemeProvider, useTheme, useLocale, usePortalContainer, getThemeScript, defaultLocale } from './theme/ThemeProvider';
-export type { ThemeProviderProps, ColorScheme, Locale } from './theme/ThemeProvider';
+export type { ThemeProviderProps, ColorScheme, Direction, Locale } from './theme/ThemeProvider';
+export { LOCALES, zhLocale, jaLocale, esLocale, arLocale, type LocaleKey } from './theme/locales';
 export { createTheme, withFont, withScaling } from './theme/createTheme';
 export type { Theme, ThemeOptions, WithFontOptions } from './theme/createTheme';
 export { FONT_STACKS } from './theme/fonts';
@@ -48,6 +49,7 @@ export {
   type TimelineItemProps, type TreeNode, type TreeViewProps, type StatProps, type DescriptionListProps, type DescriptionItemProps,
 } from './data/more';
 export { Code, CodeBlock, type CodeProps, type CodeBlockProps } from './data/CodeBlock';
+export { Sparkline, ProgressCircle, type SparklineProps, type ProgressCircleProps, type ChartTone } from './data/Charts';
 export { DataTable, type DataTableProps, type DataTableColumn } from './data/DataTable';
 export { Carousel, type CarouselProps, type CarouselSlideProps } from './data/Carousel';
 export { ColorPicker, type ColorPickerProps } from './forms/ColorPicker';

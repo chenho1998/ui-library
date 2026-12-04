@@ -35,7 +35,7 @@
 .ui-dialog__body { padding-block: var(--ui-space-2); }
 .ui-dialog__footer { display: flex; justify-content: flex-end; gap: var(--ui-space-2); margin-top: var(--ui-space-4); flex-wrap: wrap; }
 .ui-dialog__close {
-  position: absolute; top: var(--ui-space-4); right: var(--ui-space-4);
+  position: absolute; top: var(--ui-space-4); inset-inline-end: var(--ui-space-4);
   width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
   border: 0; border-radius: var(--ui-radius-sm); background: transparent; color: var(--ui-color-text-secondary); cursor: pointer;
 }
@@ -48,9 +48,34 @@
   animation: ui-slide-in-right var(--ui-duration-slow) var(--ui-easing-enter);
 }
 .ui-drawer[data-side='left'] { right: auto; left: 0; animation-name: ui-slide-in-left; }
-.ui-drawer[data-drawer-size='sm'] { max-width: 320px; }
-.ui-drawer[data-drawer-size='md'] { max-width: 400px; }
-.ui-drawer[data-drawer-size='lg'] { max-width: 560px; }
+.ui-drawer[data-side='right'],
+.ui-drawer[data-side='left'] {
+  &[data-drawer-size='sm'] { max-width: 320px; }
+  &[data-drawer-size='md'] { max-width: 400px; }
+  &[data-drawer-size='lg'] { max-width: 560px; }
+}
+.ui-drawer[data-side='bottom'] {
+  inset: auto 0 0; width: 100vw; max-width: none; height: auto; max-height: min(85dvh, 620px);
+  border-radius: var(--ui-radius-xl) var(--ui-radius-xl) 0 0;
+  animation-name: ui-slide-in-bottom;
+}
+.ui-drawer[data-side='top'] {
+  inset: 0 0 auto; width: 100vw; max-width: none; height: auto; max-height: min(85dvh, 620px);
+  border-radius: 0 0 var(--ui-radius-xl) var(--ui-radius-xl);
+  animation-name: ui-slide-in-top;
+}
+.ui-drawer[data-side='bottom'],
+.ui-drawer[data-side='top'] {
+  &[data-drawer-size='sm'] { max-height: 360px; }
+  &[data-drawer-size='lg'] { max-height: 92dvh; }
+}
+.ui-drawer__handle {
+  width: 40px; height: 5px; border-radius: var(--ui-radius-full);
+  background: var(--ui-color-border-strong);
+  margin: calc(var(--ui-space-2) * -1) auto var(--ui-space-2);
+  flex-shrink: 0; cursor: grab; touch-action: none;
+}
+.ui-drawer__handle:active { cursor: grabbing; }
 .ui-drawer .ui-dialog__body { flex: 1; }
 
 /* Popover */

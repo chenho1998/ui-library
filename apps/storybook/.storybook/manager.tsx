@@ -121,6 +121,7 @@ function InlinePreviewToolbar() {
   const currentTheme = (globals.theme as string) || 'default';
   const currentScaling = globals.scaling === '0.9' || globals.scaling === '1.1' ? globals.scaling : '1';
   const currentFont = FONT_OPTIONS.some((f) => f.id === globals.font) ? (globals.font as string) : 'theme';
+  const currentDir = globals.dir === 'rtl' ? 'rtl' : 'ltr';
 
   React.useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -215,6 +216,27 @@ function InlinePreviewToolbar() {
               title={f.title}
             >
               {f.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <span className="ui-tb-sep" aria-hidden="true" />
+
+      {/* Direct inline Direction switch (LTR / RTL) */}
+      <div className="ui-tb-segment" role="group" aria-label="Direction">
+        {(['ltr', 'rtl'] as const).map((d) => {
+          const active = currentDir === d;
+          return (
+            <button
+              key={d}
+              type="button"
+              className={`ui-tb-density-btn${active ? ' is-active' : ''}`}
+              aria-pressed={active}
+              onClick={() => updateGlobals({ dir: d })}
+              title={d === 'rtl' ? 'Right-to-left direction (dir="rtl")' : 'Left-to-right direction (dir="ltr")'}
+            >
+              {d.toUpperCase()}
             </button>
           );
         })}

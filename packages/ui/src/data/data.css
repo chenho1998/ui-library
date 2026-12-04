@@ -46,6 +46,19 @@
   color: color-mix(in oklab, var(--_tint) 55%, var(--ui-color-text-primary));
 }
 .ui-avatar[data-tone='neutral'] { background: var(--ui-color-surface-muted); color: var(--ui-color-text-primary); }
+.ui-avatar[data-status] { overflow: visible; }
+.ui-avatar[data-status] > :is(.ui-avatar__image, .ui-avatar__fallback) { border-radius: inherit; overflow: hidden; }
+.ui-avatar__status {
+  --_dot: var(--ui-color-text-disabled);
+
+  position: absolute; inset-block-end: 0; inset-inline-end: 0;
+  width: max(8px, calc(var(--_s) * 0.25)); height: max(8px, calc(var(--_s) * 0.25));
+  border-radius: var(--ui-radius-full); background: var(--_dot);
+  box-shadow: 0 0 0 2px var(--ui-avatar-group-ring, var(--ui-color-surface-raised));
+}
+.ui-avatar__status[data-status='online'] { --_dot: var(--ui-color-success); }
+.ui-avatar__status[data-status='busy'] { --_dot: var(--ui-color-danger); }
+.ui-avatar__status[data-status='away'] { --_dot: var(--ui-color-warning); }
 
 /* AvatarGroup */
 .ui-avatar-group { display: inline-flex; align-items: center; isolation: isolate; }

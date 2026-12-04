@@ -277,7 +277,13 @@
     }
   }
 
-  /* At <=1320px, collapse inactive font pills to [Aa Active] until hovered/focused so all 4 groups fit on 1024px–1280px screens */
+  /* At <=1480px, collapse inactive Direction pill until hovered/focused; at <=1320px collapse inactive Font pills */
+  @media (max-width: 1480px) {
+    .ui-tb-segment[aria-label='Direction']:not(:hover):not(:focus-within) .ui-tb-density-btn:not(.is-active) {
+      display: none;
+    }
+  }
+
   @media (max-width: 1320px) {
     .ui-tb-fonts:not(:hover):not(:focus-within) .ui-tb-font-pill:not(.is-active) {
       display: none;

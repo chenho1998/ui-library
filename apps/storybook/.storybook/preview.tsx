@@ -82,7 +82,7 @@ const preview: Preview = {
   // Unified MUI-style sidebar: each component renders as one clean Docs leaf (stories stay accessible in Docs and /iframe.html).
   tags: ['autodocs', '!dev'],
   // Globals are driven by the custom inline MUI toolbar registered in manager.tsx (no dropdowns).
-  initialGlobals: { scheme: 'light', theme: 'default', font: 'theme', scaling: '1' },
+  initialGlobals: { scheme: 'light', theme: 'default', font: 'theme', scaling: '1', dir: 'ltr' },
   parameters: {
     layout: 'padded',
     backgrounds: { disable: true },
@@ -100,14 +100,14 @@ const preview: Preview = {
     options: {
       storySort: {
         order: [
-          'Getting Started', ['Introduction', 'Usage guidelines', 'Themes', 'Migration guide'],
+          'Getting Started', ['Introduction', 'Usage guidelines', 'Themes', 'Theme Builder', 'Migration guide'],
           'Foundations', ['Design tokens', 'Icons'],
           'Inputs & Actions', ['Button', 'Text & Forms', 'TagInput', 'ColorPicker', 'Date & Time Pickers', 'FileUpload', 'PinInput', 'Rating', 'SegmentedControl'],
-          'Data Display', ['DataTable', 'CodeBlock', 'Carousel', 'Tables & Cards', 'DescriptionList', 'Stat', 'Timeline', 'TreeView'],
+          'Data Display', ['DataTable', 'Charts', 'CodeBlock', 'Carousel', 'Tables & Cards', 'DescriptionList', 'Stat', 'Timeline', 'TreeView'],
           'Feedback', ['Banner', 'Alerts & Toasts'],
           'Navigation & Layout', ['Resizable', 'Sidebar', 'Stepper', 'Menus', 'Tabs & Pagination', 'Collapsible'],
           'Overlays & Utilities', ['CommandPalette', 'Dialogs & Drawers', 'HoverCard', 'Kbd & ScrollArea'],
-          'Templates', ['App Shell', 'Settings Page'],
+          'Templates', ['App Shell', 'Settings Page', 'Authentication'],
         ],
       },
     },
@@ -123,6 +123,7 @@ const preview: Preview = {
         <ThemeProvider
           colorScheme={ctx.globals.scheme}
           theme={theme}
+          dir={ctx.globals.dir === 'rtl' ? 'rtl' : undefined}
           style={{ padding: isFullscreen ? 0 : 24, minHeight: isDocs ? undefined : '100vh' }}
         >
           <Story />

@@ -59,6 +59,8 @@ export const Card = /* @__PURE__ */ Object.assign(CardRoot, {
 });
 
 /* ---------- Avatar ---------- */
+export type AvatarStatus = 'online' | 'busy' | 'away' | 'offline';
+
 export interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {
   src?: string;
   /** Person or entity name: used for alt text and initials. */
@@ -71,6 +73,8 @@ export interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {
    * same colour and neighbours are easy to tell apart. `'accent'` and `'neutral'` use one colour for everyone.
    */
   tone?: 'auto' | 'accent' | 'neutral';
+  /** Optional presence dot rendered at the bottom-end corner. */
+  status?: AvatarStatus;
 }
 
 const initials = (name: string) =>
@@ -91,9 +95,10 @@ const avatarHue = (name: string) => {
 
 /** A picture of a person or entity, falling back to initials. */
 export const Avatar = /* @__PURE__ */ React.forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
-  { src, name, size = 'md', shape = 'circle', tone = 'auto', className, style, ...rest },
+  { src, name, size = 'md', shape = 'circle', tone = 'auto', status, className, style, ...rest },
   ref,
 ) {
+  const locale = useLocaleOverrides();
   const [state, setState] = React.useState<{ src?: string; status: 'loading' | 'loaded' | 'error'; showFallback: boolean }>(() => ({
     src,
     status: src ? 'loading' : 'error',
@@ -114,14 +119,24 @@ export const Avatar = /* @__PURE__ */ React.forwardRef<HTMLSpanElement, AvatarPr
   }, [src]);
 
   const toneStyle = tone === 'auto' ? ({ '--_hue': avatarHue(name), ...style } as React.CSSProperties) : style;
+  const statusMap = locale.presenceStatus ?? { online: 'Online', busy: 'Busy', away: 'Away', offline: 'Offline' };
 
   return (
-    <span ref={ref} className={cx('ui-avatar', className)} data-size={size} data-shape={shape} data-tone={tone} style={toneStyle} {...rest}>
+    <span
+      ref={ref}
+      className={cx('ui-avatar', className)}
+      data-size={size}
+      data-shape={shape}
+      data-tone={tone}
+      data-status={status}
+      style={toneStyle}
+      {...rest}
+    >
       {src && current.status !== 'error' ? (
         <img
           className="ui-avatar__image"
           src={src}
-          alt={name}
+          alt={status ? `${name} (${statusMap[status]})` : name}
           hidden={current.status !== 'loaded'}
           onLoad={() => setState({ src, status: 'loaded', showFallback: false })}
           onError={() => setState({ src, status: 'error', showFallback: true })}
@@ -130,9 +145,10 @@ export const Avatar = /* @__PURE__ */ React.forwardRef<HTMLSpanElement, AvatarPr
       {current.status !== 'loaded' && current.showFallback ? (
         <span className="ui-avatar__fallback">
           <span aria-hidden="true">{initials(name)}</span>
-          <span className="ui-visually-hidden">{name}</span>
+          <span className="ui-visually-hidden">{status ? `${name} (${statusMap[status]})` : name}</span>
         </span>
       ) : null}
+      {status ? <span aria-hidden="true" className="ui-avatar__status" data-status={status} /> : null}
     </span>
   );
 });

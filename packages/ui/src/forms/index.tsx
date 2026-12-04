@@ -4,12 +4,12 @@ import * as RadioPrimitive from '@radix-ui/react-radio-group';
 import * as SwitchPrimitive from '@radix-ui/react-switch';
 import * as SelectPrimitive from '@radix-ui/react-select';
 import * as SliderPrimitive from '@radix-ui/react-slider';
-import { cx, type Size } from '../utils';
+import { cx, useControllableState, type Size } from '../utils';
 import { useLocaleOverrides, usePortalContainer } from '../theme/ThemeProvider';
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon, MinusIcon } from '../icons';
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, EyeIcon, EyeOffIcon, MinusIcon } from '../icons';
 import { Field, useFieldControlProps, type FieldProps } from './Field';
 
-export { Field, useFieldContext, useFieldControlProps, type FieldProps } from './Field';
+export { Field, Fieldset, useFieldContext, useFieldControlProps, type FieldProps, type FieldsetProps } from './Field';
 
 type FieldPassThrough = Pick<FieldProps, 'label' | 'hideLabel' | 'hint' | 'error'>;
 
@@ -629,6 +629,103 @@ export const NumberField = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Nu
     </Field>
   );
 });
+
+/* ---------- PasswordField ---------- */
+export interface PasswordFieldProps extends Omit<TextFieldProps, 'type' | 'endAdornment'> {
+  /** Controlled visibility of the plain-text password. */
+  visible?: boolean;
+  /** Initial visibility when uncontrolled. Default `false`. */
+  defaultVisible?: boolean;
+  onVisibleChange?: (visible: boolean) => void;
+  /** Render a 4-bar password strength meter below the input. */
+  showStrength?: boolean;
+  /** Custom strength scorer returning `0` (empty) through `4` (strong). */
+  evaluateStrength?: (value: string) => 0 | 1 | 2 | 3 | 4;
+}
+
+function defaultPasswordScore(pw: string): 0 | 1 | 2 | 3 | 4 {
+  if (!pw) return 0;
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+  if (/\d/.test(pw)) score++;
+  if (/[^a-zA-Z0-9]/.test(pw) || pw.length >= 14) score++;
+  return Math.max(1, Math.min(4, score)) as 1 | 2 | 3 | 4;
+}
+
+/** Password input with an accessible visibility toggle and optional 4-step strength meter. */
+export const PasswordField = /* @__PURE__ */ React.forwardRef<HTMLInputElement, PasswordFieldProps>(
+  function PasswordField(
+    {
+      visible: controlledVisible,
+      defaultVisible = false,
+      onVisibleChange,
+      showStrength = false,
+      evaluateStrength = defaultPasswordScore,
+      value,
+      defaultValue,
+      onChange,
+      disabled,
+      ...rest
+    },
+    ref,
+  ) {
+    const locale = useLocaleOverrides();
+    const [isVisible, setIsVisible] = useControllableState(controlledVisible, defaultVisible, onVisibleChange);
+    const [innerVal, setInnerVal] = React.useState(() => String(defaultValue ?? ''));
+    const text = value !== undefined ? String(value) : innerVal;
+    const score = showStrength ? evaluateStrength(text) : 0;
+    const labels = locale.passwordStrength ?? { weak: 'Weak', fair: 'Fair', good: 'Good', strong: 'Strong' };
+    const strengthLabel = score === 1 ? labels.weak : score === 2 ? labels.fair : score === 3 ? labels.good : score === 4 ? labels.strong : '';
+
+    const toggleButton = (
+      <button
+        type="button"
+        className="ui-password__toggle"
+        disabled={disabled}
+        aria-label={isVisible ? (locale.hidePassword ?? 'Hide password') : (locale.showPassword ?? 'Show password')}
+        aria-pressed={isVisible}
+        onClick={() => setIsVisible(!isVisible)}
+      >
+        {isVisible ? <EyeOffIcon size="sm" /> : <EyeIcon size="sm" />}
+      </button>
+    );
+
+    const field = (
+      <TextField
+        ref={ref}
+        type={isVisible ? 'text' : 'password'}
+        value={value}
+        defaultValue={defaultValue}
+        disabled={disabled}
+        endAdornment={toggleButton}
+        onChange={(e) => {
+          if (value === undefined) setInnerVal(e.target.value);
+          onChange?.(e);
+        }}
+        {...rest}
+      />
+    );
+
+    if (!showStrength) return field;
+
+    return (
+      <div className="ui-password" data-score={score}>
+        {field}
+        <div className="ui-password__meter" aria-hidden="true">
+          {[1, 2, 3, 4].map((step) => (
+            <span key={step} className="ui-password__bar" data-filled={score >= step || undefined} />
+          ))}
+        </div>
+        {strengthLabel ? (
+          <p className="ui-password__label" role="status" aria-live="polite">
+            {strengthLabel}
+          </p>
+        ) : null}
+      </div>
+    );
+  },
+);
 
 /* re-exports of advanced inputs */
 export { Combobox, type ComboboxProps, type ComboboxOption } from './Combobox';

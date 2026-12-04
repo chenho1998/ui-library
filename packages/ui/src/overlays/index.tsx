@@ -5,8 +5,8 @@ import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import * as MenuPrimitive from '@radix-ui/react-dropdown-menu';
 import { cx } from '../utils';
 import { useLocaleOverrides, usePortalContainer } from '../theme/ThemeProvider';
-import { XIcon } from '../icons';
-import { Button, type ButtonProps } from '../actions';
+import { ChevronDownIcon, XIcon } from '../icons';
+import { Button, ButtonGroup, IconButton, type ButtonProps } from '../actions';
 import { menuParts, withParts, type MenuItemExtras, type MenuPartTypes } from './menus';
 
 /* =====================================================================
@@ -197,17 +197,77 @@ export function AlertDialog({
 
 /* ---------- Drawer ---------- */
 export interface DrawerContentProps extends Omit<DialogContentProps, 'size'> {
-  /** Edge it slides in from. Default `'right'`. */
-  side?: 'left' | 'right';
-  /** Width: sm 320 · md 400 · lg 560. Default `'md'`. */
+  /** Edge it slides in from. `'bottom'` and `'top'` render mobile-friendly sheets. Default `'right'`. */
+  side?: 'left' | 'right' | 'top' | 'bottom';
+  /** Width (left/right: sm 320 · md 400 · lg 560) or max-height preset (top/bottom). Default `'md'`. */
   size?: 'sm' | 'md' | 'lg';
+  /** Show a pill drag handle and allow pointer swipe-to-dismiss on `bottom` / `top` sheets. Default `true` for `'bottom'`. */
+  dragHandle?: boolean;
 }
 
 const DrawerContent = /* @__PURE__ */ React.forwardRef<HTMLDivElement, DrawerContentProps>(function DrawerContent(
-  { side = 'right', size = 'md', className, ...rest },
+  { side = 'right', size = 'md', dragHandle, className, style, children, ...rest },
   ref,
 ) {
-  return <DialogContent ref={ref} className={cx('ui-drawer', className)} data-side={side} data-drawer-size={size} {...rest} />;
+  const isSheet = side === 'bottom' || side === 'top';
+  const showHandle = dragHandle ?? side === 'bottom';
+  const closeRef = React.useRef<HTMLButtonElement>(null);
+  const [dragY, setDragY] = React.useState<number | null>(null);
+  const startRef = React.useRef<{ y: number; t: number } | null>(null);
+
+  const sheetTransform =
+    dragY !== null ? ({ transform: `translateY(${dragY}px)`, transition: 'none', ...style } as React.CSSProperties) : style;
+
+  return (
+    <DialogContent
+      ref={ref}
+      className={cx('ui-drawer', className)}
+      data-side={side}
+      data-drawer-size={size}
+      style={sheetTransform}
+      {...rest}
+    >
+      {showHandle ? (
+        <div
+          aria-hidden="true"
+          className="ui-drawer__handle"
+          onPointerDown={(e) => {
+            if (!isSheet || e.button !== 0) return;
+            startRef.current = { y: e.clientY, t: e.timeStamp };
+            e.currentTarget.setPointerCapture?.(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            const s = startRef.current;
+            if (!s) return;
+            const dy = e.clientY - s.y;
+            const allowed = side === 'bottom' ? Math.max(0, dy) : Math.min(0, dy);
+            setDragY(allowed);
+          }}
+          onPointerUp={(e) => {
+            const s = startRef.current;
+            startRef.current = null;
+            if (s) {
+              const dy = e.clientY - s.y;
+              const dist = side === 'bottom' ? dy : -dy;
+              const velocity = dist / Math.max(1, e.timeStamp - s.t);
+              if (dist > 72 || (dist > 20 && velocity > 0.5)) {
+                setDragY(null);
+                closeRef.current?.click();
+                return;
+              }
+            }
+            setDragY(null);
+          }}
+          onPointerCancel={() => {
+            startRef.current = null;
+            setDragY(null);
+          }}
+        />
+      ) : null}
+      {children}
+      {isSheet && showHandle ? <DialogPrimitive.Close ref={closeRef} tabIndex={-1} aria-hidden="true" hidden /> : null}
+    </DialogContent>
+  );
 });
 
 /** A panel that slides in from the edge for secondary tasks, filters or details. Same parts as Dialog. */
@@ -317,3 +377,59 @@ export const DropdownMenu: DropdownMenuComponent = /* @__PURE__ */ withParts(
   },
   /* @__PURE__ */ menuParts(MenuPrimitive, { sideOffset: 4, align: 'start' }),
 );
+
+/* =====================================================================
+ * SplitButton
+ * ===================================================================== */
+export interface SplitButtonProps extends Omit<ButtonProps, 'endIcon' | 'asChild' | 'fullWidth'> {
+  /** Menu items rendered inside DropdownMenu.Content (e.g. `<DropdownMenu.Item>`). */
+  menu: React.ReactNode;
+  /** Accessible label for the dropdown caret trigger. Default `'More actions'`. */
+  menuLabel?: string;
+  /** Alignment of the dropdown menu relative to the caret button. Default `'end'`. */
+  menuAlign?: 'start' | 'center' | 'end';
+  /** Optional class applied to the outer ButtonGroup wrapper. */
+  groupClassName?: string;
+}
+
+/** Primary action button paired with an attached dropdown menu for secondary choices. */
+export const SplitButton = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, SplitButtonProps>(function SplitButton(
+  {
+    menu,
+    menuLabel,
+    menuAlign = 'end',
+    groupClassName,
+    variant = 'solid',
+    tone = 'accent',
+    size = 'md',
+    disabled,
+    loading,
+    children,
+    ...rest
+  },
+  ref,
+) {
+  const locale = useLocaleOverrides();
+  return (
+    <ButtonGroup attached className={cx('ui-split-button', groupClassName)}>
+      <Button ref={ref} variant={variant} tone={tone} size={size} disabled={disabled} loading={loading} {...rest}>
+        {children}
+      </Button>
+      <DropdownMenu>
+        <DropdownMenu.Trigger asChild>
+          <IconButton
+            variant={variant}
+            tone={tone}
+            size={size}
+            disabled={disabled || loading}
+            aria-label={menuLabel ?? locale.moreActions ?? 'More actions'}
+            className="ui-split-button__trigger"
+          >
+            <ChevronDownIcon size="sm" />
+          </IconButton>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content align={menuAlign}>{menu}</DropdownMenu.Content>
+      </DropdownMenu>
+    </ButtonGroup>
+  );
+});

@@ -18,11 +18,11 @@ contrast. Each change can be switched back; see the migration guide.
 - Dark mode: cards and tables sit on `surface-raised`; dialogs, popovers, menus and toasts on `surface-overlay`, each
   with a faint light edge.
 - `Alert` gains `variant`: `soft` (new default, tint only), `outline` and `accent` (bar on the starting edge, RTL-aware).
-- `Avatar` gains `tone`: `auto` (new default, colour from the name, 5.3:1 or more in light and dark), `accent`, `neutral`.
-- New `AvatarGroup` (overlapping avatars, `max` with a "+N" count, `size`), `CopyButton` (clipboard action with polite
-  ARIA live confirmation), `Code` & `CodeBlock` (dark or surface-adaptive source frames with line numbers, highlighted
-  lines and 1-click copy), and `TagInput` (Enter/comma chip entry, paste splitting, duplicate prevention, `maxTags` and
-  native form `name`).
+- `Avatar` gains `tone`: `auto` (new default, colour from the name, 5.3:1 or more in light and dark), `accent`, `neutral`, plus optional `status` presence dots (`online`, `busy`, `away`, `offline`).
+- New components (60 total): `AvatarGroup`, `CopyButton`, `SplitButton`, `Code` & `CodeBlock`, `TagInput`, `PasswordField` (visibility toggle + 4-bar strength meter), `Fieldset`, `Sparkline`, and `ProgressCircle`.
+- `Combobox` gains `clearable` and `onCreateOption` inline creation; `Tabs` gains vertical styling, `fullWidth`, `icon` and `badge` slots; `Pagination` gains `totalItems`, `pageSizeOptions` and `compact` mobile mode; `Drawer` gains `side="bottom" | "top"` sheet mode with swipe-to-dismiss.
+- `ThemeProvider` gains `dir` (`'ltr' | 'rtl'`) and built-in `LOCALES` (`en`, `zh`, `ja`, `es`, `ar`).
+- Modular CSS entrypoints (`@yourorg/ui/core.css` 15.3 KB gzip, `@yourorg/ui/expressive.css`, `@yourorg/ui/styles.css` 16.2 KB gzip) and Tailwind CSS v4 `@theme` preset (`@yourorg/tokens/tailwind.css`).
 - `Grid` gains `stretch` (CSS `auto-fit`) so a short row fills its width; `Banner` wraps actions cleanly on narrow mobile viewports.
 - `createTheme({ scaling })` and `withScaling(theme, scaling)` set density: spacing, control heights, icon sizes and type
   scale together (`0.9` → 36 px controls, `1.1` → 44 px), composable with any custom or built-in theme. Default unchanged.

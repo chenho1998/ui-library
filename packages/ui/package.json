@@ -13,7 +13,9 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./core.css": "./dist/core.css",
+    "./expressive.css": "./dist/expressive.css"
   },
   "files": [
     "dist"

@@ -2,7 +2,7 @@
 
 [![Live Storybook](https://img.shields.io/badge/Storybook-Live%20Preview-2c5df5?logo=storybook&logoColor=white)](https://chenho1998.github.io/ui-library/)
 
-A themeable, accessible React component library: **55 components** and **40 icons** built on design tokens, with Radix UI
+A themeable, accessible React component library: **60 components** and **40 icons** built on design tokens, with Radix UI
 handling complex overlay, focus, keyboard and ARIA behaviour.
 
 > **Live preview:** [chenho1998.github.io/ui-library](https://chenho1998.github.io/ui-library/) ·
@@ -15,10 +15,10 @@ handling complex overlay, focus, keyboard and ARIA behaviour.
 
 | Package | What it is |
 | --- | --- |
-| `packages/tokens` → `@yourorg/tokens` | Token source (`src/tokens.json`), OKLCH palette generator, build to CSS variables + TS. The build **fails** if any text/background pair misses WCAG contrast. ([Design tokens](https://chenho1998.github.io/ui-library/?path=/docs/foundations-design-tokens--docs)) |
+| `packages/tokens` → `@yourorg/tokens` | Token source (`src/tokens.json`), OKLCH palette generator, CSS variables + TS + Tailwind v4 preset (`@yourorg/tokens/tailwind.css`). The build **fails** if any text/background pair misses WCAG contrast. ([Design tokens](https://chenho1998.github.io/ui-library/?path=/docs/foundations-design-tokens--docs)) |
 | `packages/icons` → `@yourorg/icons` | Standalone, tree-shakeable 40-icon SVG set and `createIcon` helper (`sideEffects: false`), also re-exported by name from `@yourorg/ui`. ([Icons preview](https://chenho1998.github.io/ui-library/?path=/docs/foundations-icons--docs)) |
-| `packages/ui` → `@yourorg/ui` | Components, `ThemeProvider`, `createTheme`, `withFont`, `withScaling`, `useControllableState`, `styles.css`. |
-| `apps/storybook` → `@yourorg/storybook` | Storybook 10 docs site: branded sidebar, usage guidelines, migration guide, interactive playgrounds, inline scheme/theme/density/font switchers, and Playwright visual regression suite. ([Live site](https://chenho1998.github.io/ui-library/)) |
+| `packages/ui` → `@yourorg/ui` | Components, `ThemeProvider` (`dir` + `LOCALES`), `createTheme`, `withFont`, `withScaling`, `core.css`, `expressive.css`, `styles.css`. |
+| `apps/storybook` → `@yourorg/storybook` | Storybook 10 docs site: branded sidebar, interactive Theme Builder, templates, playgrounds, inline scheme/theme/density/font/RTL switchers, and Playwright visual regression suite. ([Live site](https://chenho1998.github.io/ui-library/)) |
 
 ## Quick start
 

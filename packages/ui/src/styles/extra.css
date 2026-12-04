@@ -199,3 +199,21 @@
 .ui-codeblock__line[data-highlighted] { background: var(--_hi); }
 .ui-codeblock__gutter { min-width: 20px; text-align: end; color: var(--_muted); user-select: none; flex-shrink: 0; font-variant-numeric: tabular-nums; }
 .ui-codeblock__text { white-space: pre; }
+
+/* Sparkline and ProgressCircle */
+:is(.ui-sparkline, .ui-progress-circle) { --_chart: var(--ui-color-accent); }
+:is(.ui-sparkline, .ui-progress-circle)[data-tone='success'] { --_chart: var(--ui-color-success); }
+:is(.ui-sparkline, .ui-progress-circle)[data-tone='warning'] { --_chart: var(--ui-color-warning); }
+:is(.ui-sparkline, .ui-progress-circle)[data-tone='danger'] { --_chart: var(--ui-color-danger); }
+:is(.ui-sparkline, .ui-progress-circle)[data-tone='info'] { --_chart: var(--ui-color-info); }
+.ui-sparkline { display: block; color: var(--_chart); overflow: visible; }
+.ui-progress-circle { position: relative; display: inline-flex; align-items: center; justify-content: center; color: var(--_chart); flex-shrink: 0; }
+.ui-progress-circle__svg { transform: rotate(-90deg); display: block; }
+.ui-progress-circle[data-indeterminate] .ui-progress-circle__svg { animation: ui-spin 1s linear infinite; }
+.ui-progress-circle__track { stroke: var(--ui-color-surface-muted); }
+.ui-progress-circle__arc { stroke: currentcolor; transition: stroke-dashoffset var(--ui-duration-normal) var(--ui-easing-standard); }
+.ui-progress-circle__label {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--ui-color-text-primary); font-size: var(--ui-text-xs); font-weight: var(--ui-font-weight-semibold); font-variant-numeric: tabular-nums;
+}
+.ui-progress-circle[data-size='lg'] .ui-progress-circle__label { font-size: var(--ui-text-sm); }

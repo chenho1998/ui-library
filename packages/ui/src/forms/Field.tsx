@@ -96,3 +96,27 @@ export const Field = /* @__PURE__ */ React.forwardRef<HTMLDivElement, FieldProps
     </FieldContext.Provider>
   );
 });
+
+/* ---------- Fieldset ---------- */
+export interface FieldsetProps extends React.FieldsetHTMLAttributes<HTMLFieldSetElement> {
+  /** Section title rendered inside `<legend>`. */
+  legend?: React.ReactNode;
+  /** Supporting helper copy displayed beneath the legend. */
+  description?: React.ReactNode;
+  /** `'plain'` (default) or `'card'` (outlined raised surface). */
+  variant?: 'plain' | 'card';
+}
+
+/** Groups related form fields with a semantic `<fieldset>` and `<legend>`. */
+export const Fieldset = /* @__PURE__ */ React.forwardRef<HTMLFieldSetElement, FieldsetProps>(function Fieldset(
+  { legend, description, variant = 'plain', className, children, ...rest },
+  ref,
+) {
+  return (
+    <fieldset ref={ref} className={cx('ui-fieldset', className)} data-variant={variant} {...rest}>
+      {legend ? <legend className="ui-fieldset__legend">{legend}</legend> : null}
+      {description ? <p className="ui-fieldset__description">{description}</p> : null}
+      <div className="ui-fieldset__body">{children}</div>
+    </fieldset>
+  );
+});

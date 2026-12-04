@@ -3,6 +3,7 @@ import { cx } from '../utils';
 import type { Theme } from './createTheme';
 
 export type ColorScheme = 'light' | 'dark' | 'system';
+export type Direction = 'ltr' | 'rtl';
 
 export interface Locale {
   close: string;
@@ -70,6 +71,21 @@ export interface Locale {
   /** CopyButton controls and polite announcement. */
   copy?: string;
   copied?: string;
+  /** Pagination summary & page-size controls. */
+  rowsPerPage?: string;
+  pageOf?: (page: number, pageCount: number) => string;
+  itemRange?: (start: number, end: number, total: number) => string;
+  /** SplitButton menu trigger. */
+  moreActions?: string;
+  /** PasswordField visibility toggle & strength labels. */
+  showPassword?: string;
+  hidePassword?: string;
+  passwordStrength?: { weak: string; fair: string; good: string; strong: string };
+  /** Combobox clear & create actions. */
+  clearSelection?: string;
+  createOption?: (query: string) => string;
+  /** Avatar presence indicator labels. */
+  presenceStatus?: { online: string; busy: string; away: string; offline: string };
 }
 
 export const defaultLocale: Locale = {
@@ -102,6 +118,7 @@ interface ThemeContextValue {
   colorScheme: ColorScheme;
   resolvedColorScheme: 'light' | 'dark';
   setColorScheme: (scheme: ColorScheme) => void;
+  dir: Direction;
   localeOverrides: Partial<Locale>;
   portalContainer: HTMLElement | null;
 }
@@ -112,16 +129,17 @@ const ThemeContext = /* @__PURE__ */ React.createContext<ThemeContextValue>({
   colorScheme: 'light',
   resolvedColorScheme: 'light',
   setColorScheme: () => {},
+  dir: 'ltr',
   localeOverrides: EMPTY_LOCALE,
   portalContainer: null,
 });
 
 export const useTheme = () => {
-  const { colorScheme, resolvedColorScheme, setColorScheme, portalContainer, localeOverrides } = React.useContext(ThemeContext);
+  const { colorScheme, resolvedColorScheme, setColorScheme, dir, portalContainer, localeOverrides } = React.useContext(ThemeContext);
   const locale = React.useMemo(() => ({ ...defaultLocale, ...localeOverrides }), [localeOverrides]);
   return React.useMemo(
-    () => ({ colorScheme, resolvedColorScheme, setColorScheme, portalContainer, locale }),
-    [colorScheme, resolvedColorScheme, setColorScheme, portalContainer, locale],
+    () => ({ colorScheme, resolvedColorScheme, setColorScheme, dir, portalContainer, locale }),
+    [colorScheme, resolvedColorScheme, setColorScheme, dir, portalContainer, locale],
   );
 };
 export const useLocale = () => {
@@ -162,6 +180,8 @@ export interface ThemeProviderProps extends React.HTMLAttributes<HTMLDivElement>
   storageKey?: string;
   /** Override any user-visible strings (labels for close buttons, pagination, etc.). */
   locale?: Partial<Locale>;
+  /** Writing direction (`'ltr'` or `'rtl'`). Sets `dir` on the theme root and portals. */
+  dir?: Direction;
 }
 
 /**
@@ -176,6 +196,7 @@ export const ThemeProvider = /* @__PURE__ */ React.forwardRef<HTMLDivElement, Th
     onColorSchemeChange,
     storageKey,
     locale,
+    dir,
     className,
     style,
     children,
@@ -215,9 +236,10 @@ export const ThemeProvider = /* @__PURE__ */ React.forwardRef<HTMLDivElement, Th
 
   const [portalContainer, setPortalContainer] = React.useState<HTMLElement | null>(null);
   const localeOverrides = locale ?? EMPTY_LOCALE;
+  const resolvedDir: Direction = dir ?? 'ltr';
   const value = React.useMemo(
-    () => ({ colorScheme, resolvedColorScheme, setColorScheme, localeOverrides, portalContainer }),
-    [colorScheme, resolvedColorScheme, setColorScheme, localeOverrides, portalContainer],
+    () => ({ colorScheme, resolvedColorScheme, setColorScheme, dir: resolvedDir, localeOverrides, portalContainer }),
+    [colorScheme, resolvedColorScheme, setColorScheme, resolvedDir, localeOverrides, portalContainer],
   );
 
   const themeStyle = React.useMemo(
@@ -229,7 +251,9 @@ export const ThemeProvider = /* @__PURE__ */ React.forwardRef<HTMLDivElement, Th
     <ThemeContext.Provider value={value}>
       <div
         ref={ref}
+        dir={dir}
         data-theme={colorScheme}
+        data-dir={dir}
         data-ui-style={theme?.style}
         data-ui-scaling={theme?.scaling}
         className={cx('ui-theme', className)}

@@ -136,12 +136,12 @@ export const BadgesTagsAvatars: Story = {
           <Stack direction="row" gap={2} wrap>
             {tags.map((t) => <Tag key={t} onRemove={() => setTags(tags.filter((x) => x !== t))}>{t}</Tag>)}
           </Stack>
-          <Stack direction="row" gap={3} align="center">
-            <Avatar name="Aisha Rahman" size="xs" />
-            <Avatar name="Daniel Lim" size="sm" />
-            <Avatar name="Wei Ling Tan" />
-            <Avatar name="Marcus Wong" size="lg" />
-            <Avatar name="Acme" shape="square" />
+          <Stack direction="row" gap={3} align="center" wrap>
+            <Avatar name="Aisha Rahman" size="xs" status="online" />
+            <Avatar name="Daniel Lim" size="sm" status="busy" />
+            <Avatar name="Wei Ling Tan" status="away" />
+            <Avatar name="Marcus Wong" size="lg" status="online" />
+            <Avatar name="Acme" shape="square" status="offline" />
             <Avatar name="Priya Nair" tone="accent" />
             <Avatar name="Ravi Kumar" tone="neutral" />
           </Stack>

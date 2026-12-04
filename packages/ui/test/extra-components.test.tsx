@@ -3,7 +3,9 @@ import { act, fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import {
-  Banner, Button, Carousel, Code, CodeBlock, ColorPicker, CopyButton, DataTable, Resizable, TagInput, type DataTableColumn,
+  Avatar, Banner, Button, Carousel, Code, CodeBlock, ColorPicker, Combobox, CopyButton, DataTable, Drawer, DropdownMenu,
+  Fieldset, LOCALES, Pagination, PasswordField, ProgressCircle, Resizable, Sparkline, SplitButton, Tabs, TagInput,
+  ThemeProvider, type DataTableColumn,
 } from '../src';
 import { axeViolations, renderUI } from './utils';
 
@@ -308,8 +310,111 @@ describe('Accessibility (axe) of extra components', () => {
         <CopyButton value="npm i @yourorg/ui" />
         <CodeBlock title="install.sh" language="bash" code="pnpm add @yourorg/ui" />
         <TagInput label="Skills" defaultValue={['Accessibility', 'Tokens']} />
+        <Fieldset legend="Account">
+          <PasswordField label="Password" defaultValue="Strong#Pass99" showStrength />
+        </Fieldset>
+        <SplitButton menu={<DropdownMenu.Item>Deploy staging</DropdownMenu.Item>}>Deploy</SplitButton>
+        <Sparkline data={[10, 20, 15, 30]} label="Weekly growth" />
+        <ProgressCircle value={75} showValue label="Completion" />
       </main>,
     );
     expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe('PasswordField, Fieldset, SplitButton & Creatable Combobox', () => {
+  it('toggles password visibility and computes strength score', async () => {
+    const user = userEvent.setup();
+    renderUI(<PasswordField label="Secret" defaultValue="Strong#Pass99" showStrength />);
+    const input = screen.getByLabelText('Secret') as HTMLInputElement;
+    expect(input.type).toBe('password');
+    expect(screen.getByRole('status')).toHaveTextContent('Strong');
+
+    await user.click(screen.getByRole('button', { name: 'Show password' }));
+    expect(input.type).toBe('text');
+    await user.click(screen.getByRole('button', { name: 'Hide password' }));
+    expect(input.type).toBe('password');
+  });
+
+  it('triggers SplitButton primary action and secondary menu item', async () => {
+    const user = userEvent.setup();
+    const onPrimary = vi.fn();
+    const onSecondary = vi.fn();
+    renderUI(
+      <SplitButton
+        onClick={onPrimary}
+        menu={<DropdownMenu.Item onSelect={onSecondary}>Rebase and merge</DropdownMenu.Item>}
+      >
+        Squash and merge
+      </SplitButton>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Squash and merge' }));
+    expect(onPrimary).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole('button', { name: 'More actions' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Rebase and merge' }));
+    expect(onSecondary).toHaveBeenCalledTimes(1);
+  });
+
+  it('creates new Combobox options inline and clears selection', async () => {
+    const user = userEvent.setup();
+    const onCreate = vi.fn((q: string) => ({ value: q.toLowerCase(), label: q }));
+    renderUI(
+      <Combobox
+        label="Team"
+        options={[{ value: 'core', label: 'Core' }]}
+        clearable
+        onCreateOption={onCreate}
+      />,
+    );
+    const input = screen.getByRole('combobox', { name: 'Team' });
+    await user.type(input, 'Infra{Enter}');
+    expect(onCreate).toHaveBeenCalledWith('Infra');
+    expect(input).toHaveValue('Infra');
+
+    await user.click(screen.getByRole('button', { name: 'Clear selection' }));
+    expect(input).toHaveValue('');
+  });
+});
+
+describe('Charts, Avatar status, Pagination, Tabs, Bottom Sheet & Locales/RTL', () => {
+  it('renders Sparkline, ProgressCircle, Avatar status, Tabs badges and extended Pagination with RTL locale', async () => {
+    const user = userEvent.setup();
+    const onPageSize = vi.fn();
+    renderUI(
+      <ThemeProvider locale={LOCALES.ar} dir="rtl">
+        <Avatar name="Aisha Rahman" status="online" />
+        <Sparkline data={[5, 10, 20]} label="Revenue trend" />
+        <ProgressCircle value={60} showValue label="Quota" />
+        <Tabs defaultValue="a" orientation="vertical">
+          <Tabs.List aria-label="Sections" fullWidth>
+            <Tabs.Trigger value="a" badge={4}>General</Tabs.Trigger>
+          </Tabs.List>
+          <Tabs.Content value="a">Body</Tabs.Content>
+        </Tabs>
+        <Pagination totalItems={95} pageSize={20} pageSizeOptions={[20, 50]} onPageSizeChange={onPageSize} />
+        <Drawer>
+          <Drawer.Trigger asChild><Button>Open sheet</Button></Drawer.Trigger>
+          <Drawer.Content side="bottom">
+            <Drawer.Title>Sheet</Drawer.Title>
+            <Drawer.Description>Mobile sheet</Drawer.Description>
+          </Drawer.Content>
+        </Drawer>
+      </ThemeProvider>,
+    );
+
+    expect(document.querySelector('[data-dir="rtl"]')).toHaveAttribute('dir', 'rtl');
+    expect(screen.getByText('Aisha Rahman (متصل)')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Revenue trend' })).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: 'Quota' })).toHaveTextContent('60%');
+    expect(screen.getByRole('tab', { name: /General/ })).toHaveTextContent('4');
+    expect(screen.getByText('1–20 من 95')).toBeInTheDocument();
+
+    await user.selectOptions(screen.getByLabelText('الصفوف لكل صفحة'), '50');
+    expect(onPageSize).toHaveBeenCalledWith(50);
+
+    await user.click(screen.getByRole('button', { name: 'Open sheet' }));
+    expect(document.querySelector('.ui-drawer__handle')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'إغلاق' })).toBeInTheDocument();
   });
 });
