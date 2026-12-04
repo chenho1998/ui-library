@@ -14,7 +14,7 @@ export const PinInputExample: Story = {
       description="Auto-advances on entry, supports clipboard paste splitting and optional masking."
       badge="OTP · Masked"
       code={`<PinInput label="Verification code" onComplete={(code) => verify(code)} />
-<PinInput label="Security PIN" length={4} mask />`}
+<PinInput label="Security PIN" length={4} defaultValue="4829" mask />`}
     >
       <Grid minChildWidth="280px" gap={6}>
         <PinInput
@@ -22,7 +22,7 @@ export const PinInputExample: Story = {
           hint="Paste or type a 6-digit code sent to aisha@example.com."
           onComplete={(code) => toast.success(`Code ${code} verified`)}
         />
-        <PinInput label="Security PIN" length={4} mask hint="4-digit masked PIN." />
+        <PinInput label="Security PIN" length={4} defaultValue="4829" mask hint="4-digit masked PIN." />
       </Grid>
     </DemoFrame>
   ),

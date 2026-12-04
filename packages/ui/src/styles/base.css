@@ -1,5 +1,6 @@
 /* Base styles: theme root, shared focus ring, motion helpers */
 .ui-theme {
+  --ui-warning-fill: #d97706;
   color: var(--ui-color-text-primary);
   background: var(--ui-color-bg);
   font-family: var(--ui-font-sans);
@@ -7,6 +8,7 @@
   line-height: var(--ui-leading-md);
   -webkit-font-smoothing: antialiased;
 }
+.ui-theme[data-theme='dark'] { --ui-warning-fill: #fbbf24; }
 .ui-theme *,
 .ui-theme *::before,
 .ui-theme *::after {

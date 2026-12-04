@@ -83,18 +83,31 @@ export const ComboboxMultiple: Story = {
   render: function Render() {
     const [picked, setPicked] = React.useState<string[]>(['kuala-lumpur', 'singapore']);
     return (
-      <div style={{ maxWidth: 420 }}>
-        <Combobox
-          multiple
-          label="Cities to visit"
-          hint="Pick as many as you like. Backspace removes the last one."
-          options={cities}
-          value={picked}
-          onValueChange={setPicked}
-          placeholder="Type to search"
-          name="cities"
-        />
-      </div>
+      <DemoFrame
+        title="Multi-select Combobox"
+        description="Searchable multi-value token selector with removable chips and Backspace pop."
+        maxWidth={560}
+        code={`<Combobox
+  multiple
+  label="Cities to visit"
+  options={cities}
+  value={picked}
+  onValueChange={setPicked}
+/>`}
+      >
+        <div style={{ maxWidth: 440 }}>
+          <Combobox
+            multiple
+            label="Cities to visit"
+            hint="Pick as many as you like. Backspace removes the last one."
+            options={cities}
+            value={picked}
+            onValueChange={setPicked}
+            placeholder="Type to search"
+            name="cities"
+          />
+        </div>
+      </DemoFrame>
     );
   },
 };
@@ -135,12 +148,19 @@ export const ComboboxAsync: Story = {
     const single = useCitySearch();
     const several = useCitySearch();
     return (
-      <div style={{ maxWidth: 420 }}>
-        <Stack gap={6}>
-          <Combobox label="City (server search)" placeholder="Type to search" {...single} />
-          <Combobox multiple label="Cities (server search)" placeholder="Type to search" {...several} />
-        </Stack>
-      </div>
+      <DemoFrame
+        title="Server-searched async Combobox"
+        description="Debounced remote search with loading spinner and out-of-order response protection."
+        maxWidth={560}
+        code={`<Combobox label="City (server search)" filter={false} loading={loading} options={options} onInputChange={load} />`}
+      >
+        <div style={{ maxWidth: 440 }}>
+          <Stack gap={5}>
+            <Combobox label="City (server search)" placeholder="Type to search" {...single} />
+            <Combobox multiple label="Cities (server search)" placeholder="Type to search" {...several} />
+          </Stack>
+        </div>
+      </DemoFrame>
     );
   },
 };

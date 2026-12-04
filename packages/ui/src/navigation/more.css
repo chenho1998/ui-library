@@ -89,11 +89,14 @@ button.ui-stepper__button:focus-visible { outline: var(--ui-focus-ring-width) so
 .ui-stepper__description { color: var(--ui-color-text-secondary); font-size: var(--ui-text-xs); }
 
 /* connectors between steps */
+.ui-stepper[data-orientation='horizontal'] { align-items: flex-start; }
+.ui-stepper[data-orientation='horizontal'] .ui-stepper__step { display: flex; align-items: flex-start; flex: 1; }
+.ui-stepper[data-orientation='horizontal'] .ui-stepper__step:last-child { flex: 0 1 auto; }
+.ui-stepper[data-orientation='horizontal'] .ui-stepper__button { width: auto; flex-shrink: 0; }
 .ui-stepper[data-orientation='horizontal'] .ui-stepper__step:not(:last-child)::after {
-  content: ''; position: absolute; top: 14px; left: 36px; right: 8px; height: 2px;
-  background: var(--ui-color-border); z-index: -1;
+  content: ''; flex: 1; min-width: 16px; height: 2px; margin: 13px var(--ui-space-2) 0;
+  border-radius: var(--ui-radius-full); background: var(--ui-color-border);
 }
-.ui-stepper[data-orientation='horizontal'] .ui-stepper__step:not(:last-child) .ui-stepper__text { padding-inline-end: var(--ui-space-2); background: var(--ui-color-bg); }
 .ui-stepper[data-orientation='vertical'] .ui-stepper__step:not(:last-child)::after {
   content: ''; position: absolute; top: 32px; bottom: 4px; left: 13px; width: 2px; background: var(--ui-color-border);
 }

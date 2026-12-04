@@ -381,7 +381,7 @@ export const DropdownMenu: DropdownMenuComponent = /* @__PURE__ */ withParts(
 /* =====================================================================
  * SplitButton
  * ===================================================================== */
-export interface SplitButtonProps extends Omit<ButtonProps, 'endIcon' | 'asChild' | 'fullWidth'> {
+export interface SplitButtonProps extends Omit<ButtonProps, 'endIcon' | 'asChild'> {
   /** Menu items rendered inside DropdownMenu.Content (e.g. `<DropdownMenu.Item>`). */
   menu: React.ReactNode;
   /** Accessible label for the dropdown caret trigger. Default `'More actions'`. */
@@ -402,6 +402,7 @@ export const SplitButton = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, S
     variant = 'solid',
     tone = 'accent',
     size = 'md',
+    fullWidth,
     disabled,
     loading,
     children,
@@ -411,7 +412,7 @@ export const SplitButton = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, S
 ) {
   const locale = useLocaleOverrides();
   return (
-    <ButtonGroup attached className={cx('ui-split-button', groupClassName)}>
+    <ButtonGroup attached className={cx('ui-split-button', groupClassName)} data-full-width={fullWidth || undefined}>
       <Button ref={ref} variant={variant} tone={tone} size={size} disabled={disabled} loading={loading} {...rest}>
         {children}
       </Button>

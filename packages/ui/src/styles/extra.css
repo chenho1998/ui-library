@@ -203,7 +203,7 @@
 /* Sparkline, ProgressCircle and BarList */
 :is(.ui-sparkline, .ui-progress-circle, .ui-bar-list) { --_chart: var(--ui-color-accent); --_chart-bg: var(--ui-color-accent-subtle); }
 :is(.ui-sparkline, .ui-progress-circle, .ui-bar-list)[data-tone='success'] { --_chart: var(--ui-color-success); --_chart-bg: var(--ui-color-success-subtle); }
-:is(.ui-sparkline, .ui-progress-circle, .ui-bar-list)[data-tone='warning'] { --_chart: var(--ui-color-warning); --_chart-bg: var(--ui-color-warning-subtle); }
+:is(.ui-sparkline, .ui-progress-circle, .ui-bar-list)[data-tone='warning'] { --_chart: var(--ui-warning-fill); --_chart-bg: var(--ui-color-warning-subtle); }
 :is(.ui-sparkline, .ui-progress-circle, .ui-bar-list)[data-tone='danger'] { --_chart: var(--ui-color-danger); --_chart-bg: var(--ui-color-danger-subtle); }
 :is(.ui-sparkline, .ui-progress-circle, .ui-bar-list)[data-tone='info'] { --_chart: var(--ui-color-info); --_chart-bg: var(--ui-color-info-subtle); }
 .ui-sparkline { display: block; color: var(--_chart); overflow: visible; }

@@ -60,7 +60,7 @@
   padding: var(--ui-space-2) var(--ui-space-3);
   background: var(--ui-color-surface); color: var(--ui-color-text-primary);
   border: var(--ui-border-thin) solid var(--ui-color-border-input);
-  border-radius: var(--ui-input-radius, var(--ui-radius-md));
+  border-radius: var(--ui-textarea-radius, var(--ui-radius-md));
   box-shadow: var(--ui-shadow-xs);
   font: inherit; resize: vertical;
   transition: border-color var(--ui-duration-fast) var(--ui-easing-standard), box-shadow var(--ui-duration-fast) var(--ui-easing-standard);

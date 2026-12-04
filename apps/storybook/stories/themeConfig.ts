@@ -5,7 +5,11 @@ import {
 export const storybookThemes: Record<string, Theme | undefined> = {
   default: undefined,
   violet: createTheme({ brand: '#7c3aed', tokens: { radius: { md: '6px', lg: '10px' } } }),
-  teal: createTheme({ brand: '#0d9488', tokens: { radius: { md: '999px' } } }),
+  teal: createTheme({
+    brand: '#0d9488',
+    tokens: { radius: { sm: '8px', md: '12px', lg: '16px' } },
+    components: { 'button-radius': '999px', 'input-radius': '999px' },
+  }),
   anime: animeTheme,
   pixel: pixelTheme,
   brutalist: brutalistTheme,

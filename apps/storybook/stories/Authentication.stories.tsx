@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  Alert, Avatar, AvatarGroup, Badge, Button, Card, Checkbox, Divider, DropdownMenu, Fieldset, Grid, Heading, Link,
+  Alert, Avatar, AvatarGroup, Badge, Blockquote, Button, Card, Checkbox, Divider, DropdownMenu, Fieldset, Grid, Heading, Link,
   PasswordField, PinInput, Sparkline, SplitButton, Stack, Stat, Tabs, Text, TextField, toast,
 } from '@yourorg/ui';
 
@@ -35,41 +35,46 @@ export const AuthenticationFlow: Story = {
             padding: '48px 40px',
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'space-between',
-            gap: 32,
+            justifyContent: 'center',
             background: 'var(--ui-color-surface-subtle)',
             borderInlineEnd: '1px solid var(--ui-color-border)',
           }}
         >
-          <Stack gap={4}>
-            <Stack direction="row" gap={2} align="center">
-              <Badge tone="accent" variant="solid">Acme Cloud</Badge>
-              <Badge tone="success" variant="subtle">SOC2 Type II</Badge>
+          <Stack gap={7} style={{ maxWidth: 460, width: '100%', margin: '0 auto' }}>
+            <Stack gap={4}>
+              <Stack direction="row" gap={2} align="center">
+                <Badge tone="accent" variant="solid">Acme Cloud</Badge>
+                <Badge tone="success" variant="subtle">SOC2 Type II</Badge>
+              </Stack>
+              <Heading level={1} size="3xl">
+                Ship accessible product interfaces in half the time.
+              </Heading>
+              <Text tone="secondary">
+                Built on OKLCH colour science, Radix keyboard primitives, and sub-16 KB core CSS layers.
+              </Text>
             </Stack>
-            <Heading level={1} size="3xl" style={{ maxWidth: 440 }}>
-              Ship accessible product interfaces in half the time.
-            </Heading>
-            <Text tone="secondary" style={{ maxWidth: 440 }}>
-              Built on OKLCH colour science, Radix keyboard primitives, and sub-16 KB core CSS layers.
-            </Text>
-          </Stack>
 
-          <Card>
-            <Stack direction="row" justify="between" align="center" gap={3}>
-              <Stat label="Global edge latency (p95)" value="18.4 ms" change={-24.5} invertTrend changeLabel="faster this week" />
-              <Sparkline data={[34, 31, 29, 28, 25, 22, 20, 18]} tone="success" width={116} height={42} label="Latency improved 24.5%" />
+            <Card variant="outline">
+              <Stack direction="row" justify="between" align="center" gap={3}>
+                <Stat label="Global edge latency (p95)" value="18.4 ms" change={-24.5} invertTrend changeLabel="faster this week" />
+                <Sparkline data={[34, 31, 29, 28, 25, 22, 20, 18]} tone="success" width={116} height={42} label="Latency improved 24.5%" />
+              </Stack>
+            </Card>
+
+            <Blockquote author="VP of Design Systems, Meridian">
+              Switching our workspace apps to @yourorg/ui cut bundle weight by 60% and eliminated every WCAG contrast regression in CI.
+            </Blockquote>
+
+            <Stack direction="row" gap={3} align="center">
+              <AvatarGroup aria-label="Active engineering leads" size="sm" max={4}>
+                <Avatar name="Aisha Rahman" status="online" />
+                <Avatar name="Daniel Lim" status="online" />
+                <Avatar name="Wei Ling Tan" status="away" />
+                <Avatar name="Marcus Wong" />
+                <Avatar name="Priya Nair" />
+              </AvatarGroup>
+              <Text size="sm" tone="secondary">Trusted by 2,400+ product teams</Text>
             </Stack>
-          </Card>
-
-          <Stack direction="row" gap={3} align="center">
-            <AvatarGroup aria-label="Active engineering leads" size="sm" max={4}>
-              <Avatar name="Aisha Rahman" status="online" />
-              <Avatar name="Daniel Lim" status="online" />
-              <Avatar name="Wei Ling Tan" status="away" />
-              <Avatar name="Marcus Wong" />
-              <Avatar name="Priya Nair" />
-            </AvatarGroup>
-            <Text size="sm" tone="secondary">Trusted by 2,400+ product teams</Text>
           </Stack>
         </div>
 
@@ -105,6 +110,7 @@ export const AuthenticationFlow: Story = {
                     </Stack>
 
                     <SplitButton
+                      fullWidth
                       variant="outline"
                       tone="neutral"
                       onClick={() => toast.success('Redirecting to SAML SSO…')}

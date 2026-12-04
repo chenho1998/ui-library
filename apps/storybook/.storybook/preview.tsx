@@ -121,6 +121,7 @@ const preview: Preview = {
       const isDocs = ctx.viewMode === 'docs';
       return (
         <ThemeProvider
+          className={isDocs ? 'sb-unstyled' : undefined}
           colorScheme={ctx.globals.scheme}
           theme={theme}
           dir={ctx.globals.dir === 'rtl' ? 'rtl' : undefined}

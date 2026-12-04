@@ -3,7 +3,7 @@ import * as TabsPrimitive from '@radix-ui/react-tabs';
 import { Slot } from '@radix-ui/react-slot';
 import { cx, useControllableState } from '../utils';
 import { useLocaleOverrides } from '../theme/ThemeProvider';
-import { ChevronLeftIcon, ChevronRightIcon } from '../icons';
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from '../icons';
 
 /* ---------- Tabs ---------- */
 export interface TabsProps extends React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root> {
@@ -238,21 +238,24 @@ export const Pagination = /* @__PURE__ */ React.forwardRef<HTMLElement, Paginati
       {hasSizer ? (
         <label className="ui-pagination__sizer">
           <span className="ui-pagination__sizer-label">{locale.rowsPerPage ?? 'Rows per page'}</span>
-          <select
-            className="ui-pagination__select"
-            value={effectivePageSize}
-            onChange={(e) => {
-              const nextSize = Number(e.target.value);
-              onPageSizeChange?.(nextSize);
-              setPage(1);
-            }}
-          >
-            {pageSizeOptions!.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
-            ))}
-          </select>
+          <span className="ui-pagination__select-wrap">
+            <select
+              className="ui-pagination__select"
+              value={effectivePageSize}
+              onChange={(e) => {
+                const nextSize = Number(e.target.value);
+                onPageSizeChange?.(nextSize);
+                setPage(1);
+              }}
+            >
+              {pageSizeOptions!.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+            <ChevronDownIcon size={14} className="ui-pagination__select-icon" />
+          </span>
         </label>
       ) : null}
     </nav>

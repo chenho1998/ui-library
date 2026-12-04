@@ -61,7 +61,7 @@
   transition: transform var(--ui-duration-slow) var(--ui-easing-standard);
 }
 .ui-progress[data-tone='success'] { --_bar: var(--ui-color-success); }
-.ui-progress[data-tone='warning'] { --_bar: var(--ui-color-warning); }
+.ui-progress[data-tone='warning'] { --_bar: var(--ui-warning-fill); }
 .ui-progress[data-tone='danger'] { --_bar: var(--ui-color-danger); }
 .ui-progress__bar[data-indeterminate] { width: 40%; animation: ui-progress-indeterminate 1.4s var(--ui-easing-standard) infinite; }
 @keyframes ui-progress-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(250%); } }

@@ -40,6 +40,7 @@
   background: var(--ui-color-surface-muted); color: var(--ui-color-text-secondary);
   font-size: var(--ui-text-xs); font-variant-numeric: tabular-nums; line-height: 1;
 }
+.ui-tabs[data-variant='pill'] .ui-tabs__trigger:not([data-state='active']) .ui-tabs__badge { background: color-mix(in srgb, var(--ui-color-text-primary) 10%, var(--ui-color-surface)); }
 .ui-tabs__trigger[data-state='active'] .ui-tabs__badge { background: var(--ui-color-accent-subtle); color: var(--ui-color-accent-text); }
 .ui-tabs[data-orientation='vertical'] .ui-tabs__content { flex: 1; min-width: 0; }
 .ui-tabs__content:focus-visible { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: var(--ui-focus-ring-offset); border-radius: var(--ui-radius-sm); }
@@ -61,12 +62,14 @@
 .ui-pagination__sizer-label { color: var(--ui-color-text-secondary); font-size: var(--ui-text-sm); font-variant-numeric: tabular-nums; }
 .ui-pagination__compact-label { padding-inline: var(--ui-space-2); color: var(--ui-color-text-primary); font-weight: var(--ui-font-weight-medium); }
 .ui-pagination__sizer { display: inline-flex; align-items: center; gap: var(--ui-space-2); }
+.ui-pagination__select-wrap { position: relative; display: inline-flex; align-items: center; }
 .ui-pagination__select {
-  height: var(--ui-control-sm); padding-inline: var(--ui-space-2);
+  appearance: none; height: var(--ui-control-sm); padding-inline: 10px 26px;
   border: 1px solid var(--ui-color-border-input); border-radius: var(--ui-radius-sm);
   background: var(--ui-color-surface); color: var(--ui-color-text-primary);
   font: inherit; font-size: var(--ui-text-sm); font-variant-numeric: tabular-nums; cursor: pointer;
 }
+.ui-pagination__select-icon { position: absolute; inset-inline-end: 7px; pointer-events: none; color: var(--ui-color-text-secondary); }
 .ui-pagination__item {
   min-width: var(--ui-control-sm); height: var(--ui-control-sm); padding-inline: var(--ui-space-2);
   display: inline-flex; align-items: center; justify-content: center;

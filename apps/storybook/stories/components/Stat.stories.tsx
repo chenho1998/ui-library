@@ -16,7 +16,7 @@ export const Stats: Story = {
   <Stat label="Revenue" value="RM 14,504" change={12.4} changeLabel="vs October" icon={<ChartIcon size="sm" />} />
 </Card>`}
     >
-      <Grid minChildWidth="190px" gap={4}>
+      <Grid minChildWidth="280px" gap={4}>
         <Card variant="outline"><Stat label="Revenue" value="RM 14,504" change={12.4} changeLabel="vs October" icon={<ChartIcon size="sm" />} /></Card>
         <Card variant="outline"><Stat label="Active users" value="2,318" change={-3.1} changeLabel="vs October" icon={<UsersIcon size="sm" />} /></Card>
         <Card variant="outline"><Stat label="Churn" value="1.9%" change={-0.4} invertTrend changeLabel="vs October" icon={<SettingsIcon size="sm" />} /></Card>

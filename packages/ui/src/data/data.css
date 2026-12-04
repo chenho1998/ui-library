@@ -58,12 +58,13 @@
 }
 .ui-avatar__status[data-status='online'] { --_dot: var(--ui-color-success); }
 .ui-avatar__status[data-status='busy'] { --_dot: var(--ui-color-danger); }
-.ui-avatar__status[data-status='away'] { --_dot: var(--ui-color-warning); }
+.ui-avatar__status[data-status='away'] { --_dot: var(--ui-warning-fill); }
 
 /* AvatarGroup */
 .ui-avatar-group { display: inline-flex; align-items: center; isolation: isolate; }
 .ui-avatar-group > .ui-avatar { box-shadow: 0 0 0 2px var(--ui-avatar-group-ring, var(--ui-color-surface-raised)); }
-.ui-avatar-group > .ui-avatar + .ui-avatar { margin-inline-start: calc(var(--_s) * -0.15); }
+.ui-avatar-group > .ui-avatar:not(.ui-avatar-group__surplus) { font-size: calc(var(--_s) * 0.35); }
+.ui-avatar-group > .ui-avatar + .ui-avatar { margin-inline-start: calc(var(--_s) * -0.12); }
 .ui-avatar-group__surplus { font-size: calc(var(--_s) * 0.34); font-variant-numeric: tabular-nums; }
 
 /* Badge and Tag tones */

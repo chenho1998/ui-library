@@ -168,8 +168,6 @@ export function ComponentDocPage() {
               </Badge>
               {meta?.since === 'v0.4' ? (
                 <Badge tone="accent" variant="solid" style={{ paddingInline: 9 }}>New in v0.4</Badge>
-              ) : meta?.since === 'v0.3' ? (
-                <Badge tone="accent" style={{ paddingInline: 9 }}>v0.3</Badge>
               ) : null}
               {meta?.aria ? (
                 <Badge tone="success" variant="subtle" style={{ paddingInline: 9 }}>{meta.aria}</Badge>
@@ -272,11 +270,14 @@ export function ComponentDocPage() {
             >
               <code
                 style={{
+                  flex: 1,
+                  minWidth: 0,
                   fontFamily: 'var(--ui-font-mono)',
                   fontSize: 12.5,
+                  lineHeight: 1.55,
                   color: 'var(--ui-color-text-primary)',
-                  overflowX: 'auto',
-                  whiteSpace: 'nowrap',
+                  whiteSpace: 'normal',
+                  wordBreak: 'break-word',
                 }}
               >
                 {importLine}
@@ -285,6 +286,7 @@ export function ComponentDocPage() {
                 size="sm"
                 variant="ghost"
                 tone="neutral"
+                style={{ flexShrink: 0 }}
                 startIcon={copiedImport ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
                 onClick={copyImport}
               >

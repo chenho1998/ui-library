@@ -21,7 +21,7 @@ const RADIUS_PRESETS = {
   sharp: { sm: '0px', md: '0px', lg: '0px', xl: '0px' },
   default: { sm: '6px', md: '8px', lg: '12px', xl: '16px' },
   soft: { sm: '8px', md: '12px', lg: '18px', xl: '24px' },
-  pill: { sm: '12px', md: '9999px', lg: '20px', xl: '28px' },
+  pill: { sm: '8px', md: '12px', lg: '18px', xl: '24px' },
 } as const;
 
 type RadiusKey = keyof typeof RADIUS_PRESETS;
@@ -53,6 +53,7 @@ export const Builder: Story = {
         neutral,
         scaling: Number(scaling),
         tokens: { radius: RADIUS_PRESETS[radiusKey] },
+        components: radiusKey === 'pill' ? { 'button-radius': '9999px', 'input-radius': '9999px' } : undefined,
       });
       return fontKey === 'default' ? base : withFont(base, FONT_STACKS[fontKey]);
     }, [brand, neutral, radiusKey, scaling, fontKey]);
@@ -69,7 +70,7 @@ import { ThemeProvider, createTheme${fontKey !== 'default' ? ', withFont, FONT_S
 const baseTheme = createTheme({
   brand: '${brand}',
   neutral: '${neutral}',${scaling !== '1' ? `\n  scaling: ${scaling},` : ''}
-  tokens: { radius: ${JSON.stringify(RADIUS_PRESETS[radiusKey])} },
+  tokens: { radius: ${JSON.stringify(RADIUS_PRESETS[radiusKey])} },${radiusKey === 'pill' ? `\n  components: { 'button-radius': '9999px', 'input-radius': '9999px' },` : ''}
 });${fontKey !== 'default' ? `\nconst theme = withFont(baseTheme, FONT_STACKS.${fontKey});` : ''}
 
 export function AppRoot({ children }: { children: React.ReactNode }) {
@@ -87,7 +88,7 @@ export function AppRoot({ children }: { children: React.ReactNode }) {
   --ui-brand-600: ${brandScale['600']};
   --ui-brand-700: ${brandScale['700']};
   --ui-radius-md: ${RADIUS_PRESETS[radiusKey].md};
-  --ui-radius-lg: ${RADIUS_PRESETS[radiusKey].lg};
+  --ui-radius-lg: ${RADIUS_PRESETS[radiusKey].lg};${radiusKey === 'pill' ? '\n  --ui-button-radius: 9999px;\n  --ui-input-radius: 9999px;' : ''}
 }`;
 
     const tailwindSnippet = `/* app.css — Tailwind CSS v4 + @yourorg/tokens */
@@ -174,7 +175,10 @@ export function AppRoot({ children }: { children: React.ReactNode }) {
                 </Grid>
 
                 <Stack gap={1}>
-                  <Text size="sm" weight="medium">Font family (<Code>FONT_STACKS</Code>)</Text>
+                  <Stack direction="row" justify="between" align="center">
+                    <Text size="sm" weight="medium">Font family</Text>
+                    <Code>FONT_STACKS</Code>
+                  </Stack>
                   <SegmentedControl
                     size="sm"
                     fullWidth
@@ -192,7 +196,10 @@ export function AppRoot({ children }: { children: React.ReactNode }) {
                 </Stack>
 
                 <Stack gap={1}>
-                  <Text size="sm" weight="medium">Built-in locale (<Code>LOCALES</Code>)</Text>
+                  <Stack direction="row" justify="between" align="center">
+                    <Text size="sm" weight="medium">Built-in locale</Text>
+                    <Code>LOCALES</Code>
+                  </Stack>
                   <SegmentedControl
                     size="sm"
                     fullWidth
@@ -287,6 +294,7 @@ export function AppRoot({ children }: { children: React.ReactNode }) {
                 <Pagination
                   page={page}
                   onPageChange={setPage}
+                  siblingCount={0}
                   totalItems={248}
                   pageSize={pageSize}
                   pageSizeOptions={[10, 20, 50]}
