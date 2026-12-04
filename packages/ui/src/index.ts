@@ -1,7 +1,7 @@
 // Theme
 export { ThemeProvider, useTheme, useLocale, usePortalContainer, getThemeScript, defaultLocale } from './theme/ThemeProvider';
 export type { ThemeProviderProps, ColorScheme, Locale } from './theme/ThemeProvider';
-export { createTheme, withFont } from './theme/createTheme';
+export { createTheme, withFont, withScaling } from './theme/createTheme';
 export type { Theme, ThemeOptions, WithFontOptions } from './theme/createTheme';
 export { FONT_STACKS } from './theme/fonts';
 export { animeTheme, pixelTheme, brutalistTheme, sketchTheme, neonTheme } from './theme/themes';

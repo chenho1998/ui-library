@@ -65,6 +65,12 @@ const THEME_SWATCHES = [
   { id: 'neon', label: 'Neon', dot: '#d946ef' },
 ] as const;
 
+const DENSITY_OPTIONS = [
+  { id: '0.9', label: '0.9×', title: 'Compact density (0.9× — 36px controls)' },
+  { id: '1', label: '1×', title: 'Default density (1× — 40px controls)' },
+  { id: '1.1', label: '1.1×', title: 'Comfortable density (1.1× — 44px controls)' },
+] as const;
+
 function SunSvg() {
   return (
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -94,6 +100,7 @@ function resolveScheme(raw: unknown): 'light' | 'dark' {
  * Custom inline toolbar (zero dropdowns):
  * - Direct Light / Dark segmented toggle (syncs BOTH Manager shell and Docs/Canvas iframe)
  * - Direct inline Theme colour-dot pills (1 click switches all 8 themes)
+ * - Direct inline Density segmented switch (0.9× Compact / 1× Default / 1.1× Comfortable)
  * - Direct 1-click OpenDyslexic font toggle
  */
 function InlinePreviewToolbar() {
@@ -102,6 +109,7 @@ function InlinePreviewToolbar() {
 
   const scheme = resolveScheme(globals.scheme);
   const currentTheme = (globals.theme as string) || 'default';
+  const currentScaling = globals.scaling === '0.9' || globals.scaling === '1.1' ? globals.scaling : '1';
   const isDyslexic = globals.font === 'openDyslexic';
 
   React.useEffect(() => {
@@ -154,6 +162,27 @@ function InlinePreviewToolbar() {
             >
               <span className="ui-tb-dot" style={{ background: t.dot }} aria-hidden="true" />
               <span>{t.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <span className="ui-tb-sep" aria-hidden="true" />
+
+      {/* Direct inline Density switch (0.9× / 1× / 1.1×) */}
+      <div className="ui-tb-segment" role="group" aria-label="Density">
+        {DENSITY_OPTIONS.map((d) => {
+          const active = currentScaling === d.id;
+          return (
+            <button
+              key={d.id}
+              type="button"
+              className={`ui-tb-density-btn${active ? ' is-active' : ''}`}
+              aria-pressed={active}
+              onClick={() => updateGlobals({ scaling: d.id })}
+              title={d.title}
+            >
+              {d.label}
             </button>
           );
         })}

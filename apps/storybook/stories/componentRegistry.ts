@@ -96,7 +96,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.1',
     sourcePath: 'packages/tokens/src/tokens.json',
     cssPath: 'packages/ui/src/styles/themes.css',
-    imports: ['tokens', 'STEPS', 'createTheme'],
+    imports: ['tokens', 'STEPS', 'createTheme', 'withScaling'],
     summary: 'OKLCH colour scales, build-verified WCAG AA semantic roles, layered dark surfaces, density scaling, typography, spacing, radius and elevation tokens.',
     aria: '44 contrast checks verified',
     tokens: [

@@ -95,3 +95,26 @@ export function withFont(theme: Theme | undefined, stack: string, options: WithF
   if (options.displayWeight !== undefined) vars[v('font-display-weight')] = String(options.displayWeight);
   return { ...base, vars };
 }
+
+/**
+ * Returns a copy of `theme` (or the default theme) at the given density multiplier (`0.9` → 36 px controls,
+ * `1` → default 40 px controls, `1.1` → 44 px controls). Passing `1` (or a non-positive/NaN value) resets
+ * density to the unscaled default while preserving all other theme tokens and styles.
+ *
+ * ```ts
+ * <ThemeProvider theme={withScaling(animeTheme, 0.9)}>
+ * ```
+ */
+export function withScaling(theme: Theme | undefined, scaling: number): Theme {
+  const base = theme ?? createTheme();
+  const valid = Number.isFinite(scaling) && scaling > 0 && scaling !== 1;
+  const vars = { ...base.vars };
+  if (valid) {
+    vars[v('scaling')] = String(scaling);
+    return { ...base, vars, scaling };
+  }
+  delete vars[v('scaling')];
+  const next: Theme = { ...base, vars };
+  delete next.scaling;
+  return next;
+}

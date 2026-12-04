@@ -2,7 +2,7 @@ import * as React from 'react';
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { contrast, tokens } from '@yourorg/tokens';
-import { Alert, Avatar, AvatarGroup, Grid, ThemeProvider, createTheme, withFont, FONT_STACKS } from '../src';
+import { Alert, Avatar, AvatarGroup, Grid, ThemeProvider, animeTheme, createTheme, withFont, withScaling, FONT_STACKS } from '../src';
 import { axeViolations, renderUI } from './utils';
 
 type ColorTokens = { color: Record<'light' | 'dark', Record<string, string>> };
@@ -145,5 +145,31 @@ describe('Theme scaling', () => {
       expect(theme.vars['--ui-scaling']).toBeUndefined();
       expect(theme.scaling).toBeUndefined();
     }
+  });
+
+  it('scales any existing or default theme with withScaling and resets cleanly at 1', () => {
+    const compactAnime = withScaling(animeTheme, 0.9);
+    expect(compactAnime.style).toBe('anime');
+    expect(compactAnime.scaling).toBe(0.9);
+    expect(compactAnime.vars['--ui-scaling']).toBe('0.9');
+    expect(animeTheme.scaling).toBeUndefined();
+    expect(animeTheme.vars['--ui-scaling']).toBeUndefined();
+
+    const resetAnime = withScaling(compactAnime, 1);
+    expect(resetAnime.style).toBe('anime');
+    expect(resetAnime.scaling).toBeUndefined();
+    expect(resetAnime.vars['--ui-scaling']).toBeUndefined();
+
+    const comfortableDefault = withScaling(undefined, 1.1);
+    expect(comfortableDefault.scaling).toBe(1.1);
+    expect(comfortableDefault.vars['--ui-scaling']).toBe('1.1');
+
+    const { container } = renderUI(
+      <ThemeProvider theme={withFont(compactAnime, FONT_STACKS.openDyslexic)}>x</ThemeProvider>,
+    );
+    const root = container.querySelectorAll('.ui-theme')[1] as HTMLElement;
+    expect(root).toHaveAttribute('data-ui-style', 'anime');
+    expect(root).toHaveAttribute('data-ui-scaling', '0.9');
+    expect(root.style.getPropertyValue('--ui-font-sans')).toBe(FONT_STACKS.openDyslexic);
   });
 });

@@ -1,5 +1,5 @@
 import {
-  FONT_STACKS, animeTheme, brutalistTheme, createTheme, neonTheme, pixelTheme, sketchTheme, withFont, type Theme,
+  FONT_STACKS, animeTheme, brutalistTheme, createTheme, neonTheme, pixelTheme, sketchTheme, withFont, withScaling, type Theme,
 } from '@yourorg/ui';
 
 export const storybookThemes: Record<string, Theme | undefined> = {
@@ -13,7 +13,14 @@ export const storybookThemes: Record<string, Theme | undefined> = {
   neon: neonTheme,
 };
 
-export function resolveStorybookTheme(themeId: unknown, fontId: unknown): Theme | undefined {
+export function resolveStorybookScaling(scalingId: unknown): number {
+  const n = Number(scalingId);
+  return n === 0.9 || n === 1.1 ? n : 1;
+}
+
+export function resolveStorybookTheme(themeId: unknown, fontId: unknown, scalingId?: unknown): Theme | undefined {
   const base = storybookThemes[String(themeId ?? 'default')] ?? storybookThemes.default;
-  return fontId === 'openDyslexic' ? withFont(base, FONT_STACKS.openDyslexic, { displayWeight: 700 }) : base;
+  const themed = fontId === 'openDyslexic' ? withFont(base, FONT_STACKS.openDyslexic, { displayWeight: 700 }) : base;
+  const scaling = resolveStorybookScaling(scalingId);
+  return scaling !== 1 ? withScaling(themed, scaling) : themed;
 }

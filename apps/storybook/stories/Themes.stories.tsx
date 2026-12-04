@@ -2,8 +2,9 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Alert, Badge, Button, Card, Heading, Progress, Stack, Switch, Text, TextField, ThemeProvider, animeTheme, brutalistTheme,
-  createTheme, neonTheme, pixelTheme, sketchTheme, type ColorScheme, type Theme,
+  createTheme, neonTheme, pixelTheme, sketchTheme, withScaling, type ColorScheme, type Theme,
 } from '@yourorg/ui';
+import { resolveStorybookScaling, resolveStorybookTheme } from './themeConfig';
 
 const meta = {
   title: 'Getting Started/Themes',
@@ -42,7 +43,7 @@ const densities = [
   { label: 'Compact', scaling: 0.9, note: '36 px controls' },
   { label: 'Default', scaling: 1, note: '40 px controls' },
   { label: 'Comfortable', scaling: 1.1, note: '44 px controls' },
-].map((d) => ({ ...d, theme: createTheme({ scaling: d.scaling }) }));
+];
 
 function Sample({ name, tag, code }: { name: string; tag: string; code: string }) {
   return (
@@ -87,6 +88,8 @@ export const Gallery: Story = {
   name: 'Themes',
   render: (_args, { globals }) => {
     const scheme = (globals.scheme as ColorScheme) ?? 'light';
+    const scaling = resolveStorybookScaling(globals.scaling);
+    const activeToolbarTheme = resolveStorybookTheme(globals.theme, globals.font);
     return (
       <div>
         <div
@@ -121,7 +124,7 @@ export const Gallery: Story = {
           {themes.map(({ name, tag, theme, code }) => (
             <ThemeProvider
               key={name}
-              theme={theme}
+              theme={scaling !== 1 ? withScaling(theme, scaling) : theme}
               colorScheme={scheme}
               style={{
                 padding: 20,
@@ -141,13 +144,13 @@ export const Gallery: Story = {
             </Text>
           </Stack>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
-            {densities.map(({ label, scaling, note, theme }) => (
-              <ThemeProvider key={label} theme={theme} colorScheme={scheme} style={{ background: 'transparent' }}>
+            {densities.map(({ label, scaling: cardScaling, note }) => (
+              <ThemeProvider key={label} theme={withScaling(activeToolbarTheme, cardScaling)} colorScheme={scheme} style={{ background: 'transparent' }}>
                 <Card variant="outline">
                   <Stack gap={3}>
                     <Stack direction="row" justify="between" align="center" gap={2}>
                       <Heading level={3} size="md">{label}</Heading>
-                      <Badge tone="neutral" size="sm">scaling: {scaling} · {note}</Badge>
+                      <Badge tone="neutral" size="sm">scaling: {cardScaling} · {note}</Badge>
                     </Stack>
                     <TextField label="Workspace" defaultValue="Acme Design" />
                     <Switch label="Weekly digest" />

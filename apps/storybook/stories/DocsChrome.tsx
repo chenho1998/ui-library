@@ -42,6 +42,7 @@ export interface DocsGlobalsState {
   scheme: 'light' | 'dark';
   themeId: string;
   font: string;
+  scaling: string;
   theme: Theme | undefined;
 }
 
@@ -49,6 +50,7 @@ export const DocsGlobalsContext = React.createContext<DocsGlobalsState>({
   scheme: 'light',
   themeId: 'default',
   font: 'theme',
+  scaling: '1',
   theme: undefined,
 });
 
@@ -88,6 +90,7 @@ export function ThemedDocsContainer({ children, context, ...props }: React.Props
   const [scheme, setScheme] = React.useState<'light' | 'dark'>(() => resolveColorScheme(initialGlobals.scheme));
   const [themeId, setThemeId] = React.useState<string>(() => String(initialGlobals.theme ?? 'default'));
   const [font, setFont] = React.useState<string>(() => String(initialGlobals.font ?? 'theme'));
+  const [scaling, setScaling] = React.useState<string>(() => String(initialGlobals.scaling ?? '1'));
 
   React.useEffect(() => {
     const channel = context.channel;
@@ -97,6 +100,7 @@ export function ThemedDocsContainer({ children, context, ...props }: React.Props
       if ('scheme' in g) setScheme(resolveColorScheme(g.scheme));
       if ('theme' in g) setThemeId(String(g.theme ?? 'default'));
       if ('font' in g) setFont(String(g.font ?? 'theme'));
+      if ('scaling' in g) setScaling(String(g.scaling ?? '1'));
     };
     channel?.on('globalsUpdated', onGlobals);
     channel?.on('setGlobals', onGlobals);
@@ -113,8 +117,8 @@ export function ThemedDocsContainer({ children, context, ...props }: React.Props
   }, [scheme]);
 
   const docsGlobals = React.useMemo<DocsGlobalsState>(
-    () => ({ scheme, themeId, font, theme: resolveStorybookTheme(themeId, font) }),
-    [scheme, themeId, font],
+    () => ({ scheme, themeId, font, scaling, theme: resolveStorybookTheme(themeId, font, scaling) }),
+    [scheme, themeId, font, scaling],
   );
 
   return (

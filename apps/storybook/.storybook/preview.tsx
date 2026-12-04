@@ -62,7 +62,7 @@ const preview: Preview = {
   // Unified MUI-style sidebar: each component renders as one clean Docs leaf (stories stay accessible in Docs and /iframe.html).
   tags: ['autodocs', '!dev'],
   // Globals are driven by the custom inline MUI toolbar registered in manager.tsx (no dropdowns).
-  initialGlobals: { scheme: 'light', theme: 'default', font: 'theme' },
+  initialGlobals: { scheme: 'light', theme: 'default', font: 'theme', scaling: '1' },
   parameters: {
     layout: 'padded',
     backgrounds: { disable: true },
@@ -96,7 +96,7 @@ const preview: Preview = {
   },
   decorators: [
     (Story, ctx) => {
-      const theme = resolveStorybookTheme(ctx.globals.theme, ctx.globals.font);
+      const theme = resolveStorybookTheme(ctx.globals.theme, ctx.globals.font, ctx.globals.scaling);
       const isFullscreen = ctx.parameters.layout === 'fullscreen';
       const isDocs = ctx.viewMode === 'docs';
       return (

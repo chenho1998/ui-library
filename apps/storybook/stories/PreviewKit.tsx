@@ -360,7 +360,7 @@ export function IntroLanding() {
               <Badge tone="accent" variant="subtle">v0.3</Badge>
               <Badge tone="neutral" variant="outline">51 Components</Badge>
               <Badge tone="neutral" variant="outline">40 Icons</Badge>
-              <Badge tone="success" variant="subtle">125 Tests · WCAG AA</Badge>
+              <Badge tone="success" variant="subtle">126 Tests · WCAG AA</Badge>
             </Stack>
 
             <div style={{ maxWidth: 680 }}>
@@ -473,7 +473,7 @@ export function IntroLanding() {
                   <Stack gap={3}>
                     <Progress label="CSS budget (14.5 / 16 KB)" value={progress} showValue />
                     <Stack direction="row" gap={2} wrap>
-                      <Badge tone="success">125 tests</Badge>
+                      <Badge tone="success">126 tests</Badge>
                       <Badge tone="info">16 visual checks</Badge>
                       <Badge tone="accent">Tree-shakeable</Badge>
                     </Stack>

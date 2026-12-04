@@ -17,8 +17,8 @@ handling complex overlay, focus, keyboard and ARIA behaviour.
 | --- | --- |
 | `packages/tokens` → `@yourorg/tokens` | Token source (`src/tokens.json`), OKLCH palette generator, build to CSS variables + TS. The build **fails** if any text/background pair misses WCAG contrast. ([Design tokens](https://chenho1998.github.io/ui-library/?path=/docs/foundations-design-tokens--docs)) |
 | `packages/icons` → `@yourorg/icons` | Standalone, tree-shakeable 40-icon SVG set and `createIcon` helper (`sideEffects: false`), also re-exported by name from `@yourorg/ui`. ([Icons preview](https://chenho1998.github.io/ui-library/?path=/docs/foundations-icons--docs)) |
-| `packages/ui` → `@yourorg/ui` | Components, `ThemeProvider`, `createTheme`, `useControllableState`, `styles.css`. |
-| `apps/storybook` → `@yourorg/storybook` | Storybook 10 docs site: branded sidebar, usage guidelines, migration guide, interactive playgrounds, scheme/theme/font switchers, and Playwright visual regression suite. ([Live site](https://chenho1998.github.io/ui-library/)) |
+| `packages/ui` → `@yourorg/ui` | Components, `ThemeProvider`, `createTheme`, `withFont`, `withScaling`, `useControllableState`, `styles.css`. |
+| `apps/storybook` → `@yourorg/storybook` | Storybook 10 docs site: branded sidebar, usage guidelines, migration guide, interactive playgrounds, inline scheme/theme/density/font switchers, and Playwright visual regression suite. ([Live site](https://chenho1998.github.io/ui-library/)) |
 
 ## Quick start
 
@@ -29,7 +29,7 @@ pnpm install
 pnpm build            # tokens → icons → ui (contrast checks + minified CSS budget run here)
 pnpm lint             # ESLint (TypeScript, React hooks, jsx-a11y) and Stylelint
 pnpm typecheck        # tsc across @yourorg/icons and @yourorg/ui
-pnpm test             # 125 unit, interaction and axe accessibility tests
+pnpm test             # 126 unit, interaction and axe accessibility tests
 pnpm size             # bundle-size budgets
 pnpm storybook        # http://localhost:6006
 pnpm build-storybook  # static build in apps/storybook/storybook-static
@@ -68,7 +68,8 @@ const acme = createTheme({
 <ThemeProvider theme={acme}>…</ThemeProvider>
 ```
 
-`scaling` multiplies spacing, control heights, icon sizes and type together and works with every theme
+`scaling` multiplies spacing, control heights, icon sizes and type together and works with every theme — pass it to
+`createTheme({ scaling })` or apply it to an existing theme via `withScaling(animeTheme, 0.9)`
 ([compare densities](https://chenho1998.github.io/ui-library/?path=/story/getting-started-themes--gallery)).
 
 Surfaces have three levels: `surface` (fields), `surface-raised` (cards and tables) and `surface-overlay` (menus,
@@ -145,7 +146,7 @@ Overlays portal into the `ThemeProvider` root, so dialogs and menus inherit the 
 
 | Category | Components | Preview |
 | --- | --- | --- |
-| Foundations | Design tokens (`@yourorg/tokens`), `ThemeProvider`, `createTheme`, `withFont`, 5 built-in themes, `@yourorg/icons` (40 icons + `createIcon`) | [Design tokens](https://chenho1998.github.io/ui-library/?path=/docs/foundations-design-tokens--docs) · [Icons](https://chenho1998.github.io/ui-library/?path=/docs/foundations-icons--docs) · [Themes](https://chenho1998.github.io/ui-library/?path=/story/getting-started-themes--gallery) |
+| Foundations | Design tokens (`@yourorg/tokens`), `ThemeProvider`, `createTheme`, `withFont`, `withScaling`, 5 built-in themes, `@yourorg/icons` (40 icons + `createIcon`) | [Design tokens](https://chenho1998.github.io/ui-library/?path=/docs/foundations-design-tokens--docs) · [Icons](https://chenho1998.github.io/ui-library/?path=/docs/foundations-icons--docs) · [Themes](https://chenho1998.github.io/ui-library/?path=/story/getting-started-themes--gallery) |
 | Inputs & Actions | [Button](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-button--docs), IconButton, ButtonGroup, Link, Field, TextField, Textarea, Checkbox, RadioGroup, Switch, Select, Slider, NumberField, Combobox (single, multiple, async), DatePicker (+ Calendar), DateRangePicker, TimePicker, [ColorPicker](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-colorpicker--docs), [SegmentedControl](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-segmentedcontrol--docs), ToggleGroup, [PinInput](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-pininput--docs), [FileUpload](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-fileupload--docs), [Rating](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-rating--docs) | [Button](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-button--docs) · [Text & Forms](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-text-forms--docs) · [Pickers](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-date-time-pickers--docs) |
 | Data Display | [DataTable](https://chenho1998.github.io/ui-library/?path=/docs/data-display-datatable--docs), [Carousel](https://chenho1998.github.io/ui-library/?path=/docs/data-display-carousel--docs), Card, Avatar (+ AvatarGroup), Badge, Tag, Accordion, Table, EmptyState, [Timeline](https://chenho1998.github.io/ui-library/?path=/docs/data-display-timeline--docs), [TreeView](https://chenho1998.github.io/ui-library/?path=/docs/data-display-treeview--docs), [Stat](https://chenho1998.github.io/ui-library/?path=/docs/data-display-stat--docs), [DescriptionList](https://chenho1998.github.io/ui-library/?path=/docs/data-display-descriptionlist--docs) | [DataTable](https://chenho1998.github.io/ui-library/?path=/docs/data-display-datatable--docs) · [Carousel](https://chenho1998.github.io/ui-library/?path=/docs/data-display-carousel--docs) · [Tables & Cards](https://chenho1998.github.io/ui-library/?path=/docs/data-display-tables-cards--docs) |
 | Feedback | [Banner](https://chenho1998.github.io/ui-library/?path=/docs/feedback-banner--docs), Alert (soft, outline, accent), Toast (`toast()` + `.info`/`.success`/`.warning`/`.error`/`.promise` + `<Toaster />`), Spinner, Progress, Skeleton | [Banner](https://chenho1998.github.io/ui-library/?path=/docs/feedback-banner--docs) · [Alerts & Toasts](https://chenho1998.github.io/ui-library/?path=/docs/feedback-alerts-toasts--docs) |
@@ -157,7 +158,7 @@ Overlays portal into the `ThemeProvider` root, so dialogs and menus inherit the 
 
 | Check | Result |
 | --- | --- |
-| Tests | 125 passing, including axe across all 51 components, open dialogs and drawers |
+| Tests | 126 passing, including axe across all 51 components, open dialogs and drawers |
 | Visual tests | 16 Playwright visual regression cases across light, dark and expressive themes (plus optional Chromatic in CI) |
 | Lint | ESLint and Stylelint clean, run in CI |
 | Contrast | 22 token pairs checked in light and dark (44 checks), all pass, including input outlines on every surface; all five built-in themes pass the core pairs |
@@ -165,7 +166,7 @@ Overlays portal into the `ThemeProvider` root, so dialogs and menus inherit the 
 | TextField | 1.6 KB gzip (budget 4 KB) |
 | Dialog (incl. Radix focus trap and scroll lock) | 14.6 KB gzip (budget 15 KB) |
 | Typical page (Button, TextField, Dialog, ThemeProvider) | 16.6 KB gzip (budget 30 KB) |
-| Everything | 86.8 KB gzip (budget 90 KB) |
+| Everything | 86.9 KB gzip (budget 90 KB) |
 | `styles.css` (minified, all 51 components and 5 themes) | 14.5 KB gzip (budget 16 KB) |
 
 ## Known gaps (next steps)

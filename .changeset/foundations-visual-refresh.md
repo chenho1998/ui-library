@@ -21,7 +21,7 @@ contrast. Each change can be switched back; see the migration guide.
 - `Avatar` gains `tone`: `auto` (new default, colour from the name, 5.3:1 or more in light and dark), `accent`, `neutral`.
 - New `AvatarGroup` (overlapping avatars, `max` with a "+N" count, `size`); new optional locale string `moreItems`.
 - `Grid` gains `stretch` (CSS `auto-fit`) so a short row fills its width.
-- `createTheme({ scaling })` sets density: spacing, control heights, icon sizes and type scale together (0.9 → 36 px
-  controls, 1.1 → 44 px). Default unchanged.
+- `createTheme({ scaling })` and `withScaling(theme, scaling)` set density: spacing, control heights, icon sizes and type
+  scale together (`0.9` → 36 px controls, `1.1` → 44 px), composable with any custom or built-in theme. Default unchanged.
 - pixelTheme and neonTheme (light) and sketchTheme (dark) set their own `border-input` to keep 3:1 on their tinted pages.
 - styles.css: 13.6 → 14.5 KB gzip (budget 16 KB).
