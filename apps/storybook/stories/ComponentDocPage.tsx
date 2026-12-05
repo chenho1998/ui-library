@@ -115,9 +115,9 @@ export function ComponentDocPage() {
     primary?.argTypes &&
     Object.values(primary.argTypes).some((arg) => arg && arg.control !== false && !arg.table?.disable);
 
-  const importLine = meta
-    ? `import { ${meta.imports.join(', ')} } from '${meta.packageName}';`
-    : `import { ${name.replace(/\s+/g, '')} } from '@yourorg/ui';`;
+  const packageName = meta?.packageName ?? '@yourorg/ui';
+  const importNames = meta ? meta.imports : [name.replace(/[^A-Za-z0-9]/g, '')];
+  const importLine = `import { ${importNames.join(', ')} } from '${packageName}';`;
 
   const copyImport = () => {
     void navigator.clipboard?.writeText(importLine);
@@ -163,7 +163,33 @@ export function ComponentDocPage() {
             <div className="ui-doc-header__row">
               <dt>Import</dt>
               <dd className="ui-doc-header__import">
-                <code>{importLine}</code>
+                <code className="ui-doc-header__code">
+                  <span className="tok-group">
+                    <span className="tok-kw">import</span>
+                    <span className="tok-punc">{' {'}</span>
+                  </span>{' '}
+                  {importNames.map((n, i) => {
+                    const last = i === importNames.length - 1;
+                    return (
+                      <React.Fragment key={n}>
+                        <span className="tok-group">
+                          <span className="tok-id">{n}</span>
+                          {last ? (
+                            <>
+                              <span className="tok-punc">{' } '}</span>
+                              <span className="tok-kw">from</span>{' '}
+                              <span className="tok-str">&apos;{packageName}&apos;</span>
+                              <span className="tok-punc">;</span>
+                            </>
+                          ) : (
+                            <span className="tok-punc">,</span>
+                          )}
+                        </span>
+                        {last ? null : ' '}
+                      </React.Fragment>
+                    );
+                  })}
+                </code>
                 <button
                   type="button"
                   className="ui-doc-header__copy"
@@ -174,32 +200,28 @@ export function ComponentDocPage() {
                 >
                   {copiedImport ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
                 </button>
+                <span className="ui-visually-hidden" aria-live="polite">
+                  {copiedImport ? 'Import copied to clipboard' : ''}
+                </span>
               </dd>
             </div>
 
             <div className="ui-doc-header__row">
               <dt>Package</dt>
               <dd>
-                <code className="ui-doc-header__pkg">{meta?.packageName ?? '@yourorg/ui'}</code>
+                <code className="ui-doc-header__pkg">{packageName}</code>
                 <a
                   href={meta ? githubHistoryUrl(meta.sourcePath) : githubHistoryUrl('packages/ui/src/index.ts')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ui-doc-header__muted-link"
+                  className="ui-doc-header__version"
                   title="View version & commit history on GitHub"
                 >
                   {meta?.version ?? CURRENT_VERSION}
-                  {meta ? <> · since {meta.since}</> : null}
                 </a>
+                {meta ? <span className="ui-doc-header__since">Added in {meta.since}</span> : null}
               </dd>
             </div>
-
-            {meta?.aria ? (
-              <div className="ui-doc-header__row">
-                <dt>Accessibility</dt>
-                <dd className="ui-doc-header__aria">{meta.aria}</dd>
-              </div>
-            ) : null}
 
             <div className="ui-doc-header__row">
               <dt>Resources</dt>
@@ -216,7 +238,7 @@ export function ComponentDocPage() {
                 ) : null}
                 {primary?.id ? (
                   <a href={`?path=/story/${primary.id}`} target="_top">
-                    Open canvas <ExternalLinkIcon size={12} />
+                    Open canvas
                   </a>
                 ) : null}
                 <button type="button" onClick={() => navigateTop('?path=/docs/getting-started-migration-guide--docs')}>
