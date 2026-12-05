@@ -246,8 +246,8 @@ export function DemoFrame({
 
 const STUDIO_THEMES = [
   { id: 'default', label: 'Default', dot: '#2c5df5', expr: 'undefined' },
-  { id: 'violet', label: 'Violet', dot: '#7c3aed', expr: "createTheme({ brand: '#7c3aed' })" },
-  { id: 'teal', label: 'Teal', dot: '#0d9488', expr: "createTheme({ brand: '#0d9488' })" },
+  { id: 'editorial', label: 'Editorial', dot: '#b83b2a', expr: 'editorialTheme' },
+  { id: 'terminal', label: 'Terminal', dot: '#10b981', expr: 'terminalTheme' },
   { id: 'anime', label: 'Anime', dot: '#ff2e88', expr: 'animeTheme' },
   { id: 'pixel', label: 'Pixel', dot: '#3d5afe', expr: 'pixelTheme' },
   { id: 'brutalist', label: 'Brutalist', dot: '#eab308', expr: 'brutalistTheme' },
@@ -568,7 +568,7 @@ export function IntroLanding() {
                 <Badge tone="accent" variant="solid" style={{ height: 24, paddingInline: 10 }}>v0.4</Badge>
                 <Badge tone="neutral" variant="outline" style={{ height: 24, paddingInline: 11 }}>63 Components</Badge>
                 <Badge tone="neutral" variant="outline" style={{ height: 24, paddingInline: 11 }}>5 Locales · RTL</Badge>
-                <Badge tone="success" variant="subtle" style={{ height: 24, paddingInline: 11 }}>134 Tests · WCAG AA</Badge>
+                <Badge tone="success" variant="subtle" style={{ height: 24, paddingInline: 11 }}>140 Tests · WCAG AA</Badge>
               </Stack>
 
               <Stack gap={2}>

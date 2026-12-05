@@ -2,7 +2,7 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Alert, Badge, Button, Card, Heading, Progress, Stack, Switch, Text, TextField, ThemeProvider, animeTheme, brutalistTheme,
-  createTheme, neonTheme, pixelTheme, sketchTheme, withFont, withScaling, type ColorScheme, type Theme,
+  editorialTheme, neonTheme, pixelTheme, sketchTheme, terminalTheme, withFont, withScaling, type ColorScheme, type Theme,
 } from '@yourorg/ui';
 import { resolveStorybookScaling, resolveStorybookTheme, storybookFonts } from './themeConfig';
 
@@ -20,23 +20,13 @@ type Story = StoryObj<typeof meta>;
 
 const themes: Array<{ name: string; tag: string; theme?: Theme; code: string }> = [
   { name: 'Default', tag: 'System', code: '<ThemeProvider>' },
-  {
-    name: 'Violet',
-    tag: 'Custom brand',
-    theme: createTheme({ brand: '#7c3aed', tokens: { radius: { md: '6px', lg: '10px' } } }),
-    code: "createTheme({ brand: '#7c3aed' })",
-  },
-  {
-    name: 'Teal',
-    tag: 'Pill radius',
-    theme: createTheme({ brand: '#0d9488', tokens: { radius: { md: '999px' } } }),
-    code: "createTheme({ brand: '#0d9488' })",
-  },
-  { name: 'Anime', tag: 'Expressive', theme: animeTheme, code: 'theme={animeTheme}' },
-  { name: 'Pixel', tag: 'Expressive', theme: pixelTheme, code: 'theme={pixelTheme}' },
-  { name: 'Brutalist', tag: 'Expressive', theme: brutalistTheme, code: 'theme={brutalistTheme}' },
-  { name: 'Sketch', tag: 'Expressive', theme: sketchTheme, code: 'theme={sketchTheme}' },
-  { name: 'Neon', tag: 'Expressive', theme: neonTheme, code: 'theme={neonTheme}' },
+  { name: 'Editorial', tag: 'Broadsheet', theme: editorialTheme, code: 'theme={editorialTheme}' },
+  { name: 'Terminal', tag: 'CRT console', theme: terminalTheme, code: 'theme={terminalTheme}' },
+  { name: 'Anime', tag: 'Cel-shaded', theme: animeTheme, code: 'theme={animeTheme}' },
+  { name: 'Pixel', tag: '8-bit', theme: pixelTheme, code: 'theme={pixelTheme}' },
+  { name: 'Brutalist', tag: 'Neo-brutalist', theme: brutalistTheme, code: 'theme={brutalistTheme}' },
+  { name: 'Sketch', tag: 'Hand-drawn', theme: sketchTheme, code: 'theme={sketchTheme}' },
+  { name: 'Neon', tag: 'Synthwave', theme: neonTheme, code: 'theme={neonTheme}' },
 ];
 
 const densities = [
@@ -108,7 +98,7 @@ export const Gallery: Story = {
           <Stack gap={1}>
             <Heading level={1} size="xl">Themes gallery</Heading>
             <Text size="sm" tone="secondary">
-              Every theme restyles all 51 components from a single <code>ThemeProvider</code> prop. Switch the Scheme toolbar to compare light and dark modes.
+              Every theme restyles all 63 components from a single <code>ThemeProvider</code> prop. Switch the Scheme toolbar to compare light and dark modes.
             </Text>
           </Stack>
           <Stack direction="row" gap={2}>

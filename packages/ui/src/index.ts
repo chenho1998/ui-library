@@ -5,7 +5,7 @@ export { LOCALES, zhLocale, jaLocale, esLocale, arLocale, type LocaleKey } from 
 export { createTheme, withFont, withScaling } from './theme/createTheme';
 export type { Theme, ThemeOptions, WithFontOptions } from './theme/createTheme';
 export { FONT_STACKS } from './theme/fonts';
-export { animeTheme, pixelTheme, brutalistTheme, sketchTheme, neonTheme } from './theme/themes';
+export { animeTheme, pixelTheme, brutalistTheme, sketchTheme, neonTheme, editorialTheme, terminalTheme } from './theme/themes';
 
 // Layout and type
 export * from './layout';

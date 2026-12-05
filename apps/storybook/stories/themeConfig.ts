@@ -1,15 +1,12 @@
 import {
-  FONT_STACKS, animeTheme, brutalistTheme, createTheme, neonTheme, pixelTheme, sketchTheme, withFont, withScaling, type Theme,
+  FONT_STACKS, animeTheme, brutalistTheme, editorialTheme, neonTheme, pixelTheme, sketchTheme, terminalTheme, withFont,
+  withScaling, type Theme,
 } from '@yourorg/ui';
 
 export const storybookThemes: Record<string, Theme | undefined> = {
   default: undefined,
-  violet: createTheme({ brand: '#7c3aed', tokens: { radius: { md: '6px', lg: '10px' } } }),
-  teal: createTheme({
-    brand: '#0d9488',
-    tokens: { radius: { sm: '8px', md: '12px', lg: '16px' } },
-    components: { 'button-radius': '999px', 'input-radius': '999px' },
-  }),
+  editorial: editorialTheme,
+  terminal: terminalTheme,
   anime: animeTheme,
   pixel: pixelTheme,
   brutalist: brutalistTheme,

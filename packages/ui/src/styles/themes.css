@@ -43,3 +43,19 @@
 }
 
 [data-ui-style='neon'] .ui-link:hover { text-shadow: 0 0 8px currentcolor; }
+
+/* Editorial: classic broadsheet double top-rule on cards & dialogs, tight display tracking */
+[data-ui-style='editorial'] :is(.ui-card:not([data-variant='subtle']), .ui-dialog) {
+  border-block-start: 4px double var(--ui-color-style-ink);
+}
+[data-ui-style='editorial'] :is(.ui-heading, .ui-card__title, .ui-dialog__title) {
+  letter-spacing: -0.02em;
+}
+
+/* Terminal: subtle console prompt prefix on card titles & crisp phosphor hover glow */
+[data-ui-style='terminal'] .ui-button:is([data-variant='solid'], [data-variant='outline']) {
+  letter-spacing: 0.05em;
+}
+[data-ui-style='terminal'] .ui-button:is([data-variant='solid'], [data-variant='outline']):is(:hover, :focus-visible):not(:disabled, [aria-disabled='true']) {
+  box-shadow: 0 0 14px var(--_glow);
+}

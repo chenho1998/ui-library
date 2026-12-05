@@ -1,5 +1,7 @@
 import { createTheme } from './createTheme';
-import { EXO_2, M_PLUS_ROUNDED, MOCHIY_POP_ONE, ORBITRON, PATRICK_HAND, PIXELIFY_SANS, SILKSCREEN, SPACE_GROTESK } from './fonts';
+import {
+  EXO_2, JETBRAINS_MONO, LORA, M_PLUS_ROUNDED, MOCHIY_POP_ONE, ORBITRON, PATRICK_HAND, PIXELIFY_SANS, SILKSCREEN, SPACE_GROTESK,
+} from './fonts';
 
 // Built-in expressive themes. Each one restyles every component with one switch:
 //   <ThemeProvider theme={pixelTheme}>…</ThemeProvider>
@@ -156,6 +158,76 @@ export const neonTheme = /* @__PURE__ */ createTheme({
     dark: {
       bg: '#0c0420', surface: '#150a33', 'surface-subtle': '#1d0f44', 'surface-muted': '#271556', border: '#3a2172',
       'style-ink': '#2de2e6', 'style-shadow': 'rgb(255 47 214 / 70%)',
+    },
+  },
+});
+
+/** Literary broadsheet look: warm newsprint paper, Lora serif typography, terracotta ink, double-rule cards and pill buttons. */
+export const editorialTheme = /* @__PURE__ */ createTheme({
+  brand: '#b83b2a',
+  style: 'editorial',
+  tokens: {
+    radius: { sm: '3px', md: '4px', lg: '6px', xl: '8px' },
+    font: { sans: LORA, display: LORA, displayWeight: 700 },
+  },
+  components: {
+    'button-radius': '999px',
+    'style-border-width': '1px',
+    'style-offset': '3px',
+    'style-press': 'translate(1px, 1px)',
+    'style-raise': 'translateY(-2px)',
+    'style-button-weight': '600',
+    'style-hover-fill': 'linear-gradient(180deg, color-mix(in srgb, currentcolor 9%, transparent), transparent)',
+    'style-divider': 'double',
+    'style-page': 'repeating-linear-gradient(90deg, transparent 0 79px, color-mix(in srgb, var(--ui-color-style-ink) 6%, transparent) 79px 80px)',
+  },
+  colors: {
+    light: {
+      bg: '#f6efe4', surface: '#fcf9f3', 'surface-subtle': '#ede3d3', 'surface-muted': '#e3d5c0', 'surface-raised': '#fdfbf7',
+      'text-primary': '#241c16', 'text-secondary': '#594c41', border: '#d5c5ae', 'border-strong': '#7b6b5b', 'border-input': '#786858',
+      'style-ink': '#4a382b', 'style-shadow': 'rgb(74 56 43 / 16%)',
+    },
+    dark: {
+      bg: '#16120f', surface: '#201a16', 'surface-subtle': '#2a221d', 'surface-muted': '#352b24', border: '#473930',
+      'text-primary': '#f5ede2', 'text-secondary': '#c2b2a1', 'border-strong': '#8e7c6b', 'border-input': '#8a7868',
+      'style-ink': '#d8c3ad', 'style-shadow': 'rgb(0 0 0 / 50%)',
+    },
+  },
+});
+
+/** Retro CRT & LCD hardware console: JetBrains Mono everywhere, phosphor emerald glow, scanlines and segmented LED bars. */
+export const terminalTheme = /* @__PURE__ */ createTheme({
+  brand: '#0d7a49',
+  style: 'terminal',
+  tokens: {
+    radius: { none: '0', sm: '2px', md: '2px', lg: '3px', xl: '4px', full: '2px' },
+    font: { sans: JETBRAINS_MONO, display: JETBRAINS_MONO, displayWeight: 700 },
+  },
+  components: {
+    'style-border-width': '1.5px',
+    'style-offset': '0px',
+    'style-blur': '8px',
+    'style-press': 'scale(0.98)',
+    'style-raise': 'translateY(-1px)',
+    'style-button-case': 'uppercase',
+    'style-button-weight': '600',
+    'style-hover-fill': 'repeating-linear-gradient(0deg, color-mix(in srgb, currentcolor 14%, transparent) 0 1px, transparent 1px 3px)',
+    'style-link-line': 'dashed',
+    'style-divider': 'dashed',
+    'style-bar-fill': 'repeating-linear-gradient(90deg, transparent 0 6px, rgb(0 0 0 / 35%) 6px 8px)',
+    'style-page': 'repeating-linear-gradient(180deg, transparent 0 3px, color-mix(in srgb, var(--ui-color-style-ink) 5%, transparent) 3px 4px)',
+  },
+  colors: {
+    light: {
+      bg: '#e6efe9', surface: '#f1f7f3', 'surface-subtle': '#d9e6de', 'surface-muted': '#cadcd0', 'surface-raised': '#f4f9f5',
+      'text-primary': '#0c2418', 'text-secondary': '#2f5240', border: '#b0c9b9', 'border-strong': '#486e5a', 'border-input': '#4d735f',
+      'focus-ring': '#0a653c', 'style-ink': '#145235', 'style-shadow': 'rgb(13 122 73 / 22%)',
+    },
+    dark: {
+      bg: '#050d09', surface: '#0a1710', 'surface-subtle': '#0f2218', 'surface-muted': '#163022', border: '#1e4631',
+      'text-primary': '#d7f9e6', 'text-secondary': '#84c7a3', 'border-strong': '#3c8a62', 'border-input': '#3e8c64',
+      accent: '#108550', 'accent-hover': '#0d6e42', 'accent-active': '#0a5835', 'accent-subtle': '#0b2d1d', 'accent-text': '#4ade94',
+      'focus-ring': '#34d399', 'style-ink': '#2ee585', 'style-shadow': 'rgb(46 229 133 / 36%)',
     },
   },
 });

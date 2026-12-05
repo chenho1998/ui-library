@@ -1,5 +1,5 @@
-/* Expressive component styles. A theme with a `style` (animeTheme, pixelTheme, brutalistTheme, sketchTheme,
-   neonTheme or your own) sets data-ui-style on its root, and every component below is drawn from its style
+/* Expressive component styles. A theme with a `style` (editorialTheme, terminalTheme, animeTheme, pixelTheme,
+   brutalistTheme, sketchTheme, neonTheme or your own) sets data-ui-style on its root, and every component below is drawn from its style
    tokens (README: "Style tokens"). Colours: --ui-color-style-ink (outlines), --ui-color-style-shadow. */
 
 [data-ui-style] {

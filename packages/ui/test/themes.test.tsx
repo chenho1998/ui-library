@@ -3,10 +3,19 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { contrast, semanticRefs, tokens } from '@yourorg/tokens';
 import {
-  Button, FONT_STACKS, ThemeProvider, animeTheme, brutalistTheme, createTheme, neonTheme, pixelTheme, sketchTheme, withFont, type Theme,
+  Button, FONT_STACKS, ThemeProvider, animeTheme, brutalistTheme, createTheme, editorialTheme, neonTheme, pixelTheme, sketchTheme,
+  terminalTheme, withFont, type Theme,
 } from '../src';
 
-const THEMES = { anime: animeTheme, pixel: pixelTheme, brutalist: brutalistTheme, sketch: sketchTheme, neon: neonTheme };
+const THEMES = {
+  editorial: editorialTheme,
+  terminal: terminalTheme,
+  anime: animeTheme,
+  pixel: pixelTheme,
+  brutalist: brutalistTheme,
+  sketch: sketchTheme,
+  neon: neonTheme,
+};
 
 const rootOf = (container: HTMLElement) => container.querySelector('.ui-theme')!;
 

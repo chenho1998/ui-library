@@ -56,8 +56,8 @@ const darkTheme = create({
 
 const THEME_SWATCHES = [
   { id: 'default', label: 'Default', dot: '#2c5df5' },
-  { id: 'violet', label: 'Violet', dot: '#7c3aed' },
-  { id: 'teal', label: 'Teal', dot: '#0d9488' },
+  { id: 'editorial', label: 'Editorial', dot: '#b83b2a' },
+  { id: 'terminal', label: 'Terminal', dot: '#10b981' },
   { id: 'anime', label: 'Anime', dot: '#ff2e88' },
   { id: 'pixel', label: 'Pixel', dot: '#3d5afe' },
   { id: 'brutalist', label: 'Brutalist', dot: '#eab308' },
