@@ -48,7 +48,7 @@ export interface DocsGlobalsState {
 }
 
 export const DocsGlobalsContext = React.createContext<DocsGlobalsState>({
-  scheme: 'light',
+  scheme: 'dark',
   themeId: 'default',
   font: 'theme',
   scaling: '1',
@@ -65,11 +65,11 @@ export function useDocsScheme(): 'light' | 'dark' {
 }
 
 function resolveColorScheme(raw: unknown): 'light' | 'dark' {
-  if (raw === 'dark') return 'dark';
+  if (raw === 'light') return 'light';
   if (raw === 'system' && typeof window !== 'undefined') {
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
-  return 'light';
+  return 'dark';
 }
 
 export function navigateTop(href: string) {

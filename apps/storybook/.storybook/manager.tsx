@@ -99,11 +99,11 @@ function MoonSvg() {
 }
 
 function resolveScheme(raw: unknown): 'light' | 'dark' {
-  if (raw === 'dark') return 'dark';
+  if (raw === 'light') return 'light';
   if (raw === 'system' && typeof window !== 'undefined') {
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
-  return 'light';
+  return 'dark';
 }
 
 /**
@@ -255,7 +255,7 @@ addons.register('ui-library/toolbar', () => {
 });
 
 addons.setConfig({
-  theme: lightTheme,
+  theme: darkTheme,
   showPanel: false,
   toolbar: {
     zoom: { hidden: true },
