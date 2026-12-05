@@ -17,7 +17,6 @@ export interface ComponentDocMeta {
   cssPath?: string;
   imports: string[];
   summary: string;
-  aria?: string;
   keyboard?: KeyboardShortcut[];
   tokens: ComponentToken[];
   themeSnippet?: string;
@@ -104,7 +103,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/styles/themes.css',
     imports: ['tokens', 'STEPS', 'createTheme', 'withScaling'],
     summary: 'OKLCH colour scales, build-verified WCAG AA semantic roles, layered dark surfaces, density scaling, typography, spacing, radius and elevation tokens.',
-    aria: '44 contrast checks verified',
     tokens: [
       { name: '--ui-color-accent', kind: 'color', role: 'Primary brand action & active highlight' },
       { name: '--ui-color-surface-raised', kind: 'color', role: 'Card & table surface (elevated in dark mode)' },
@@ -122,7 +120,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     sourcePath: 'packages/icons/src/index.tsx',
     imports: ['SearchIcon', 'CheckIcon', 'PlusIcon', 'createIcon'],
     summary: '40 tree-shakeable 24px stroke SVG icons in a zero-dependency standalone package, plus createIcon() for custom icons.',
-    aria: 'aria-hidden decorative · sideEffects: false',
     tokens: [
       { name: '--ui-icon-sm', kind: 'size', role: 'Small icon dimension (16px)' },
       { name: '--ui-icon-md', kind: 'size', role: 'Default medium icon dimension (20px)' },
@@ -138,7 +135,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/actions/actions.css',
     imports: ['Button', 'IconButton', 'CopyButton', 'SplitButton', 'ButtonGroup', 'Link'],
     summary: 'Triggers actions, clipboard copies, split-menu workflows and navigation with four visual weights, three semantic tones and loading states.',
-    aria: 'Native <button> · aria-busy',
     keyboard: [
       { keys: ['Tab'], action: 'Move focus to the button' },
       { keys: ['Enter'], action: 'Activate the button or link' },
@@ -163,7 +159,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/forms/forms.css',
     imports: ['Field', 'Fieldset', 'TextField', 'PasswordField', 'Textarea', 'Select', 'Combobox', 'NumberField', 'Checkbox', 'RadioGroup', 'Switch', 'Slider'],
     summary: 'Accessible form primitives wired with Field/Fieldset labels, hints, inline errors, password visibility & strength scoring, creatable Combobox and native form submission.',
-    aria: 'aria-describedby · aria-invalid',
     keyboard: [
       { keys: ['↑', '↓'], action: 'Navigate Select/Combobox options or step NumberField' },
       { keys: ['Space'], action: 'Toggle Checkbox, Switch, or open Select' },
@@ -188,7 +183,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/forms/more.css',
     imports: ['TagInput'],
     summary: 'Multi-value keyword, topic or email chip input with delimiter commit, paste splitting, duplicate prevention, maxTags cap and native form submission.',
-    aria: 'Field label/error · Accessible remove',
     keyboard: [
       { keys: ['Enter', ','], action: 'Commit the typed text as a new tag' },
       { keys: ['Backspace'], action: 'Remove the last tag when the text input is empty' },
@@ -210,7 +204,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/styles/extra.css',
     imports: ['ColorPicker'],
     summary: 'Accessible hex colour picker with a 2D saturation/brightness area, hue slider, preset swatches and keyboard controls.',
-    aria: 'WAI-ARIA Slider · Form name',
     keyboard: [
       { keys: ['←', '→', '↑', '↓'], action: 'Nudge saturation & brightness in the 2D plane' },
       { keys: ['Shift', 'Arrow'], action: 'Move 10% increments in the colour plane' },
@@ -233,7 +226,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/forms/more.css',
     imports: ['DatePicker', 'DateRangePicker', 'TimePicker', 'Calendar'],
     summary: 'Locale-aware calendar, range and time pickers with controlled open state and disabled-date predicates.',
-    aria: 'WAI-ARIA Grid · Intl formatted',
     keyboard: [
       { keys: ['←', '→', '↑', '↓'], action: 'Move focus by day or week inside the Calendar grid' },
       { keys: ['PageUp', 'PageDown'], action: 'Navigate to previous or next month' },
@@ -256,7 +248,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/forms/more.css',
     imports: ['FileUpload'],
     summary: 'Drag-and-drop and click-to-browse file uploader with size/type validation and removable file list.',
-    aria: 'Keyboard dropzone · Live errors',
     keyboard: [
       { keys: ['Enter', 'Space'], action: 'Open the system file chooser from the dropzone' },
       { keys: ['Tab'], action: 'Navigate to remove buttons for uploaded files' },
@@ -277,7 +268,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/forms/more.css',
     imports: ['PinInput'],
     summary: 'One-time code input supporting auto-advance, paste splitting, backspace navigation and optional masking.',
-    aria: 'autoComplete="one-time-code"',
     keyboard: [
       { keys: ['0-9'], action: 'Enter digit and automatically advance to next cell' },
       { keys: ['Backspace'], action: 'Clear current cell or step back to previous cell' },
@@ -299,7 +289,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/forms/more.css',
     imports: ['Rating'],
     summary: 'Keyboard-navigable star rating radio group with hover preview, read-only mode and optional allowClear.',
-    aria: 'WAI-ARIA RadioGroup',
     keyboard: [
       { keys: ['←', '→'], action: 'Decrease or increase star rating' },
       { keys: ['Home', 'End'], action: 'Jump to minimum or maximum rating' },
@@ -319,7 +308,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/forms/more.css',
     imports: ['SegmentedControl', 'ToggleGroup'],
     summary: 'Compact single-selection view switcher and multi/single toggle button group.',
-    aria: 'Roving tabindex · aria-checked',
     keyboard: [
       { keys: ['←', '→'], action: 'Move selection between segments' },
       { keys: ['Space', 'Enter'], action: 'Toggle focused item in ToggleGroup' },
@@ -340,7 +328,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/styles/extra.css',
     imports: ['DataTable'],
     summary: 'Full-featured data grid built on Table and Pagination with live search, column sorting, row selection and bulk actions.',
-    aria: 'aria-sort · Accessible caption',
     keyboard: [
       { keys: ['Tab'], action: 'Move between search input, sortable column headers, checkboxes and pager' },
       { keys: ['Enter', 'Space'], action: 'Toggle column sort direction or select focused row' },
@@ -362,7 +349,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/styles/extra.css',
     imports: ['Sparkline', 'ProgressCircle', 'BarList'],
     summary: 'Zero-dependency SVG Sparkline trend charts, determinate/indeterminate ProgressCircle rings and ranked BarList breakdowns driven by semantic --ui-color-* tokens.',
-    aria: 'role="progressbar" · SVG aria-label',
     tokens: [
       { name: '--ui-color-accent', kind: 'color', role: 'Default trend line, fill & progress arc' },
       { name: '--ui-color-success', kind: 'color', role: 'Positive KPI sparkline & completion ring' },
@@ -378,7 +364,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/styles/extra.css',
     imports: ['CodeBlock', 'Code', 'CopyButton'],
     summary: 'Multi-line source & terminal frame with dark or theme-adaptive surfaces, line numbers, highlighted lines, inline Code tokens and 1-click CopyButton.',
-    aria: 'Polite copy status · Semantic <pre>',
     keyboard: [
       { keys: ['Tab'], action: 'Focus the Copy button or custom header actions' },
       { keys: ['Enter', 'Space'], action: 'Copy the source snippet to clipboard with live confirmation' },
@@ -399,7 +384,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/styles/extra.css',
     imports: ['Carousel'],
     summary: 'Accessible slideshow with unified footer controls, dot indicators, arrow keys, swipe gestures and reduced-motion-safe auto-play.',
-    aria: 'aria-roledescription="carousel"',
     keyboard: [
       { keys: ['←', '→'], action: 'Navigate to previous or next slide when carousel has focus' },
       { keys: ['Home', 'End'], action: 'Jump directly to first or last slide' },
@@ -420,7 +404,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/data/data.css',
     imports: ['Table', 'Card', 'Badge', 'Tag', 'Avatar', 'AvatarGroup', 'Accordion', 'EmptyState', 'Blockquote'],
     summary: 'Core data presentation primitives: sortable Table, multi-surface Card, semantic Badges, removable Tags, name-coloured Avatars with presence dots, AvatarGroup, Blockquote and Accordion.',
-    aria: 'Semantic tables · aria-expanded',
     keyboard: [
       { keys: ['↑', '↓'], action: 'Move between Accordion triggers' },
       { keys: ['Enter', 'Space'], action: 'Expand/collapse Accordion item or trigger interactive Table row' },
@@ -443,7 +426,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/data/more.css',
     imports: ['DescriptionList'],
     summary: 'Structured key-value metadata grid built on semantic <dl>, <dt> and <dd> elements.',
-    aria: 'Semantic <dl> list',
     tokens: [
       { name: '--ui-color-text-secondary', kind: 'color', role: 'Term label colour' },
       { name: '--ui-color-text-primary', kind: 'color', role: 'Definition value colour' },
@@ -459,7 +441,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/data/more.css',
     imports: ['Stat'],
     summary: 'KPI metric readout with responsive typography, optional icon and positive/negative trend delta indicators.',
-    aria: 'Semantic trend wording',
     tokens: [
       { name: '--ui-color-text-primary', kind: 'color', role: 'Primary KPI figure' },
       { name: '--ui-color-success-text', kind: 'color', role: 'Positive trend delta' },
@@ -476,7 +457,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/data/more.css',
     imports: ['Timeline'],
     summary: 'Chronological vertical event feed with semantic tone markers, custom icons and timestamps.',
-    aria: 'Semantic <ol> feed',
     tokens: [
       { name: '--ui-color-border-strong', kind: 'color', role: 'Vertical connector rail' },
       { name: '--ui-color-accent', kind: 'color', role: 'Accent milestone node' },
@@ -492,7 +472,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/data/more.css',
     imports: ['TreeView'],
     summary: 'Hierarchical tree with full WAI-ARIA keyboard support (Arrow keys, Home/End, * expand-all and type-ahead search).',
-    aria: 'WAI-ARIA TreeView · Type-ahead',
     keyboard: [
       { keys: ['↑', '↓'], action: 'Move focus between visible tree nodes' },
       { keys: ['→', '←'], action: 'Expand/enter branch or collapse/move to parent' },
@@ -515,7 +494,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/styles/extra.css',
     imports: ['Banner'],
     summary: 'Full-width announcement strip for workspace-wide alerts in subtle or solid emphasis, with optional sticky positioning and dismiss.',
-    aria: 'role="region" / status live',
     keyboard: [
       { keys: ['Tab'], action: 'Focus the banner action button or dismiss button' },
       { keys: ['Enter', 'Space'], action: 'Activate action or dismiss the banner' },
@@ -536,7 +514,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/feedback/feedback.css',
     imports: ['Alert', 'Toaster', 'toast', 'Progress', 'Meter', 'Spinner', 'Skeleton'],
     summary: 'Inline Alerts (soft, outline and accent variants), imperative toast notifications (including toast.promise), Progress bars, threshold-aware Meter gauges, Spinners and Skeletons.',
-    aria: 'ARIA live regions · progressbar',
     tokens: [
       { name: '--ui-color-info-subtle', kind: 'color', role: 'Info alert background' },
       { name: '--ui-color-success-subtle', kind: 'color', role: 'Success alert background' },
@@ -554,7 +531,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/styles/extra.css',
     imports: ['Resizable'],
     summary: 'Nested horizontal and vertical split-pane layouts with pointer dragging and WAI-ARIA window-splitter keyboard controls.',
-    aria: 'role="separator" · Arrow/Enter',
     keyboard: [
       { keys: ['←', '→', '↑', '↓'], action: 'Resize adjacent panes by 2% increments' },
       { keys: ['Shift', 'Arrow'], action: 'Resize panes rapidly by 10% increments' },
@@ -577,7 +553,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/navigation/more.css',
     imports: ['Sidebar', 'useSidebar'],
     summary: 'Collapsible application navigation rail supporting grouped links, nested submenus, badge counters and Drawer pairing on mobile.',
-    aria: 'aria-current="page" · aria-expanded',
     keyboard: [
       { keys: ['Tab'], action: 'Navigate through Sidebar items, submenus and toggle button' },
       { keys: ['Enter', 'Space'], action: 'Activate route or expand/collapse Sidebar.Submenu' },
@@ -599,7 +574,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/navigation/more.css',
     imports: ['Stepper'],
     summary: 'Horizontal and vertical multi-step progress indicator with optional interactive step selection and custom icons.',
-    aria: 'aria-current="step"',
     keyboard: [
       { keys: ['Tab'], action: 'Focus completed or clickable steps when onStepClick is provided' },
       { keys: ['Enter', 'Space'], action: 'Jump to the focused step' },
@@ -619,7 +593,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/overlays/more.css',
     imports: ['Menubar', 'ContextMenu'],
     summary: 'Desktop-style top Menubar and right-click ContextMenu built on Radix menu primitives with keyboard shortcuts.',
-    aria: 'WAI-ARIA Menubar & Menu',
     keyboard: [
       { keys: ['←', '→'], action: 'Switch between top-level menus or open/close submenus' },
       { keys: ['↑', '↓'], action: 'Move focus across menu items' },
@@ -642,7 +615,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/navigation/navigation.css',
     imports: ['Tabs', 'Breadcrumbs', 'Pagination'],
     summary: 'Line and pill Tabs (horizontal, vertical, fullWidth, icons & counter badges), semantic Breadcrumbs trail, and Pagination with item-range summaries, page-size selector and compact mobile mode.',
-    aria: 'WAI-ARIA Tabs · nav landmarks',
     keyboard: [
       { keys: ['←', '→'], action: 'Move between tab triggers in Tabs.List' },
       { keys: ['Home', 'End'], action: 'Jump to first or last enabled tab' },
@@ -663,7 +635,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/data/more.css',
     imports: ['Collapsible'],
     summary: 'Single disclosure section for progressively revealing secondary form controls or advanced settings.',
-    aria: 'aria-expanded · aria-controls',
     keyboard: [
       { keys: ['Enter', 'Space'], action: 'Toggle open or collapsed state' },
     ],
@@ -682,7 +653,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/overlays/more.css',
     imports: ['CommandPalette'],
     summary: '⌘K / Ctrl+K quick-action launcher with grouped fuzzy search, keyword matching and keyboard navigation.',
-    aria: 'Modal combobox · ⌘K shortcut',
     keyboard: [
       { keys: ['⌘', 'K'], action: 'Toggle the command palette from anywhere (Ctrl+K on Windows/Linux)' },
       { keys: ['↑', '↓'], action: 'Highlight previous or next matching command' },
@@ -705,7 +675,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/overlays/overlays.css',
     imports: ['Dialog', 'AlertDialog', 'Drawer', 'Popover', 'Tooltip', 'DropdownMenu'],
     summary: 'Focus-trapped modals, destructive confirmations, right/left/top/bottom Drawers & swipeable mobile Bottom Sheets, Popovers, Tooltips and DropdownMenus.',
-    aria: 'Focus trap · Escape · Portal',
     keyboard: [
       { keys: ['Tab', 'Shift+Tab'], action: 'Cycle focus safely inside modal Dialog / AlertDialog / Drawer' },
       { keys: ['Esc'], action: 'Dismiss Dialog, Drawer, Popover, Tooltip or DropdownMenu' },
@@ -726,7 +695,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/overlays/more.css',
     imports: ['HoverCard'],
     summary: 'Pointer preview card anchored to a trigger link for non-essential supplementary details.',
-    aria: 'Pointer preview only',
     tokens: [
       { name: '--ui-color-surface-overlay', kind: 'color', role: 'Floating card background' },
       { name: '--ui-color-border', kind: 'color', role: 'Card border' },
@@ -743,7 +711,6 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     cssPath: 'packages/ui/src/data/more.css',
     imports: ['Kbd', 'ScrollArea'],
     summary: 'Keyboard keycap badge (<kbd>) and lightweight native custom-scrollbar ScrollArea.',
-    aria: 'Native <kbd> · Focusable scroll',
     tokens: [
       { name: '--ui-color-surface-subtle', kind: 'color', role: 'Keycap background' },
       { name: '--ui-color-border-strong', kind: 'color', role: 'Keycap edge & scrollbar thumb' },
