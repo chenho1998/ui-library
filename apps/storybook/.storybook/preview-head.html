@@ -97,37 +97,188 @@
     border-bottom: 0 !important;
     padding-bottom: 0 !important;
   }
-  .ui-doc-meta-link {
+  /* Component docs header */
+  .sbdocs .ui-doc-header {
+    margin-bottom: 36px;
+    font-family: var(--ui-font-sans);
+  }
+  .ui-doc-header__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ui-color-accent-text);
+  }
+  .ui-doc-header__eyebrow .ui-badge {
+    letter-spacing: 0.02em;
+  }
+  .sbdocs .ui-doc-header .ui-doc-header__title {
+    margin: 0 0 10px;
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ui-color-text-primary);
+  }
+  .sbdocs .ui-doc-header .ui-doc-header__summary {
+    max-width: 680px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .sbdocs .ui-doc-header .ui-doc-header__card {
+    margin: 24px 0 0;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-lg, 12px);
+    background: var(--ui-color-surface);
+    overflow: hidden;
+  }
+  .ui-doc-header__row {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-items: center;
+    min-height: 44px;
+    padding: 0 8px 0 16px;
+    column-gap: 16px;
+  }
+  .ui-doc-header__row + .ui-doc-header__row {
+    border-top: 1px solid var(--ui-color-border);
+  }
+  .sbdocs .ui-doc-header__row dt {
+    margin: 0;
+    padding: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-style: normal;
+    color: var(--ui-color-text-secondary);
+  }
+  .sbdocs .ui-doc-header__row dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 9px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ui-color-text-primary);
+  }
+  .sbdocs .ui-doc-header__row:first-child {
+    background: var(--ui-color-surface-subtle);
+  }
+  .sbdocs .ui-doc-header__import {
+    flex-wrap: nowrap !important;
+    justify-content: space-between;
+  }
+  .sbdocs .ui-doc-header__import code,
+  .sbdocs .ui-doc-header__pkg {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--ui-font-mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ui-color-text-primary);
+    word-break: break-word;
+  }
+  .ui-doc-header__copy {
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--ui-radius-md, 8px);
+    background: transparent;
+    color: var(--ui-color-text-secondary);
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .ui-doc-header__copy:hover {
+    border-color: var(--ui-color-border);
+    background: var(--ui-color-surface);
+    color: var(--ui-color-text-primary);
+  }
+  .ui-doc-header__copy[data-copied] {
+    color: var(--ui-color-success-text, var(--docs-success-fg));
+  }
+  .ui-doc-header__copy:focus-visible,
+  .ui-doc-header__links a:focus-visible,
+  .ui-doc-header__links button:focus-visible,
+  .ui-doc-header__muted-link:focus-visible {
+    outline: 2px solid var(--ui-color-focus-ring, var(--ui-color-accent));
+    outline-offset: 2px;
+  }
+  .sbdocs .ui-doc-header .ui-doc-header__muted-link {
+    color: var(--ui-color-text-secondary) !important;
+    font-size: 12.5px;
+    text-decoration: none !important;
+    border-radius: 4px;
+  }
+  .sbdocs .ui-doc-header .ui-doc-header__muted-link:hover {
+    color: var(--ui-color-accent-text) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+  .ui-doc-header__muted-link::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    margin: 0 10px 0 0;
+    border-radius: 50%;
+    background: currentcolor;
+    vertical-align: middle;
+    opacity: 0.6;
+  }
+  .sbdocs .ui-doc-header__aria {
+    color: var(--ui-color-text-primary);
+  }
+  .sbdocs .ui-doc-header__links {
+    gap: 4px 18px !important;
+  }
+  .sbdocs .ui-doc-header .ui-doc-header__links a,
+  .sbdocs .ui-doc-header .ui-doc-header__links button {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--docs-border);
-    background: var(--docs-surface);
-    color: var(--docs-text-muted) !important;
-    font-size: 12px !important;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
     font-weight: 500;
-    line-height: 1.4;
+    color: var(--ui-color-accent-text) !important;
     text-decoration: none !important;
     cursor: pointer;
-    transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
   }
-  .ui-doc-meta-link:hover {
-    border-color: var(--docs-accent);
-    background: var(--docs-accent-subtle);
-    color: var(--docs-accent-text) !important;
+  .sbdocs .ui-doc-header .ui-doc-header__links a:hover,
+  .sbdocs .ui-doc-header .ui-doc-header__links button:hover {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
   }
-  .ui-doc-meta-link--version {
-    border-color: color-mix(in srgb, var(--docs-accent) 42%, transparent);
-    background: var(--docs-accent-subtle);
-    color: var(--docs-accent-text) !important;
-    font-weight: 600;
+  .ui-doc-header__links svg {
+    opacity: 0.7;
   }
-  .ui-doc-meta-sub {
-    opacity: 0.8;
-    font-weight: 500;
-    font-size: 11px;
+  @media (max-width: 600px) {
+    .ui-doc-header__row {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 10px 12px 2px;
+    }
+    .sbdocs .ui-doc-header__row dd {
+      padding-top: 2px;
+    }
+    .sbdocs .ui-doc-header .ui-doc-header__title {
+      font-size: 30px;
+    }
   }
   /* Upgraded Show Code / Copy Code buttons inside DemoFrame */
   .ui-demo-code-btn {

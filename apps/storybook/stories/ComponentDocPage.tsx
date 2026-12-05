@@ -141,159 +141,90 @@ export function ComponentDocPage() {
   return (
     <div className="ui-doc-page">
       <ThemeProvider className="sb-unstyled" colorScheme={scheme as ColorScheme} theme={docsTheme} dir={dir} style={{ background: 'transparent' }}>
-        {/* MUI-style Component Header */}
-        <header
-          style={{
-            paddingBottom: 24,
-            marginBottom: 28,
-            borderBottom: '1px solid var(--ui-color-border)',
-          }}
-        >
-          <Stack gap={3}>
-            <Stack direction="row" gap={2} align="center" wrap>
-              <span
-                style={{
-                  fontSize: 11.5,
-                  fontWeight: 700,
-                  letterSpacing: '0.07em',
-                  textTransform: 'uppercase',
-                  color: 'var(--ui-color-accent-text)',
-                }}
-              >
-                {category}
-              </span>
-              <span style={{ color: 'var(--ui-color-border-strong)' }}>·</span>
-              <Badge tone="neutral" variant="outline" style={{ paddingInline: 9 }}>
-                {meta?.packageName ?? '@yourorg/ui'}
-              </Badge>
-              {meta?.since === 'v0.4' ? (
-                <Badge tone="accent" variant="solid" style={{ paddingInline: 9 }}>New in v0.4</Badge>
-              ) : null}
-              {meta?.aria ? (
-                <Badge tone="success" variant="subtle" style={{ paddingInline: 9 }}>{meta.aria}</Badge>
-              ) : null}
-            </Stack>
+        {/* Component header: eyebrow, title, summary, then one tidy metadata card */}
+        <header className="ui-doc-header">
+          <div className="ui-doc-header__eyebrow">
+            <span>{category}</span>
+            {meta?.since === 'v0.4' ? (
+              <Badge tone="accent" variant="subtle" size="sm">New</Badge>
+            ) : null}
+          </div>
 
-            <div>
-              <h1
-                style={{
-                  margin: '0 0 8px',
-                  fontSize: 34,
-                  lineHeight: 1.18,
-                  fontWeight: 700,
-                  letterSpacing: '-0.025em',
-                  color: 'var(--ui-color-text-primary)',
-                }}
-              >
-                {name}
-              </h1>
-              {meta?.summary ? (
-                <Text size="md" tone="secondary" style={{ margin: 0, maxWidth: 740, lineHeight: 1.6 }}>
-                  {meta.summary}
-                </Text>
-              ) : (
-                <Description />
-              )}
+          <h1 className="ui-doc-header__title">{name}</h1>
+          {meta?.summary ? (
+            <Text size="md" tone="secondary" className="ui-doc-header__summary">
+              {meta.summary}
+            </Text>
+          ) : (
+            <Description />
+          )}
+
+          <dl className="ui-doc-header__card">
+            <div className="ui-doc-header__row">
+              <dt>Import</dt>
+              <dd className="ui-doc-header__import">
+                <code>{importLine}</code>
+                <button
+                  type="button"
+                  className="ui-doc-header__copy"
+                  data-copied={copiedImport || undefined}
+                  aria-label={copiedImport ? 'Import copied' : 'Copy import'}
+                  title={copiedImport ? 'Copied' : 'Copy import'}
+                  onClick={copyImport}
+                >
+                  {copiedImport ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+                </button>
+              </dd>
             </div>
 
-            {/* Version & source URL links bar */}
-            <Stack direction="row" gap={2} align="center" wrap style={{ paddingTop: 2 }}>
-              <a
-                href={meta ? githubHistoryUrl(meta.sourcePath) : githubHistoryUrl('packages/ui/src/index.ts')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ui-doc-meta-link ui-doc-meta-link--version"
-                title="View version & commit history on GitHub"
-              >
-                <span>{meta?.version ?? CURRENT_VERSION}</span>
-                {meta ? <span className="ui-doc-meta-sub">since {meta.since}</span> : null}
-                <ExternalLinkIcon size={12} />
-              </a>
-
-              {meta?.sourcePath ? (
+            <div className="ui-doc-header__row">
+              <dt>Package</dt>
+              <dd>
+                <code className="ui-doc-header__pkg">{meta?.packageName ?? '@yourorg/ui'}</code>
                 <a
-                  href={githubBlobUrl(meta.sourcePath)}
+                  href={meta ? githubHistoryUrl(meta.sourcePath) : githubHistoryUrl('packages/ui/src/index.ts')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ui-doc-meta-link"
+                  className="ui-doc-header__muted-link"
+                  title="View version & commit history on GitHub"
                 >
-                  <span>Source</span>
-                  <ExternalLinkIcon size={12} />
+                  {meta?.version ?? CURRENT_VERSION}
+                  {meta ? <> · since {meta.since}</> : null}
                 </a>
-              ) : null}
-
-              {meta?.cssPath ? (
-                <a
-                  href={githubBlobUrl(meta.cssPath)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ui-doc-meta-link"
-                >
-                  <span>Stylesheet</span>
-                  <ExternalLinkIcon size={12} />
-                </a>
-              ) : null}
-
-              {primary?.id ? (
-                <a
-                  href={`?path=/story/${primary.id}`}
-                  target="_top"
-                  className="ui-doc-meta-link"
-                >
-                  <span>Open canvas</span>
-                  <ExternalLinkIcon size={12} />
-                </a>
-              ) : null}
-
-              <button
-                type="button"
-                className="ui-doc-meta-link"
-                onClick={() => navigateTop('?path=/docs/getting-started-migration-guide--docs')}
-              >
-                Changelog &amp; Migration
-              </button>
-            </Stack>
-
-            {/* Quick copyable import snippet */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 12,
-                padding: '9px 12px 9px 14px',
-                borderRadius: 10,
-                border: '1px solid var(--ui-color-border)',
-                background: 'var(--ui-color-surface-subtle)',
-                marginTop: 4,
-              }}
-            >
-              <code
-                style={{
-                  flex: 1,
-                  minWidth: 0,
-                  fontFamily: 'var(--ui-font-mono)',
-                  fontSize: 12.5,
-                  lineHeight: 1.55,
-                  color: 'var(--ui-color-text-primary)',
-                  whiteSpace: 'normal',
-                  wordBreak: 'break-word',
-                }}
-              >
-                {importLine}
-              </code>
-              <Button
-                size="sm"
-                variant="ghost"
-                tone="neutral"
-                style={{ flexShrink: 0 }}
-                startIcon={copiedImport ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-                onClick={copyImport}
-              >
-                {copiedImport ? 'Copied' : 'Copy'}
-              </Button>
+              </dd>
             </div>
-          </Stack>
+
+            {meta?.aria ? (
+              <div className="ui-doc-header__row">
+                <dt>Accessibility</dt>
+                <dd className="ui-doc-header__aria">{meta.aria}</dd>
+              </div>
+            ) : null}
+
+            <div className="ui-doc-header__row">
+              <dt>Resources</dt>
+              <dd className="ui-doc-header__links">
+                {meta?.sourcePath ? (
+                  <a href={githubBlobUrl(meta.sourcePath)} target="_blank" rel="noopener noreferrer">
+                    Source <ExternalLinkIcon size={12} />
+                  </a>
+                ) : null}
+                {meta?.cssPath ? (
+                  <a href={githubBlobUrl(meta.cssPath)} target="_blank" rel="noopener noreferrer">
+                    Stylesheet <ExternalLinkIcon size={12} />
+                  </a>
+                ) : null}
+                {primary?.id ? (
+                  <a href={`?path=/story/${primary.id}`} target="_top">
+                    Open canvas <ExternalLinkIcon size={12} />
+                  </a>
+                ) : null}
+                <button type="button" onClick={() => navigateTop('?path=/docs/getting-started-migration-guide--docs')}>
+                  Changelog &amp; migration
+                </button>
+              </dd>
+            </div>
+          </dl>
         </header>
       </ThemeProvider>
 
