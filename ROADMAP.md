@@ -25,7 +25,8 @@ link to the pull request.
 
 ## Recently done
 
-- Removed the unused `aria` field from the component registry.
+- Removed the unused `aria` field from the component registry and added this roadmap
+  ([#8](https://github.com/chenho1998/ui-library/pull/8)).
 - Tightened the component docs header: removed the Accessibility row, tinted the import line and kept it from
   splitting mid-statement, and showed the version as a tag
   ([#7](https://github.com/chenho1998/ui-library/pull/7)).
