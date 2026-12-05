@@ -19,6 +19,11 @@ export interface ThemeOptions {
   components?: Scale;
   /** Opt-in component style shipped in styles.css, e.g. `'anime'`. Default: the standard style. */
   style?: string;
+  /**
+   * Density: multiplies spacing, control heights, icon sizes and type. `0.9` gives 36 px default controls,
+   * `1.1` gives 44 px. Use 0.9–1.1. Default `1` (unchanged). Explicit `tokens.space` overrides are not scaled.
+   */
+  scaling?: number;
 }
 
 export interface Theme {
@@ -28,6 +33,8 @@ export interface Theme {
   schemes: { light: Record<string, string>; dark: Record<string, string> };
   /** Component style name, set on the theme root as `data-ui-style`. */
   style?: string;
+  /** Density multiplier, set on the theme root as `data-ui-scaling` and `--ui-scaling`. */
+  scaling?: number;
 }
 
 const v = (name: string) => `--ui-${name}`;
@@ -58,8 +65,12 @@ export function createTheme(options: ThemeOptions = {}): Theme {
 
   const scheme = (map?: Scale) =>
     Object.fromEntries(Object.entries(map ?? {}).map(([k, val]) => [v(`color-${k}`), val]));
+  const { scaling } = options;
+  if (scaling !== undefined && Number.isFinite(scaling) && scaling > 0 && scaling !== 1) vars[v('scaling')] = String(scaling);
+
   const theme: Theme = { vars, schemes: { light: scheme(options.colors?.light), dark: scheme(options.colors?.dark) } };
   if (options.style) theme.style = options.style;
+  if (vars[v('scaling')]) theme.scaling = scaling;
   return theme;
 }
 
@@ -83,4 +94,27 @@ export function withFont(theme: Theme | undefined, stack: string, options: WithF
   if (options.display !== false) vars[v('font-display')] = stack;
   if (options.displayWeight !== undefined) vars[v('font-display-weight')] = String(options.displayWeight);
   return { ...base, vars };
+}
+
+/**
+ * Returns a copy of `theme` (or the default theme) at the given density multiplier (`0.9` → 36 px controls,
+ * `1` → default 40 px controls, `1.1` → 44 px controls). Passing `1` (or a non-positive/NaN value) resets
+ * density to the unscaled default while preserving all other theme tokens and styles.
+ *
+ * ```ts
+ * <ThemeProvider theme={withScaling(animeTheme, 0.9)}>
+ * ```
+ */
+export function withScaling(theme: Theme | undefined, scaling: number): Theme {
+  const base = theme ?? createTheme();
+  const valid = Number.isFinite(scaling) && scaling > 0 && scaling !== 1;
+  const vars = { ...base.vars };
+  if (valid) {
+    vars[v('scaling')] = String(scaling);
+    return { ...base, vars, scaling };
+  }
+  delete vars[v('scaling')];
+  const next: Theme = { ...base, vars };
+  delete next.scaling;
+  return next;
 }

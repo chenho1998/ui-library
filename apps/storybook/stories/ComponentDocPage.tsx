@@ -93,7 +93,7 @@ function TokenSwatch({ token }: { token: ComponentToken }) {
  */
 export function ComponentDocPage() {
   const context = React.useContext(DocsContext);
-  const { scheme, theme: docsTheme } = useDocsGlobals();
+  const { scheme, theme: docsTheme, dir } = useDocsGlobals();
   const [copiedImport, setCopiedImport] = React.useState(false);
   const [copiedSnippet, setCopiedSnippet] = React.useState(false);
   const [copiedToken, setCopiedToken] = React.useState<string | null>(null);
@@ -140,7 +140,7 @@ export function ComponentDocPage() {
 
   return (
     <div className="ui-doc-page">
-      <ThemeProvider colorScheme={scheme as ColorScheme} style={{ background: 'transparent' }}>
+      <ThemeProvider className="sb-unstyled" colorScheme={scheme as ColorScheme} theme={docsTheme} dir={dir} style={{ background: 'transparent' }}>
         {/* MUI-style Component Header */}
         <header
           style={{
@@ -163,14 +163,14 @@ export function ComponentDocPage() {
                 {category}
               </span>
               <span style={{ color: 'var(--ui-color-border-strong)' }}>·</span>
-              <Badge size="sm" tone="neutral" variant="outline">
+              <Badge tone="neutral" variant="outline" style={{ paddingInline: 9 }}>
                 {meta?.packageName ?? '@yourorg/ui'}
               </Badge>
-              {meta?.since === 'v0.3' ? (
-                <Badge size="sm" tone="accent">New in v0.3</Badge>
+              {meta?.since === 'v0.4' ? (
+                <Badge tone="accent" variant="solid" style={{ paddingInline: 9 }}>New in v0.4</Badge>
               ) : null}
               {meta?.aria ? (
-                <Badge size="sm" tone="success" variant="subtle">{meta.aria}</Badge>
+                <Badge tone="success" variant="subtle" style={{ paddingInline: 9 }}>{meta.aria}</Badge>
               ) : null}
             </Stack>
 
@@ -270,11 +270,14 @@ export function ComponentDocPage() {
             >
               <code
                 style={{
+                  flex: 1,
+                  minWidth: 0,
                   fontFamily: 'var(--ui-font-mono)',
                   fontSize: 12.5,
+                  lineHeight: 1.55,
                   color: 'var(--ui-color-text-primary)',
-                  overflowX: 'auto',
-                  whiteSpace: 'nowrap',
+                  whiteSpace: 'normal',
+                  wordBreak: 'break-word',
                 }}
               >
                 {importLine}
@@ -283,6 +286,7 @@ export function ComponentDocPage() {
                 size="sm"
                 variant="ghost"
                 tone="neutral"
+                style={{ flexShrink: 0 }}
                 startIcon={copiedImport ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
                 onClick={copyImport}
               >
@@ -312,7 +316,7 @@ export function ComponentDocPage() {
 
       {/* Keyboard & Accessibility reference table (MUI / Radix pattern) */}
       {meta?.keyboard && meta.keyboard.length > 0 ? (
-        <ThemeProvider colorScheme={scheme as ColorScheme} style={{ background: 'transparent', marginTop: 32 }}>
+        <ThemeProvider className="sb-unstyled" colorScheme={scheme as ColorScheme} theme={docsTheme} dir={dir} style={{ background: 'transparent', marginTop: 32 }}>
           <section aria-labelledby="keyboard-heading">
             <h2 id="keyboard-heading" className="ui-doc-section-heading" style={{ marginBottom: 10 }}>
               Keyboard &amp; accessibility
@@ -352,7 +356,7 @@ export function ComponentDocPage() {
 
       {/* Scoped Design Tokens section (omitted on the full Design Tokens explorer page itself) */}
       {meta && meta.tokens.length > 0 && fullTitle !== 'Foundations/Design tokens' ? (
-        <ThemeProvider colorScheme={scheme as ColorScheme} theme={docsTheme} style={{ background: 'transparent', marginTop: 36 }}>
+        <ThemeProvider className="sb-unstyled" colorScheme={scheme as ColorScheme} theme={docsTheme} dir={dir} style={{ background: 'transparent', marginTop: 36 }}>
           <section aria-labelledby="design-tokens-heading">
             <div
               style={{
@@ -393,12 +397,8 @@ export function ComponentDocPage() {
               {meta.tokens.map((tok, i) => (
                 <div
                   key={tok.name}
+                  className="ui-doc-token-row"
                   style={{
-                    display: 'grid',
-                    gridTemplateColumns: '32px minmax(190px, 240px) 1fr auto',
-                    alignItems: 'center',
-                    gap: 12,
-                    padding: '10px 14px',
                     borderTop: i === 0 ? undefined : '1px solid var(--ui-color-border)',
                   }}
                 >

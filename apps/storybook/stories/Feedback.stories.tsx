@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Alert, Button, Progress, Skeleton, Spinner, Stack, toast } from '@yourorg/ui';
+import { Alert, Button, Meter, Progress, Skeleton, Spinner, Stack, toast } from '@yourorg/ui';
 import { DemoFrame } from './PreviewKit';
 
 const meta = {
@@ -14,11 +14,13 @@ export const Alerts: Story = {
   render: () => (
     <DemoFrame
       title="Inline alerts"
-      description="Contextual section feedback in four semantic tones, with optional actions and dismiss."
-      badge="4 tones"
+      description="Contextual section feedback in four semantic tones and three variants: soft (default), outline and accent."
+      badge="4 tones · 3 variants"
       maxWidth={760}
       code={`<Alert tone="info" title="Scheduled maintenance">Read-only on Sunday 02:00–03:00.</Alert>
-<Alert tone="warning" title="Trial ends in 3 days" actions={<Button size="sm">Upgrade</Button>} onDismiss={() => {}} />`}
+<Alert tone="warning" title="Trial ends in 3 days" actions={<Button size="sm">Upgrade</Button>} onDismiss={() => {}} />
+<Alert tone="success" variant="outline" title="Backup complete" />
+<Alert tone="danger" variant="accent" title="Payment failed" />`}
     >
       <Stack gap={3}>
         <Alert tone="info" title="Scheduled maintenance">The dashboard will be read-only on Sunday 02:00–03:00.</Alert>
@@ -27,6 +29,8 @@ export const Alerts: Story = {
           Upgrade to keep your projects and history.
         </Alert>
         <Alert tone="danger" title="Couldn't save changes">Check your connection and try again.</Alert>
+        <Alert tone="success" variant="outline" title="Backup complete">variant=&quot;outline&quot; draws a tone border on the surface.</Alert>
+        <Alert tone="danger" variant="accent" title="Payment failed">variant=&quot;accent&quot; adds a bar on the starting edge.</Alert>
       </Stack>
     </DemoFrame>
   ),
@@ -83,4 +87,25 @@ export const ProgressAndLoading: Story = {
       </DemoFrame>
     );
   },
+};
+
+export const Meters: Story = {
+  name: 'Meter (Quota & Capacity)',
+  render: () => (
+    <DemoFrame
+      title="Meter capacity & threshold gauges"
+      description="WAI-ARIA role='meter' gauges that automatically shift tone (success → warning → danger) based on low, high and optimum thresholds."
+      badge="v0.4"
+      maxWidth={680}
+      code={`<Meter label="API quota" value={42} low={65} high={88} optimum={25} valueLabel="420k / 1M" />
+<Meter label="Team seats" value={80} low={65} high={88} optimum={25} valueLabel="20 / 25 seats" />
+<Meter label="Disk usage" value={94} low={65} high={88} optimum={25} valueLabel="9.4 / 10 GB" />`}
+    >
+      <Stack gap={4}>
+        <Meter label="API quota (healthy)" value={42} low={65} high={88} optimum={25} valueLabel="420k / 1M" />
+        <Meter label="Team seats (approaching limit)" value={80} low={65} high={88} optimum={25} valueLabel="20 / 25 seats" />
+        <Meter label="Disk usage (critical)" value={94} low={65} high={88} optimum={25} valueLabel="9.4 / 10 GB" />
+      </Stack>
+    </DemoFrame>
+  ),
 };

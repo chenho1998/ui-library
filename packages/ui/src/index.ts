@@ -1,10 +1,11 @@
 // Theme
 export { ThemeProvider, useTheme, useLocale, usePortalContainer, getThemeScript, defaultLocale } from './theme/ThemeProvider';
-export type { ThemeProviderProps, ColorScheme, Locale } from './theme/ThemeProvider';
-export { createTheme, withFont } from './theme/createTheme';
+export type { ThemeProviderProps, ColorScheme, Direction, Locale } from './theme/ThemeProvider';
+export { LOCALES, zhLocale, jaLocale, esLocale, arLocale, type LocaleKey } from './theme/locales';
+export { createTheme, withFont, withScaling } from './theme/createTheme';
 export type { Theme, ThemeOptions, WithFontOptions } from './theme/createTheme';
 export { FONT_STACKS } from './theme/fonts';
-export { animeTheme, pixelTheme, brutalistTheme, sketchTheme, neonTheme } from './theme/themes';
+export { animeTheme, pixelTheme, brutalistTheme, sketchTheme, neonTheme, editorialTheme, terminalTheme } from './theme/themes';
 
 // Layout and type
 export * from './layout';
@@ -38,8 +39,8 @@ export { Stepper, type StepperProps, type StepperStep } from './navigation/Stepp
 export { ContextMenu, Menubar } from './overlays/menus';
 export { CommandPalette, HoverCard, Kbd, ScrollArea, type CommandItem, type CommandPaletteProps, type ScrollAreaProps } from './overlays/more';
 export {
-  SegmentedControl, ToggleGroup, PinInput, FileUpload, Rating,
-  type SegmentedControlProps, type SegmentedControlItem, type ToggleGroupProps, type PinInputProps, type FileUploadProps, type RatingProps,
+  SegmentedControl, ToggleGroup, PinInput, FileUpload, Rating, TagInput,
+  type SegmentedControlProps, type SegmentedControlItem, type ToggleGroupProps, type PinInputProps, type FileUploadProps, type RatingProps, type TagInputProps,
 } from './forms/inputs';
 export { TimePicker, DateRangePicker, type TimePickerProps, type DateRangePickerProps, type DateRange } from './forms/pickers';
 export { Collapsible, type CollapsibleProps } from './data/Collapsible';
@@ -47,6 +48,8 @@ export {
   Timeline, TreeView, Stat, DescriptionList,
   type TimelineItemProps, type TreeNode, type TreeViewProps, type StatProps, type DescriptionListProps, type DescriptionItemProps,
 } from './data/more';
+export { Code, CodeBlock, type CodeProps, type CodeBlockProps } from './data/CodeBlock';
+export { Sparkline, ProgressCircle, BarList, type SparklineProps, type ProgressCircleProps, type BarListProps, type BarListItem, type ChartTone } from './data/Charts';
 export { DataTable, type DataTableProps, type DataTableColumn } from './data/DataTable';
 export { Carousel, type CarouselProps, type CarouselSlideProps } from './data/Carousel';
 export { ColorPicker, type ColorPickerProps } from './forms/ColorPicker';

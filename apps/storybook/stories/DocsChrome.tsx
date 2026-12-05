@@ -42,6 +42,8 @@ export interface DocsGlobalsState {
   scheme: 'light' | 'dark';
   themeId: string;
   font: string;
+  scaling: string;
+  dir: 'ltr' | 'rtl';
   theme: Theme | undefined;
 }
 
@@ -49,6 +51,8 @@ export const DocsGlobalsContext = React.createContext<DocsGlobalsState>({
   scheme: 'light',
   themeId: 'default',
   font: 'theme',
+  scaling: '1',
+  dir: 'ltr',
   theme: undefined,
 });
 
@@ -88,6 +92,8 @@ export function ThemedDocsContainer({ children, context, ...props }: React.Props
   const [scheme, setScheme] = React.useState<'light' | 'dark'>(() => resolveColorScheme(initialGlobals.scheme));
   const [themeId, setThemeId] = React.useState<string>(() => String(initialGlobals.theme ?? 'default'));
   const [font, setFont] = React.useState<string>(() => String(initialGlobals.font ?? 'theme'));
+  const [scaling, setScaling] = React.useState<string>(() => String(initialGlobals.scaling ?? '1'));
+  const [dir, setDir] = React.useState<'ltr' | 'rtl'>(() => (initialGlobals.dir === 'rtl' ? 'rtl' : 'ltr'));
 
   React.useEffect(() => {
     const channel = context.channel;
@@ -97,6 +103,8 @@ export function ThemedDocsContainer({ children, context, ...props }: React.Props
       if ('scheme' in g) setScheme(resolveColorScheme(g.scheme));
       if ('theme' in g) setThemeId(String(g.theme ?? 'default'));
       if ('font' in g) setFont(String(g.font ?? 'theme'));
+      if ('scaling' in g) setScaling(String(g.scaling ?? '1'));
+      if ('dir' in g) setDir(g.dir === 'rtl' ? 'rtl' : 'ltr');
     };
     channel?.on('globalsUpdated', onGlobals);
     channel?.on('setGlobals', onGlobals);
@@ -113,8 +121,8 @@ export function ThemedDocsContainer({ children, context, ...props }: React.Props
   }, [scheme]);
 
   const docsGlobals = React.useMemo<DocsGlobalsState>(
-    () => ({ scheme, themeId, font, theme: resolveStorybookTheme(themeId, font) }),
-    [scheme, themeId, font],
+    () => ({ scheme, themeId, font, scaling, dir, theme: resolveStorybookTheme(themeId, font, scaling) }),
+    [scheme, themeId, font, scaling, dir],
   );
 
   return (
@@ -138,9 +146,9 @@ export function GuideHeader({
   description: string;
   badge?: string;
 }) {
-  const scheme = useDocsScheme();
+  const { scheme, theme, dir } = useDocsGlobals();
   return (
-    <ThemeProvider colorScheme={scheme as ColorScheme} style={{ background: 'transparent' }}>
+    <ThemeProvider className="sb-unstyled" colorScheme={scheme as ColorScheme} theme={theme} dir={dir} style={{ background: 'transparent' }}>
       <header
         style={{
           paddingBottom: 22,
@@ -188,12 +196,12 @@ export function GuideHeader({
 
 /** MUI-style Previous / Next page navigation cards rendered at the footer of Docs & Component pages. */
 export function DocFooterNav({ currentTitle }: { currentTitle: string }) {
-  const scheme = useDocsScheme();
+  const { scheme, theme, dir } = useDocsGlobals();
   const { prev, next } = getAdjacentPages(currentTitle);
   if (!prev && !next) return null;
 
   return (
-    <ThemeProvider colorScheme={scheme as ColorScheme} style={{ background: 'transparent', marginTop: 48 }}>
+    <ThemeProvider className="sb-unstyled" colorScheme={scheme as ColorScheme} theme={theme} dir={dir} style={{ background: 'transparent', marginTop: 48 }}>
       <nav
         aria-label="Page pagination"
         style={{

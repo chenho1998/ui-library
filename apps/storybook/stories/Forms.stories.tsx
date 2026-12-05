@@ -1,8 +1,8 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  Button, Checkbox, Combobox, DatePicker, Grid, NumberField, Radio, RadioGroup, SearchIcon, Select, Slider, Stack,
-  Switch, TextField, Textarea,
+  Button, Checkbox, Combobox, DatePicker, Fieldset, Grid, NumberField, PasswordField, Radio, RadioGroup, SearchIcon,
+  Select, Slider, Stack, Switch, TextField, Textarea, type ComboboxOption,
 } from '@yourorg/ui';
 import { DemoFrame } from './PreviewKit';
 
@@ -83,18 +83,31 @@ export const ComboboxMultiple: Story = {
   render: function Render() {
     const [picked, setPicked] = React.useState<string[]>(['kuala-lumpur', 'singapore']);
     return (
-      <div style={{ maxWidth: 420 }}>
-        <Combobox
-          multiple
-          label="Cities to visit"
-          hint="Pick as many as you like. Backspace removes the last one."
-          options={cities}
-          value={picked}
-          onValueChange={setPicked}
-          placeholder="Type to search"
-          name="cities"
-        />
-      </div>
+      <DemoFrame
+        title="Multi-select Combobox"
+        description="Searchable multi-value token selector with removable chips and Backspace pop."
+        maxWidth={560}
+        code={`<Combobox
+  multiple
+  label="Cities to visit"
+  options={cities}
+  value={picked}
+  onValueChange={setPicked}
+/>`}
+      >
+        <div style={{ maxWidth: 440 }}>
+          <Combobox
+            multiple
+            label="Cities to visit"
+            hint="Pick as many as you like. Backspace removes the last one."
+            options={cities}
+            value={picked}
+            onValueChange={setPicked}
+            placeholder="Type to search"
+            name="cities"
+          />
+        </div>
+      </DemoFrame>
     );
   },
 };
@@ -135,12 +148,19 @@ export const ComboboxAsync: Story = {
     const single = useCitySearch();
     const several = useCitySearch();
     return (
-      <div style={{ maxWidth: 420 }}>
-        <Stack gap={6}>
-          <Combobox label="City (server search)" placeholder="Type to search" {...single} />
-          <Combobox multiple label="Cities (server search)" placeholder="Type to search" {...several} />
-        </Stack>
-      </div>
+      <DemoFrame
+        title="Server-searched async Combobox"
+        description="Debounced remote search with loading spinner and out-of-order response protection."
+        maxWidth={560}
+        code={`<Combobox label="City (server search)" filter={false} loading={loading} options={options} onInputChange={load} />`}
+      >
+        <div style={{ maxWidth: 440 }}>
+          <Stack gap={5}>
+            <Combobox label="City (server search)" placeholder="Type to search" {...single} />
+            <Combobox multiple label="Cities (server search)" placeholder="Type to search" {...several} />
+          </Stack>
+        </div>
+      </DemoFrame>
     );
   },
 };
@@ -216,6 +236,61 @@ export const SignUpForm: Story = {
             <Button type="submit" fullWidth>Create account</Button>
           </Stack>
         </form>
+      </DemoFrame>
+    );
+  },
+};
+
+export const PasswordFieldAndFieldset: Story = {
+  name: 'PasswordField, Fieldset & Creatable Combobox',
+  render: function Render() {
+    const [roles, setRoles] = React.useState<ComboboxOption[]>([
+      { value: 'design', label: 'Design Engineering' },
+      { value: 'platform', label: 'Platform' },
+      { value: 'security', label: 'Security' },
+    ]);
+    const [selectedRole, setSelectedRole] = React.useState<string | null>('design');
+    return (
+      <DemoFrame
+        title="PasswordField, Fieldset & creatable Combobox"
+        description="Show/hide password toggle with 4-step strength scoring, semantic Fieldset grouping, and Combobox clear + inline option creation."
+        badge="v0.4"
+        maxWidth={680}
+        code={`<Fieldset legend="Security credentials" variant="card">
+  <PasswordField label="New password" defaultValue="DesignSys#2026" showStrength />
+  <Combobox
+    label="Department"
+    options={roles}
+    clearable
+    onCreateOption={(q) => ({ value: q.toLowerCase(), label: q })}
+  />
+</Fieldset>`}
+      >
+        <Fieldset
+          legend="Security & department"
+          description="Type a custom department in Combobox to create a new option on the fly."
+          variant="card"
+        >
+          <PasswordField
+            label="New password"
+            defaultValue="DesignSys#2026"
+            showStrength
+            hint="Use 12+ characters with mixed case, numbers and symbols."
+          />
+          <Combobox
+            label="Department"
+            options={roles}
+            value={selectedRole}
+            onValueChange={setSelectedRole}
+            clearable
+            placeholder="Search or create department…"
+            onCreateOption={(q) => {
+              const created = { value: q.toLowerCase().replace(/\s+/g, '-'), label: q };
+              setRoles((prev) => [...prev, created]);
+              return created;
+            }}
+          />
+        </Fieldset>
       </DemoFrame>
     );
   },

@@ -49,7 +49,7 @@
     box-shadow: inset 0 -1px 0 var(--sb-bar-border) !important;
   }
 
-  /* Hide noisy built-in developer debug icons & remaining dropdown buttons */
+  /* Hide noisy built-in developer debug icons, broken Open-in-Editor button & remaining dropdown buttons */
   .sb-bar button[aria-label='Reload story'],
   .sb-bar button[aria-label='Grid visibility'],
   .sb-bar button[aria-label='Preview background'],
@@ -57,7 +57,9 @@
   .sb-bar button[aria-label='Outline tool'],
   .sb-bar button[aria-label='Vision filter'],
   .sb-bar button[aria-label='Change zoom level'],
-  .sb-bar button[aria-label='Viewport size'] {
+  .sb-bar button[aria-label='Viewport size'],
+  .sb-bar button[aria-label*='editor' i],
+  .sb-bar button[title*='editor' i] {
     display: none !important;
   }
 
@@ -180,27 +182,88 @@
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
   }
 
-  .ui-tb-font-btn {
+  .ui-tb-density-btn {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    height: 28px;
-    padding: 0 9px;
-    border: 1px solid var(--sb-seg-border);
-    border-radius: 8px;
+    justify-content: center;
+    height: 24px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--sb-seg-fg);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .ui-tb-density-btn:hover:not(.is-active) {
+    color: var(--sb-seg-active-fg);
+  }
+
+  .ui-tb-density-btn.is-active {
+    background: var(--sb-seg-active-bg);
+    color: var(--sb-seg-active-fg);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .ui-tb-fonts {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 9px;
     background: var(--sb-seg-bg);
+    border: 1px solid var(--sb-seg-border);
+    flex-shrink: 0;
+  }
+
+  .ui-tb-aa-chip {
+    padding: 0 5px 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sb-accent);
+    user-select: none;
+    letter-spacing: -0.01em;
+  }
+
+  .ui-tb-font-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
     color: var(--sb-seg-fg);
     font: inherit;
     font-size: 11.5px;
     font-weight: 500;
     white-space: nowrap;
-    flex-shrink: 0;
     cursor: pointer;
-    transition: all 130ms ease;
+    transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .ui-tb-font-pill:hover:not(.is-active) {
+    color: var(--sb-seg-active-fg);
+    background: var(--sb-hover-bg);
+  }
+
+  .ui-tb-font-pill.is-active {
+    background: var(--sb-seg-active-bg);
+    color: var(--sb-seg-active-fg);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   }
 
   /* Compact laptop / tablet layout: show crisp colour dots for inactive themes + full label on active theme so nothing ever clips */
-  @media (max-width: 1240px) {
+  @media (max-width: 1620px) {
     .ui-tb-root {
       gap: 6px;
     }
@@ -216,32 +279,29 @@
     }
   }
 
-  @media (max-width: 820px) {
-    .ui-tb-font-btn span:last-child,
+  /* At <=1480px, collapse inactive Direction pill until hovered/focused; at <=1320px collapse inactive Font pills */
+  @media (max-width: 1480px) {
+    .ui-tb-segment[aria-label='Direction']:not(:hover):not(:focus-within) .ui-tb-density-btn:not(.is-active) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1320px) {
+    .ui-tb-fonts:not(:hover):not(:focus-within) .ui-tb-font-pill:not(.is-active) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 960px) {
     .ui-tb-seg-btn span {
       display: none;
     }
     .ui-tb-seg-btn {
       padding: 0 7px;
     }
-  }
-
-  .ui-tb-font-btn:hover {
-    color: var(--sb-seg-active-fg);
-    border-color: var(--sb-accent);
-  }
-
-  .ui-tb-font-btn.is-active {
-    background: var(--sb-accent-soft);
-    border-color: var(--sb-accent);
-    color: var(--sb-accent-fg);
-    font-weight: 600;
-  }
-
-  .ui-tb-aa {
-    font-weight: 700;
-    font-size: 11px;
-    opacity: 0.85;
+    .ui-tb-segment[aria-label='Density']:not(:hover):not(:focus-within) .ui-tb-density-btn:not(.is-active) {
+      display: none;
+    }
   }
 
   /* Uniform crisp square icon buttons for right-side utilities & sidebar Settings */
@@ -276,6 +336,21 @@
   }
 
   /* ===== Clean MUI-style left sidebar (synced to Light/Dark) ===== */
+  /* Hide Storybook's dev-authoring overlays (••• context menu, + create story, expand-all) that collide with labels & v0.4 badges on hover */
+  #storybook-explorer-tree .sidebar-item button[data-testid='context-menu'],
+  #storybook-explorer-tree .sidebar-item button[aria-label='Open context menu'],
+  #storybook-explorer-tree .sidebar-item button[aria-label*='Create' i],
+  #storybook-explorer-tree .sidebar-item button[aria-label*='Add' i],
+  #storybook-explorer-tree .sidebar-item > a + button,
+  #storybook-explorer-tree .sidebar-item > a ~ button,
+  #storybook-explorer-tree .sidebar-item > a ~ div,
+  #storybook-explorer-tree .sidebar-item > a ~ a:not(:focus-visible),
+  #storybook-explorer-tree .sidebar-subheading .sidebar-subheading-action,
+  .sidebar-container button[aria-label*='Create' i],
+  .sidebar-container a[href*='create-new-story'] {
+    display: none !important;
+  }
+
   #storybook-explorer-tree .sidebar-subheading {
     margin-top: 18px;
     margin-bottom: 4px;
@@ -294,16 +369,44 @@
     border-top: 0;
   }
 
+  #storybook-explorer-tree .sidebar-subheading button[data-action='collapse-root'] {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
+    transition: color 120ms ease;
+  }
+
+  #storybook-explorer-tree .sidebar-subheading button[data-action='collapse-root']:hover {
+    color: #111827 !important;
+  }
+
   #storybook-explorer-tree .sidebar-item {
     position: relative;
-    margin: 1px 8px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    border-radius: 8px;
+    margin: 1px 8px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    border-radius: 8px !important;
     font-size: 13px;
     font-weight: 500;
-    color: #363c46;
+    color: #363c46 !important;
+    background: transparent !important;
+    box-shadow: none !important;
     transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  #storybook-explorer-tree .sidebar-item > a,
+  #storybook-explorer-tree .sidebar-item > button:first-child {
+    padding-right: 10px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
+    border-radius: 6px !important;
+  }
+
+  #storybook-explorer-tree .sidebar-item > a:focus-visible,
+  #storybook-explorer-tree .sidebar-item > button:first-child:focus-visible {
+    outline: 2px solid var(--sb-accent) !important;
+    outline-offset: -2px !important;
   }
 
   #storybook-explorer-tree .sidebar-item svg {
@@ -312,17 +415,18 @@
     transition: color 120ms ease, opacity 120ms ease;
   }
 
-  #storybook-explorer-tree .sidebar-item:hover {
-    background: #edf1f7;
-    color: #111827;
+  #storybook-explorer-tree .sidebar-item:hover:not([data-selected='true']) {
+    background: #edf1f7 !important;
+    color: #111827 !important;
   }
 
-  #storybook-explorer-tree .sidebar-item:hover svg {
+  #storybook-explorer-tree .sidebar-item:hover:not([data-selected='true']) svg {
     color: #4b5563 !important;
     opacity: 1;
   }
 
-  #storybook-explorer-tree .sidebar-item[data-selected='true'] {
+  #storybook-explorer-tree .sidebar-item[data-selected='true'],
+  #storybook-explorer-tree .sidebar-item[data-selected='true']:hover {
     background: #e8f0ff !important;
     color: #1c47d1 !important;
     font-weight: 600;
@@ -344,17 +448,13 @@
     opacity: 1;
   }
 
-  #storybook-explorer-tree .sidebar-item[data-selected='true'] button {
-    background: transparent !important;
-    color: #1c47d1 !important;
-  }
-
   .ui-sb-label {
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     min-width: 0;
+    flex: 1;
     width: 100%;
   }
 
@@ -376,6 +476,18 @@
     line-height: 16px;
     flex-shrink: 0;
     white-space: nowrap;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  #storybook-explorer-tree .sidebar-item:hover:not([data-selected='true']) .ui-sb-badge {
+    background: #dbe7ff;
+    border-color: #b4ccff;
+  }
+
+  #storybook-explorer-tree .sidebar-item[data-selected='true'] .ui-sb-badge {
+    background: #d6e4ff;
+    border-color: #acc6ff;
+    color: #183ec2;
   }
 
   /* Synced obsidian Dark Mode for left sidebar & shell */
@@ -383,32 +495,45 @@
     color: #64748b;
     border-top-color: #1b2232;
   }
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-subheading button[data-action='collapse-root']:hover {
+    color: #f1f5f9 !important;
+  }
   html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item {
-    color: #cbd5e1;
+    color: #cbd5e1 !important;
   }
   html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item svg {
     color: #64748b !important;
   }
-  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item:hover {
-    background: #151b28;
-    color: #f8fafc;
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item:hover:not([data-selected='true']) {
+    background: #171e2e !important;
+    color: #f8fafc !important;
   }
-  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item:hover svg {
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item:hover:not([data-selected='true']) svg {
     color: #94a3b8 !important;
   }
-  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true'] {
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true'],
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true']:hover {
     background: #162447 !important;
     color: #a6c2fe !important;
   }
   html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true']::before {
     background: #4c7dfe;
   }
-  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true'] :is(svg, button) {
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true'] svg {
     color: #769fff !important;
   }
   html[data-ui-manager-scheme='dark'] .ui-sb-badge {
     background: #162447;
     color: #a6c2fe;
     border-color: #273e78;
+  }
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item:hover:not([data-selected='true']) .ui-sb-badge {
+    background: #1d2f5c;
+    border-color: #335096;
+  }
+  html[data-ui-manager-scheme='dark'] #storybook-explorer-tree .sidebar-item[data-selected='true'] .ui-sb-badge {
+    background: #1f3466;
+    border-color: #3b5cb0;
+    color: #c3d7ff;
   }
 </style>

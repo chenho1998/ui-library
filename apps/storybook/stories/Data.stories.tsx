@@ -1,7 +1,8 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  Accordion, Avatar, Badge, Button, Card, EmptyState, Grid, PlusIcon, Stack, Table, Tag, Text, type TableSort,
+  Accordion, Avatar, AvatarGroup, Badge, Blockquote, Button, Card, EmptyState, Grid, PlusIcon, Stack, Table, Tag, Text,
+  type TableSort,
 } from '@yourorg/ui';
 import { DemoFrame } from './PreviewKit';
 
@@ -92,11 +93,11 @@ export const Cards: Story = {
           </Card.Header>
           <Stack direction="row" gap={1} wrap><Tag>Design</Tag><Tag tone="accent">Q4</Tag></Stack>
           <Card.Footer>
-            <Stack direction="row" gap={1}>
-              <Avatar name="Aisha Rahman" size="sm" />
-              <Avatar name="Wei Ling Tan" size="sm" />
-              <Avatar name="Ravi Kumar" size="sm" />
-            </Stack>
+            <AvatarGroup aria-label="Assignees" size="sm">
+              <Avatar name="Aisha Rahman" />
+              <Avatar name="Wei Ling Tan" />
+              <Avatar name="Ravi Kumar" />
+            </AvatarGroup>
             <Badge tone="warning" style={{ marginInlineStart: 'auto' }}>At risk</Badge>
           </Card.Footer>
         </Card>
@@ -122,7 +123,7 @@ export const BadgesTagsAvatars: Story = {
     return (
       <DemoFrame
         title="Badges, tags & avatars"
-        description="Subtle, solid and outline badges, removable tags, and deterministic monogram avatars."
+        description="Subtle, solid and outline badges, removable tags, monogram avatars coloured from each name, and AvatarGroup."
         maxWidth={780}
       >
         <Stack gap={5}>
@@ -136,13 +137,20 @@ export const BadgesTagsAvatars: Story = {
           <Stack direction="row" gap={2} wrap>
             {tags.map((t) => <Tag key={t} onRemove={() => setTags(tags.filter((x) => x !== t))}>{t}</Tag>)}
           </Stack>
-          <Stack direction="row" gap={3} align="center">
-            <Avatar name="Aisha Rahman" size="xs" />
-            <Avatar name="Aisha Rahman" size="sm" />
-            <Avatar name="Aisha Rahman" />
-            <Avatar name="Aisha Rahman" size="lg" />
-            <Avatar name="Acme" shape="square" />
+          <Stack direction="row" gap={3} align="center" wrap>
+            <Avatar name="Aisha Rahman" size="xs" status="online" />
+            <Avatar name="Daniel Lim" size="sm" status="busy" />
+            <Avatar name="Wei Ling Tan" status="away" />
+            <Avatar name="Marcus Wong" size="lg" status="online" />
+            <Avatar name="Acme" shape="square" status="offline" />
+            <Avatar name="Priya Nair" tone="accent" />
+            <Avatar name="Ravi Kumar" tone="neutral" />
           </Stack>
+          <AvatarGroup aria-label="Project members" max={4}>
+            {['Aisha Rahman', 'Daniel Lim', 'Wei Ling Tan', 'Marcus Wong', 'Priya Nair', 'Ravi Kumar'].map((name) => (
+              <Avatar key={name} name={name} />
+            ))}
+          </AvatarGroup>
         </Stack>
       </DemoFrame>
     );
@@ -162,6 +170,30 @@ export const AccordionExample: Story = {
         <Accordion.Item value="b" title="Do you offer refunds?">Within 14 days of purchase, no questions asked.</Accordion.Item>
         <Accordion.Item value="c" title="Is my data encrypted?">Yes, at rest and in transit.</Accordion.Item>
       </Accordion>
+    </DemoFrame>
+  ),
+};
+
+export const BlockquoteExample: Story = {
+  name: 'Blockquote',
+  render: () => (
+    <DemoFrame
+      title="Blockquote"
+      description="Editorial pull-quotes with semantic <figure>, <blockquote>, optional attribution and tone bars."
+      badge="v0.4"
+      maxWidth={720}
+      code={`<Blockquote author="Dieter Rams, Ten Principles for Good Design">
+  Good design is as little design as possible — less, but better.
+</Blockquote>`}
+    >
+      <Stack gap={4}>
+        <Blockquote author="Dieter Rams, Ten Principles for Good Design">
+          Good design is as little design as possible — less, but better.
+        </Blockquote>
+        <Blockquote tone="success" author="WCAG 2.2 AA Verification">
+          Every semantic text and input-border pair is contrast-checked automatically during tokens build.
+        </Blockquote>
+      </Stack>
     </DemoFrame>
   ),
 };

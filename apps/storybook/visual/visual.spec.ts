@@ -4,7 +4,7 @@ interface VisualCase {
   name: string;
   id: string;
   scheme?: 'light' | 'dark';
-  theme?: 'default' | 'anime' | 'pixel' | 'brutalist' | 'sketch' | 'neon';
+  theme?: 'default' | 'editorial' | 'terminal' | 'anime' | 'pixel' | 'brutalist' | 'sketch' | 'neon';
 }
 
 const cases: VisualCase[] = [

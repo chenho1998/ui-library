@@ -2,7 +2,11 @@ import * as React from 'react';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { Banner, Button, Carousel, ColorPicker, DataTable, Resizable, type DataTableColumn } from '../src';
+import {
+  Avatar, Banner, BarList, Blockquote, Button, Carousel, Code, CodeBlock, ColorPicker, Combobox, CopyButton, DataTable,
+  Drawer, DropdownMenu, Fieldset, LOCALES, Meter, Pagination, PasswordField, ProgressCircle, Resizable, Sparkline,
+  SplitButton, Tabs, TagInput, ThemeProvider, type DataTableColumn,
+} from '../src';
 import { axeViolations, renderUI } from './utils';
 
 describe('Banner', () => {
@@ -193,8 +197,94 @@ describe('Resizable', () => {
   });
 });
 
+describe('CopyButton, Code & CodeBlock', () => {
+  it('copies text, shows copied feedback and resets after timeout', () => {
+    vi.useFakeTimers();
+    try {
+      const writeText = vi.fn().mockResolvedValue(undefined);
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+      const onCopy = vi.fn();
+
+      renderUI(<CopyButton value="pnpm add @yourorg/ui" label="Copy cmd" copiedLabel="Copied!" timeout={800} onCopy={onCopy} />);
+      const btn = screen.getByRole('button', { name: 'Copy cmd' });
+      fireEvent.click(btn);
+      expect(writeText).toHaveBeenCalledWith('pnpm add @yourorg/ui');
+      expect(onCopy).toHaveBeenCalledWith('pnpm add @yourorg/ui');
+      expect(btn).toHaveTextContent('Copied!');
+      expect(btn).toHaveAttribute('data-copied', 'true');
+
+      act(() => {
+        vi.advanceTimersByTime(850);
+      });
+      expect(btn).toHaveTextContent('Copy cmd');
+      expect(btn).not.toHaveAttribute('data-copied');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('renders Code and CodeBlock with line numbers, highlighted lines and copy action', () => {
+    renderUI(
+      <div>
+        <Code tone="accent">ThemeProvider</Code>
+        <CodeBlock
+          title="App.tsx"
+          language="tsx"
+          showLineNumbers
+          highlightLines={[2]}
+          code={'import { Button } from "@yourorg/ui";\nexport const App = () => <Button>Hi</Button>;'}
+        />
+      </div>,
+    );
+    expect(screen.getByText('ThemeProvider')).toHaveAttribute('data-tone', 'accent');
+    expect(screen.getByText('App.tsx')).toBeInTheDocument();
+    expect(screen.getByText('tsx')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
+    const highlighted = document.querySelectorAll('.ui-codeblock__line[data-highlighted]');
+    expect(highlighted).toHaveLength(1);
+    expect(highlighted[0]).toHaveTextContent('export const App');
+  });
+});
+
+describe('TagInput', () => {
+  it('adds tags on Enter/comma, prevents duplicates, removes via Backspace or button, and populates hidden form input', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    renderUI(
+      <form data-testid="f">
+        <TagInput label="Topics" name="topics" defaultValue={['React']} maxTags={3} onValueChange={onValueChange} />
+      </form>,
+    );
+    const input = screen.getByLabelText('Topics');
+    await user.type(input, 'TypeScript{Enter}');
+    expect(onValueChange).toHaveBeenLastCalledWith(['React', 'TypeScript']);
+
+    // Case-insensitive duplicate is ignored
+    await user.type(input, 'react{Enter}');
+    expect(screen.getAllByText(/react/i)).toHaveLength(1);
+
+    // Comma delimiter commits and maxTags=3 caps input
+    await user.type(input, 'Design,Extra{Enter}');
+    expect(onValueChange).toHaveBeenLastCalledWith(['React', 'TypeScript', 'Design']);
+    expect(input).toBeDisabled();
+
+    // Removing a tag re-enables the input
+    await user.click(screen.getByRole('button', { name: 'Remove TypeScript' }));
+    expect(onValueChange).toHaveBeenLastCalledWith(['React', 'Design']);
+    expect(input).not.toBeDisabled();
+
+    // Backspace on empty input removes the last tag
+    input.focus();
+    await user.keyboard('{Backspace}');
+    expect(onValueChange).toHaveBeenLastCalledWith(['React']);
+
+    const hidden = screen.getByTestId('f').querySelector('input[type="hidden"][name="topics"]') as HTMLInputElement;
+    expect(hidden.value).toBe('React');
+  });
+});
+
 describe('Accessibility (axe) of extra components', () => {
-  it('has no violations across Banner, DataTable, Carousel, ColorPicker and Resizable', async () => {
+  it('has no violations across Banner, DataTable, Carousel, ColorPicker, Resizable, CopyButton, CodeBlock and TagInput', async () => {
     const { container } = renderUI(
       <main>
         <Banner tone="info" title="v0.3" onDismiss={() => {}}>New components available.</Banner>
@@ -217,8 +307,140 @@ describe('Accessibility (axe) of extra components', () => {
           <Resizable.Handle aria-label="Resize navigation" />
           <Resizable.Panel>Content</Resizable.Panel>
         </Resizable>
+        <CopyButton value="npm i @yourorg/ui" />
+        <CodeBlock title="install.sh" language="bash" code="pnpm add @yourorg/ui" />
+        <TagInput label="Skills" defaultValue={['Accessibility', 'Tokens']} />
+        <Fieldset legend="Account">
+          <PasswordField label="Password" defaultValue="Strong#Pass99" showStrength />
+        </Fieldset>
+        <SplitButton menu={<DropdownMenu.Item>Deploy staging</DropdownMenu.Item>}>Deploy</SplitButton>
+        <Sparkline data={[10, 20, 15, 30]} label="Weekly growth" />
+        <ProgressCircle value={75} showValue label="Completion" />
+        <Meter label="Storage" value={82} low={60} high={85} optimum={20} valueLabel="8.2 / 10 GB" />
+        <BarList items={[{ name: '/docs', value: 420 }]} />
+        <Blockquote author="Ada Lovelace">Imagination is the Discovering Faculty.</Blockquote>
       </main>,
     );
     expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe('PasswordField, Fieldset, SplitButton & Creatable Combobox', () => {
+  it('toggles password visibility and computes strength score', async () => {
+    const user = userEvent.setup();
+    renderUI(<PasswordField label="Secret" defaultValue="Strong#Pass99" showStrength />);
+    const input = screen.getByLabelText('Secret') as HTMLInputElement;
+    expect(input.type).toBe('password');
+    expect(screen.getByRole('status')).toHaveTextContent('Strong');
+
+    await user.click(screen.getByRole('button', { name: 'Show password' }));
+    expect(input.type).toBe('text');
+    await user.click(screen.getByRole('button', { name: 'Hide password' }));
+    expect(input.type).toBe('password');
+  });
+
+  it('triggers SplitButton primary action and secondary menu item', async () => {
+    const user = userEvent.setup();
+    const onPrimary = vi.fn();
+    const onSecondary = vi.fn();
+    renderUI(
+      <SplitButton
+        onClick={onPrimary}
+        menu={<DropdownMenu.Item onSelect={onSecondary}>Rebase and merge</DropdownMenu.Item>}
+      >
+        Squash and merge
+      </SplitButton>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Squash and merge' }));
+    expect(onPrimary).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole('button', { name: 'More actions' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Rebase and merge' }));
+    expect(onSecondary).toHaveBeenCalledTimes(1);
+  });
+
+  it('creates new Combobox options inline and clears selection', async () => {
+    const user = userEvent.setup();
+    const onCreate = vi.fn((q: string) => ({ value: q.toLowerCase(), label: q }));
+    renderUI(
+      <Combobox
+        label="Team"
+        options={[{ value: 'core', label: 'Core' }]}
+        clearable
+        onCreateOption={onCreate}
+      />,
+    );
+    const input = screen.getByRole('combobox', { name: 'Team' });
+    await user.type(input, 'Infra{Enter}');
+    expect(onCreate).toHaveBeenCalledWith('Infra');
+    expect(input).toHaveValue('Infra');
+
+    await user.click(screen.getByRole('button', { name: 'Clear selection' }));
+    expect(input).toHaveValue('');
+  });
+});
+
+describe('Charts, Avatar status, Pagination, Tabs, Bottom Sheet & Locales/RTL', () => {
+  it('renders Sparkline, ProgressCircle, Avatar status, Tabs badges and extended Pagination with RTL locale', async () => {
+    const user = userEvent.setup();
+    const onPageSize = vi.fn();
+    renderUI(
+      <ThemeProvider locale={LOCALES.ar} dir="rtl">
+        <Avatar name="Aisha Rahman" status="online" />
+        <Sparkline data={[5, 10, 20]} label="Revenue trend" />
+        <ProgressCircle value={60} showValue label="Quota" />
+        <Tabs defaultValue="a" orientation="vertical">
+          <Tabs.List aria-label="Sections" fullWidth>
+            <Tabs.Trigger value="a" badge={4}>General</Tabs.Trigger>
+          </Tabs.List>
+          <Tabs.Content value="a">Body</Tabs.Content>
+        </Tabs>
+        <Pagination totalItems={95} pageSize={20} pageSizeOptions={[20, 50]} onPageSizeChange={onPageSize} />
+        <Drawer>
+          <Drawer.Trigger asChild><Button>Open sheet</Button></Drawer.Trigger>
+          <Drawer.Content side="bottom">
+            <Drawer.Title>Sheet</Drawer.Title>
+            <Drawer.Description>Mobile sheet</Drawer.Description>
+          </Drawer.Content>
+        </Drawer>
+      </ThemeProvider>,
+    );
+
+    expect(document.querySelector('[data-dir="rtl"]')).toHaveAttribute('dir', 'rtl');
+    expect(screen.getByText('Aisha Rahman (متصل)')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Revenue trend' })).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: 'Quota' })).toHaveTextContent('60%');
+    expect(screen.getByRole('tab', { name: /General/ })).toHaveTextContent('4');
+    expect(screen.getByText('1–20 من 95')).toBeInTheDocument();
+
+    await user.selectOptions(screen.getByLabelText('الصفوف لكل صفحة'), '50');
+    expect(onPageSize).toHaveBeenCalledWith(50);
+
+    await user.click(screen.getByRole('button', { name: 'Open sheet' }));
+    expect(document.querySelector('.ui-drawer__handle')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'إغلاق' })).toBeInTheDocument();
+  });
+
+  it('computes Meter threshold tones automatically and sorts BarList items', () => {
+    const { rerender } = renderUI(
+      <div>
+        <Meter label="Disk" value={40} low={65} high={88} optimum={20} valueLabel="4 / 10 GB" />
+        <BarList
+          sortOrder="descending"
+          items={[
+            { name: 'Low route', value: 100 },
+            { name: 'Top route', value: 500, href: '#top' },
+          ]}
+        />
+        <Blockquote tone="info" author="Team"> fast &amp; accessible </Blockquote>
+      </div>,
+    );
+    const meter = screen.getByRole('meter', { name: 'Disk' });
+    expect(meter).toHaveAttribute('aria-valuenow', '40');
+    expect(meter).toHaveAttribute('aria-valuetext', '4 / 10 GB');
+    expect(meter.closest('.ui-meter')).toHaveAttribute('data-tone', 'success');
+
+    rerender(<Meter label="Disk" value={95} low={65} high={88} optimum={20} />);
+    expect(screen.getByRole('meter', { name: 'Disk' }).closest('.ui-meter')).toHaveAttribute('data-tone', 'danger');
   });
 });

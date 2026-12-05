@@ -3,10 +3,19 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { contrast, semanticRefs, tokens } from '@yourorg/tokens';
 import {
-  Button, FONT_STACKS, ThemeProvider, animeTheme, brutalistTheme, createTheme, neonTheme, pixelTheme, sketchTheme, withFont, type Theme,
+  Button, FONT_STACKS, ThemeProvider, animeTheme, brutalistTheme, createTheme, editorialTheme, neonTheme, pixelTheme, sketchTheme,
+  terminalTheme, withFont, type Theme,
 } from '../src';
 
-const THEMES = { anime: animeTheme, pixel: pixelTheme, brutalist: brutalistTheme, sketch: sketchTheme, neon: neonTheme };
+const THEMES = {
+  editorial: editorialTheme,
+  terminal: terminalTheme,
+  anime: animeTheme,
+  pixel: pixelTheme,
+  brutalist: brutalistTheme,
+  sketch: sketchTheme,
+  neon: neonTheme,
+};
 
 const rootOf = (container: HTMLElement) => container.querySelector('.ui-theme')!;
 
@@ -17,6 +26,7 @@ const PAIRS: Array<[string, string, number]> = [
   ['accent-text', 'bg', 4.5], ['danger-text', 'danger-subtle', 4.5], ['success-text', 'success-subtle', 4.5],
   ['warning-text', 'warning-subtle', 4.5], ['info-text', 'info-subtle', 4.5], ['border-strong', 'bg', 3],
   ['focus-ring', 'bg', 3], ['danger', 'bg', 3], ['text-on-accent', 'danger', 4.5],
+  ['border-input', 'bg', 3], ['border-input', 'surface', 3],
 ];
 
 /** The semantic colours a theme ends up with: defaults, its brand palette, then its own overrides. */
@@ -89,6 +99,12 @@ describe('withFont', () => {
   });
 
   it('names the same families the Fontsource packages register', () => {
+    expect(FONT_STACKS.roboto).toMatch(/^Roboto,/);
+    expect(FONT_STACKS.plusJakartaSans).toMatch(/^'Plus Jakarta Sans',/);
+    expect(FONT_STACKS.dmSans).toMatch(/^'DM Sans',/);
+    expect(FONT_STACKS.ibmPlexSans).toMatch(/^'IBM Plex Sans',/);
+    expect(FONT_STACKS.lora).toMatch(/^Lora,/);
+    expect(FONT_STACKS.jetbrainsMono).toMatch(/^'JetBrains Mono',/);
     expect(FONT_STACKS.openDyslexic).toMatch(/^OpenDyslexic,/);
     expect(FONT_STACKS.mPlusRounded).toMatch(/^'M PLUS Rounded 1c',/);
     expect(FONT_STACKS.mochiyPopOne).toMatch(/^'Mochiy Pop One',/);

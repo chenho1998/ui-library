@@ -3,6 +3,7 @@ import * as ToggleGroupPrimitive from '@radix-ui/react-toggle-group';
 import { cx, mergeRefs, useControllableState, type Size } from '../utils';
 import { useLocaleOverrides } from '../theme/ThemeProvider';
 import { FileIcon, StarIcon, UploadIcon, XIcon } from '../icons';
+import { Tag } from '../data';
 import { Field, type FieldProps } from './Field';
 
 /* ---------- SegmentedControl ---------- */
@@ -388,5 +389,144 @@ export const Rating = /* @__PURE__ */ React.forwardRef<HTMLElement, RatingProps>
         ))}
       </span>
     </fieldset>
+  );
+});
+
+/* ---------- TagInput ---------- */
+export interface TagInputProps extends Pick<FieldProps, 'label' | 'hideLabel' | 'hint' | 'error'> {
+  value?: string[];
+  defaultValue?: string[];
+  onValueChange?: (tags: string[]) => void;
+  placeholder?: string;
+  /** Maximum number of tags allowed. */
+  maxTags?: number;
+  /** Keys that commit the current draft tag. Default `['Enter', ',']`. */
+  delimiters?: string[];
+  /** Commit pending text when the input loses focus. Default `true`. */
+  addOnBlur?: boolean;
+  /** Allow duplicate tags. Default `false` (case-insensitive). */
+  allowDuplicates?: boolean;
+  size?: Size;
+  required?: boolean;
+  disabled?: boolean;
+  /** Submits comma-joined tags in native `<form>` / `FormData`. */
+  name?: string;
+  id?: string;
+  className?: string;
+  fieldClassName?: string;
+}
+
+/** Multi-value keyword or email chip field: Enter or comma adds a tag, Backspace removes the last one, and pasting splits delimited lists. */
+export const TagInput = /* @__PURE__ */ React.forwardRef<HTMLInputElement, TagInputProps>(function TagInput(
+  {
+    label,
+    hideLabel,
+    hint,
+    error,
+    value,
+    defaultValue = [],
+    onValueChange,
+    placeholder,
+    maxTags,
+    delimiters = ['Enter', ','],
+    addOnBlur = true,
+    allowDuplicates = false,
+    size = 'md',
+    required,
+    disabled,
+    name,
+    id,
+    className,
+    fieldClassName,
+  },
+  ref,
+) {
+  const [tags, setTags] = useControllableState(value, defaultValue, onValueChange);
+  const [draft, setDraft] = React.useState('');
+  const inputRef = React.useRef<HTMLInputElement | null>(null);
+  const atMax = maxTags !== undefined && tags.length >= maxTags;
+
+  const addMany = (rawItems: string[]) => {
+    const next = [...tags];
+    for (const raw of rawItems) {
+      const clean = raw.trim();
+      if (!clean) continue;
+      if (maxTags !== undefined && next.length >= maxTags) break;
+      const exists = !allowDuplicates && next.some((t) => t.toLowerCase() === clean.toLowerCase());
+      if (!exists) next.push(clean);
+    }
+    if (next.length !== tags.length) setTags(next);
+  };
+
+  const removeAt = (idx: number) => {
+    if (disabled) return;
+    setTags(tags.filter((_, i) => i !== idx));
+    inputRef.current?.focus();
+  };
+
+  return (
+    <Field label={label} hideLabel={hideLabel} hint={hint} error={error} required={required} disabled={disabled} id={id} className={fieldClassName}>
+      {(ctx) => (
+        // Clicking empty space in the framed box focuses the inner text input, matching TextField.
+        // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+        <div
+          className={cx('ui-tag-input', className)}
+          data-size={size}
+          data-invalid={ctx.invalid || undefined}
+          data-disabled={disabled || undefined}
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !disabled) inputRef.current?.focus();
+          }}
+        >
+          {tags.map((tag, idx) => (
+            <Tag key={`${tag}-${idx}`} tone="accent" disabled={disabled} onRemove={() => removeAt(idx)}>
+              {tag}
+            </Tag>
+          ))}
+          <input
+            ref={mergeRefs(ref, inputRef)}
+            id={ctx.id}
+            type="text"
+            className="ui-tag-input__control"
+            value={draft}
+            placeholder={tags.length === 0 ? placeholder : undefined}
+            disabled={disabled || atMax}
+            required={required && tags.length === 0}
+            aria-invalid={ctx.invalid || undefined}
+            aria-describedby={[ctx.hintId, ctx.errorId].filter(Boolean).join(' ') || undefined}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (delimiters.includes(e.key)) {
+                if (draft.trim()) {
+                  e.preventDefault();
+                  addMany([draft]);
+                  setDraft('');
+                } else if (e.key === ',') {
+                  e.preventDefault();
+                }
+              } else if (e.key === 'Backspace' && draft === '' && tags.length > 0) {
+                e.preventDefault();
+                setTags(tags.slice(0, -1));
+              }
+            }}
+            onPaste={(e) => {
+              const text = e.clipboardData.getData('text');
+              if (text.includes(',') || text.includes('\n')) {
+                e.preventDefault();
+                addMany(text.split(/[,\n]+/));
+                setDraft('');
+              }
+            }}
+            onBlur={() => {
+              if (addOnBlur && draft.trim()) {
+                addMany([draft]);
+                setDraft('');
+              }
+            }}
+          />
+          {name ? <input type="hidden" name={name} value={tags.join(',')} /> : null}
+        </div>
+      )}
+    </Field>
   );
 });

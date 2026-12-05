@@ -6,9 +6,63 @@ import { DocFooterNav, GuideHeader } from './DocsChrome';
 <GuideHeader
   eyebrow="Getting Started"
   title="Migration guide"
-  description="Everything you need to upgrade cleanly to v0.3 — Node 22 tooling, standalone @yourorg/icons, lighter native primitives, and five new components."
-  badge="v0.3.0"
+  description="Everything you need to upgrade cleanly to v0.4 — refined OKLCH surfaces & focus halos, modular CSS + Tailwind v4 preset, RTL & locale packs, and 12 new components."
+  badge="v0.4.0"
 />
+
+## Upgrading to v0.4
+
+v0.4 refreshes the default look. No props were removed; each visual change below can be switched back.
+
+<table>
+  <thead>
+    <tr>
+      <th style={{ width: '38%' }}>Change</th>
+      <th style={{ width: '28%' }}>Why</th>
+      <th>To keep the v0.3 look</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Inputs, checkboxes, switches and outline buttons use <code>--ui-color-border-input</code> (3:1, lighter than <code>border-strong</code>) with a faint shadow</td>
+      <td>Calmer forms while keeping WCAG 1.4.11 contrast on every surface</td>
+      <td><code>createTheme(&#123; colors: &#123; light: &#123; 'border-input': '#828890' &#125;, dark: &#123; 'border-input': '#58657f' &#125; &#125; &#125;)</code></td>
+    </tr>
+    <tr>
+      <td>Focused fields show the accent edge plus a soft halo (<code>--ui-color-focus-halo</code>, <code>--ui-focus-halo-width</code>)</td>
+      <td>Unified field focus style across all inputs</td>
+      <td><code>createTheme(&#123; components: &#123; 'focus-halo-width': '0px' &#125; &#125;)</code></td>
+    </tr>
+    <tr>
+      <td>The switch&apos;s off state uses a subtle surface track with an input outline instead of a solid grey bar</td>
+      <td>Clearer visual distinction between off and on states</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><code>Alert</code> defaults to <code>variant="soft"</code> (tinted surface)</td>
+      <td>Calmer inline emphasis by default</td>
+      <td>Pass <code>variant="accent"</code> for a starting-edge bar, or <code>variant="outline"</code></td>
+    </tr>
+    <tr>
+      <td><code>Avatar</code> initials are coloured deterministically from <code>name</code> (<code>tone="auto"</code>)</td>
+      <td>Adjacent avatars are easy to tell apart</td>
+      <td>Pass <code>tone="accent"</code></td>
+    </tr>
+    <tr>
+      <td>In dark mode, cards, tables and overlays sit on <code>--ui-color-surface-raised</code> / <code>--ui-color-surface-overlay</code> with a faint highlight edge</td>
+      <td>Drop shadows barely register against dark backgrounds</td>
+      <td><code>createTheme(&#123; colors: &#123; dark: &#123; 'surface-raised': '#10131c', 'surface-overlay': '#10131c' &#125; &#125; &#125;)</code></td>
+    </tr>
+  </tbody>
+</table>
+
+### New components & platform capabilities in v0.4
+
+- **Actions & Overlays**: <a href="?path=/docs/inputs-actions-button--docs" target="_top"><code>CopyButton</code></a>, <a href="?path=/docs/inputs-actions-button--docs" target="_top"><code>SplitButton</code></a>, and mobile bottom/top sheet mode on <a href="?path=/docs/overlays-utilities-dialogs-drawers--docs" target="_top"><code>Drawer</code></a> (`side="bottom"` with swipe-to-dismiss).
+- **Forms**: <a href="?path=/docs/inputs-actions-taginput--docs" target="_top"><code>TagInput</code></a>, <a href="?path=/docs/inputs-actions-text-forms--docs" target="_top"><code>PasswordField</code></a> (visibility toggle + 4-step strength meter), <a href="?path=/docs/inputs-actions-text-forms--docs" target="_top"><code>Fieldset</code></a>, and `clearable` + `onCreateOption` on <a href="?path=/docs/inputs-actions-text-forms--docs" target="_top"><code>Combobox</code></a>.
+- **Data Display & Charts**: <a href="?path=/docs/data-display-codeblock--docs" target="_top"><code>CodeBlock</code></a> &amp; <code>Code</code>, zero-dependency <a href="?path=/docs/data-display-charts--docs" target="_top"><code>Sparkline</code></a>, <a href="?path=/docs/data-display-charts--docs" target="_top"><code>ProgressCircle</code></a> &amp; <a href="?path=/docs/data-display-charts--docs" target="_top"><code>BarList</code></a>, <a href="?path=/docs/data-display-tables-cards--docs" target="_top"><code>AvatarGroup</code></a>, `Avatar` `status` presence dots, and `Blockquote`.
+- **Feedback & Navigation**: <a href="?path=/docs/feedback-alerts-toasts--docs" target="_top"><code>Meter</code></a> (`low` / `high` / `optimum` quota gauge), `Grid stretch`, vertical/icon/badge <a href="?path=/docs/navigation-layout-tabs-pagination--docs" target="_top"><code>Tabs</code></a>, and <a href="?path=/docs/navigation-layout-tabs-pagination--docs" target="_top"><code>Pagination</code></a> item-range summaries, `pageSizeOptions` &amp; `compact` mobile mode.
+- **Theming, Fonts, i18n & CSS**: `createTheme({ scaling })` &amp; `withScaling()`, 6 new `FONT_STACKS` (`roboto`, `plusJakartaSans`, `dmSans`, `ibmPlexSans`, `lora`, `jetbrainsMono`), `ThemeProvider` `dir="rtl"` + `LOCALES` (`en`, `zh`, `ja`, `es`, `ar`), modular `@yourorg/ui/core.css` + `@yourorg/ui/expressive.css`, and `@yourorg/tokens/tailwind.css` — explore them in the <a href="?path=/story/getting-started-theme-builder--builder" target="_top">Interactive Theme Builder</a>.
 
 ## Upgrading to v0.3
 

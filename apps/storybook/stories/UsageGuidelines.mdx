@@ -52,7 +52,16 @@ Never put a critical, only-way-to-reach action inside a toast.
 - **2–4 options that switch a view or mode**: <a href="?path=/docs/inputs-actions-segmentedcontrol--docs" target="_top"><code>SegmentedControl</code></a> (always has one active value).
 - **2–5 form options that benefit from descriptions**: <a href="?path=/docs/inputs-actions-text-forms--docs" target="_top"><code>RadioGroup</code></a>.
 - **5–15 static options**: <a href="?path=/docs/inputs-actions-text-forms--docs" target="_top"><code>Select</code></a>.
-- **15+ options, searchable lists, multi-select, or server-loaded options**: <a href="?path=/docs/inputs-actions-text-forms--docs" target="_top"><code>Combobox</code></a>.
+- **15+ options, searchable lists, multi-select, inline creation (`onCreateOption`), or server-loaded options**: <a href="?path=/docs/inputs-actions-text-forms--docs" target="_top"><code>Combobox</code></a>.
+- **Free-form keyword, topic, or email chips**: <a href="?path=/docs/inputs-actions-taginput--docs" target="_top"><code>TagInput</code></a>.
+
+### Gauges & micro-charts: Progress vs Meter vs ProgressCircle vs Sparkline vs BarList
+
+- <a href="?path=/docs/feedback-alerts-toasts--docs" target="_top"><strong><code>Progress</code></strong></a>: Ongoing task completion (`0–100%` or indeterminate `value={null}`), such as file uploads or background exports.
+- <a href="?path=/docs/feedback-alerts-toasts--docs" target="_top"><strong><code>Meter</code></strong></a>: Scalar measurement within a known range (storage, seat quotas, CPU load), automatically shifting tone across `low` / `high` / `optimum` thresholds.
+- <a href="?path=/docs/data-display-charts--docs" target="_top"><strong><code>ProgressCircle</code></strong></a>: Compact radial ring gauge for KPI cards and tight toolbars.
+- <a href="?path=/docs/data-display-charts--docs" target="_top"><strong><code>Sparkline</code></strong></a>: Inline SVG trend curve next to a <a href="?path=/docs/data-display-stat--docs" target="_top"><code>Stat</code></a> metric.
+- <a href="?path=/docs/data-display-charts--docs" target="_top"><strong><code>BarList</code></strong></a>: Ranked horizontal breakdown (top pages, referrers, endpoints, or regional spend).
 
 ### Displaying tabular data: Table vs DataTable
 
@@ -63,7 +72,7 @@ Never put a critical, only-way-to-reach action inside a toast.
 
 - <a href="?path=/docs/overlays-utilities-dialogs-drawers--docs" target="_top"><strong><code>Dialog</code></strong></a>: Focused modal task (forms, details). Closes on backdrop click and `Escape`.
 - <a href="?path=/docs/overlays-utilities-dialogs-drawers--docs" target="_top"><strong><code>AlertDialog</code></strong></a>: Destructive or irreversible confirmation. Ignores backdrop clicks, focuses Cancel first, and stays open while an async `onConfirm` promise settles.
-- <a href="?path=/docs/overlays-utilities-dialogs-drawers--docs" target="_top"><strong><code>Drawer</code></strong></a>: Edge-anchored panel for secondary workflows, filters, or mobile <a href="?path=/docs/navigation-layout-sidebar--docs" target="_top"><code>Sidebar</code></a> navigation.
+- <a href="?path=/docs/overlays-utilities-dialogs-drawers--docs" target="_top"><strong><code>Drawer</code></strong></a>: Edge-anchored panel (`left` / `right`) for secondary workflows and filters, or mobile bottom/top sheet (`side="bottom"`) with swipe-to-dismiss.
 - <a href="?path=/docs/overlays-utilities-dialogs-drawers--docs" target="_top"><strong><code>Popover</code></strong></a>: Non-modal floating panel anchored to a trigger (pickers, quick filters).
 - <a href="?path=/docs/overlays-utilities-hovercard--docs" target="_top"><strong><code>HoverCard</code></strong></a>: Sighted pointer preview only; never put unique actions inside it.
 
@@ -78,14 +87,30 @@ Interactive components follow one consistent convention (powered by `useControll
 ## Accessibility checklist
 
 1. Always render `<ThemeProvider>` once at the root of your app (overlays portal inside it to inherit tokens and colour scheme).
-2. Give icon-only buttons (`IconButton`), `SegmentedControl`, `ToggleGroup`, <a href="?path=/docs/data-display-treeview--docs" target="_top"><code>TreeView</code></a>, <a href="?path=/docs/data-display-carousel--docs" target="_top"><code>Carousel</code></a>, and <a href="?path=/docs/navigation-layout-resizable--docs" target="_top"><code>Resizable.Handle</code></a> an `aria-label`.
+2. Give icon-only buttons (`IconButton`), `SegmentedControl`, `ToggleGroup`, <a href="?path=/docs/data-display-tables-cards--docs" target="_top"><code>AvatarGroup</code></a>, <a href="?path=/docs/data-display-treeview--docs" target="_top"><code>TreeView</code></a>, <a href="?path=/docs/data-display-carousel--docs" target="_top"><code>Carousel</code></a>, and <a href="?path=/docs/navigation-layout-resizable--docs" target="_top"><code>Resizable.Handle</code></a> an `aria-label`.
 3. Every `Table` / `DataTable` requires a `caption` (hide it visually with `hideCaption` when a heading already introduces the table).
 4. Keep heading levels sequential (`h1` → `h2` → `h3`); pass `size` on `Heading` or `level` on `Card.Title` / `Accordion.Item` to decouple visual size from semantic level.
 5. Respect reduced motion: all library animations and `Carousel` auto-play automatically honour `prefers-reduced-motion: reduce`.
 
-## CSS cascade layers and overrides
+## CSS cascade layers, modular bundles & Tailwind v4
 
-`@yourorg/ui/styles.css` lives inside `@layer ui.reset, ui.tokens, ui.components`. Any un-layered CSS in your app overrides component rules naturally without `!important`. Prefer overriding `--ui-*` tokens via `createTheme()` (<a href="?path=/docs/foundations-design-tokens--docs" target="_top">browse Design tokens</a>) before writing selector overrides.
+- **All-in-one bundle**: `@yourorg/ui/styles.css` (16.5 KB gzip) includes tokens, all 63 components, and the 5 expressive themes (`animeTheme`, `pixelTheme`, `brutalistTheme`, `sketchTheme`, `neonTheme`) inside `@layer ui.reset, ui.tokens, ui.components`.
+- **Lean core bundle**: Import `@yourorg/ui/core.css` (15.6 KB gzip) when your app only uses the default or `createTheme()` palettes, and load `@yourorg/ui/expressive.css` only where needed.
+- **Tailwind CSS v4 bridge**: Import `@yourorg/tokens/tailwind.css` after `@yourorg/ui/core.css` to expose every semantic token as native Tailwind utilities (`bg-ui-accent`, `text-ui-text-secondary`, `rounded-ui-md`, `shadow-ui-sm`).
+
+## Internationalization (`LOCALES`) & RTL (`dir="rtl"`)
+
+Pass `locale` and `dir` on `<ThemeProvider>` (try them live in the <a href="?path=/story/getting-started-theme-builder--builder" target="_top">Theme Builder</a> or with the `LTR / RTL` toolbar switch above):
+
+```tsx
+import { ThemeProvider, LOCALES } from '@yourorg/ui';
+
+<ThemeProvider locale={LOCALES.ar} dir="rtl">
+  <App />
+</ThemeProvider>
+```
+
+Built-in locale packs ship for English (`LOCALES.en`), Simplified Chinese (`LOCALES.zh`), Japanese (`LOCALES.ja`), Spanish (`LOCALES.es`), and Arabic (`LOCALES.ar`). Any individual string can be overridden per app.
 
 ## SSR and React Server Components
 

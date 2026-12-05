@@ -12,7 +12,7 @@ export interface KeyboardShortcut {
 export interface ComponentDocMeta {
   packageName: '@yourorg/ui' | '@yourorg/icons' | '@yourorg/tokens';
   version: string;
-  since: 'v0.1' | 'v0.2' | 'v0.3';
+  since: 'v0.1' | 'v0.2' | 'v0.3' | 'v0.4';
   sourcePath: string;
   cssPath?: string;
   imports: string[];
@@ -31,7 +31,7 @@ export interface NavEntry {
 }
 
 export const REPO_URL = 'https://github.com/chenho1998/ui-library';
-export const CURRENT_VERSION = 'v0.3.0';
+export const CURRENT_VERSION = 'v0.4.0';
 
 export function githubBlobUrl(filePath: string) {
   return `${REPO_URL}/blob/main/${filePath}`;
@@ -46,11 +46,13 @@ export const NAV_ORDER: NavEntry[] = [
   { title: 'Getting Started/Introduction', category: 'Getting Started', label: 'Introduction', href: '?path=/docs/getting-started-introduction--docs' },
   { title: 'Getting Started/Usage guidelines', category: 'Getting Started', label: 'Usage guidelines', href: '?path=/docs/getting-started-usage-guidelines--docs' },
   { title: 'Getting Started/Themes', category: 'Getting Started', label: 'Themes', href: '?path=/story/getting-started-themes--gallery' },
+  { title: 'Getting Started/Theme Builder', category: 'Getting Started', label: 'Theme Builder', href: '?path=/story/getting-started-theme-builder--builder' },
   { title: 'Getting Started/Migration guide', category: 'Getting Started', label: 'Migration guide', href: '?path=/docs/getting-started-migration-guide--docs' },
   { title: 'Foundations/Design tokens', category: 'Foundations', label: 'Design tokens', href: '?path=/docs/foundations-design-tokens--docs' },
   { title: 'Foundations/Icons', category: 'Foundations', label: 'Icons', href: '?path=/docs/foundations-icons--docs' },
   { title: 'Inputs & Actions/Button', category: 'Inputs & Actions', label: 'Button', href: '?path=/docs/inputs-actions-button--docs' },
   { title: 'Inputs & Actions/Text & Forms', category: 'Inputs & Actions', label: 'Text & Forms', href: '?path=/docs/inputs-actions-text-forms--docs' },
+  { title: 'Inputs & Actions/TagInput', category: 'Inputs & Actions', label: 'TagInput', href: '?path=/docs/inputs-actions-taginput--docs' },
   { title: 'Inputs & Actions/ColorPicker', category: 'Inputs & Actions', label: 'ColorPicker', href: '?path=/docs/inputs-actions-colorpicker--docs' },
   { title: 'Inputs & Actions/Date & Time Pickers', category: 'Inputs & Actions', label: 'Date & Time Pickers', href: '?path=/docs/inputs-actions-date-time-pickers--docs' },
   { title: 'Inputs & Actions/FileUpload', category: 'Inputs & Actions', label: 'FileUpload', href: '?path=/docs/inputs-actions-fileupload--docs' },
@@ -58,6 +60,8 @@ export const NAV_ORDER: NavEntry[] = [
   { title: 'Inputs & Actions/Rating', category: 'Inputs & Actions', label: 'Rating', href: '?path=/docs/inputs-actions-rating--docs' },
   { title: 'Inputs & Actions/SegmentedControl', category: 'Inputs & Actions', label: 'SegmentedControl', href: '?path=/docs/inputs-actions-segmentedcontrol--docs' },
   { title: 'Data Display/DataTable', category: 'Data Display', label: 'DataTable', href: '?path=/docs/data-display-datatable--docs' },
+  { title: 'Data Display/Charts', category: 'Data Display', label: 'Charts', href: '?path=/docs/data-display-charts--docs' },
+  { title: 'Data Display/CodeBlock', category: 'Data Display', label: 'CodeBlock', href: '?path=/docs/data-display-codeblock--docs' },
   { title: 'Data Display/Carousel', category: 'Data Display', label: 'Carousel', href: '?path=/docs/data-display-carousel--docs' },
   { title: 'Data Display/Tables & Cards', category: 'Data Display', label: 'Tables & Cards', href: '?path=/docs/data-display-tables-cards--docs' },
   { title: 'Data Display/DescriptionList', category: 'Data Display', label: 'DescriptionList', href: '?path=/docs/data-display-descriptionlist--docs' },
@@ -78,6 +82,8 @@ export const NAV_ORDER: NavEntry[] = [
   { title: 'Overlays & Utilities/Kbd & ScrollArea', category: 'Overlays & Utilities', label: 'Kbd & ScrollArea', href: '?path=/docs/overlays-utilities-kbd-scrollarea--docs' },
   { title: 'Templates/App Shell', category: 'Templates', label: 'App Shell', href: '?path=/story/templates-app-shell--dashboard' },
   { title: 'Templates/Settings Page', category: 'Templates', label: 'Settings Page', href: '?path=/story/templates-settings-page--settings-page' },
+  { title: 'Templates/Authentication', category: 'Templates', label: 'Authentication', href: '?path=/story/templates-authentication--authentication-flow' },
+  { title: 'Templates/Pricing & Billing', category: 'Templates', label: 'Pricing & Billing', href: '?path=/story/templates-pricing-billing--pricing-and-billing' },
 ];
 
 export function getAdjacentPages(currentTitle: string): { prev?: NavEntry; next?: NavEntry } {
@@ -96,16 +102,17 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.1',
     sourcePath: 'packages/tokens/src/tokens.json',
     cssPath: 'packages/ui/src/styles/themes.css',
-    imports: ['tokens', 'STEPS', 'createTheme'],
-    summary: 'OKLCH colour scales, build-verified WCAG AA semantic roles, typography, spacing, radius and elevation tokens.',
-    aria: '30 contrast pairs verified',
+    imports: ['tokens', 'STEPS', 'createTheme', 'withScaling'],
+    summary: 'OKLCH colour scales, build-verified WCAG AA semantic roles, layered dark surfaces, density scaling, typography, spacing, radius and elevation tokens.',
+    aria: '44 contrast checks verified',
     tokens: [
       { name: '--ui-color-accent', kind: 'color', role: 'Primary brand action & active highlight' },
-      { name: '--ui-color-surface', kind: 'color', role: 'Default card & container surface' },
-      { name: '--ui-color-border', kind: 'color', role: 'Subtle structural hairline border' },
-      { name: '--ui-color-focus-ring', kind: 'color', role: 'Keyboard focus indicator ring' },
+      { name: '--ui-color-surface-raised', kind: 'color', role: 'Card & table surface (elevated in dark mode)' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Dialog, popover, menu & toast surface' },
+      { name: '--ui-color-border-input', kind: 'color', role: '3:1 input, checkbox & switch outline' },
+      { name: '--ui-color-focus-halo', kind: 'color', role: 'Soft field focus halo' },
     ],
-    themeSnippet: `const acme = createTheme({\n  brand: '#7c3aed',\n  tokens: { radius: { md: '8px' } },\n});`,
+    themeSnippet: `const acme = createTheme({\n  brand: '#7c3aed',\n  tokens: { radius: { md: '8px' } },\n  scaling: 0.9,\n});`,
   },
 
   'Foundations/Icons': {
@@ -129,8 +136,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.1',
     sourcePath: 'packages/ui/src/actions/index.tsx',
     cssPath: 'packages/ui/src/actions/actions.css',
-    imports: ['Button', 'IconButton', 'ButtonGroup', 'Link'],
-    summary: 'Triggers actions and navigation with four visual weights, three semantic tones, loading states and attached button groups.',
+    imports: ['Button', 'IconButton', 'CopyButton', 'SplitButton', 'ButtonGroup', 'Link'],
+    summary: 'Triggers actions, clipboard copies, split-menu workflows and navigation with four visual weights, three semantic tones and loading states.',
     aria: 'Native <button> · aria-busy',
     keyboard: [
       { keys: ['Tab'], action: 'Move focus to the button' },
@@ -154,8 +161,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.1',
     sourcePath: 'packages/ui/src/forms/index.tsx',
     cssPath: 'packages/ui/src/forms/forms.css',
-    imports: ['Field', 'TextField', 'Textarea', 'Select', 'Combobox', 'NumberField', 'Checkbox', 'RadioGroup', 'Switch', 'Slider'],
-    summary: 'Accessible form primitives wired with Field labels, hints, inline errors, adornments and native form submission.',
+    imports: ['Field', 'Fieldset', 'TextField', 'PasswordField', 'Textarea', 'Select', 'Combobox', 'NumberField', 'Checkbox', 'RadioGroup', 'Switch', 'Slider'],
+    summary: 'Accessible form primitives wired with Field/Fieldset labels, hints, inline errors, password visibility & strength scoring, creatable Combobox and native form submission.',
     aria: 'aria-describedby · aria-invalid',
     keyboard: [
       { keys: ['↑', '↓'], action: 'Navigate Select/Combobox options or step NumberField' },
@@ -164,11 +171,34 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     ],
     tokens: [
       { name: '--ui-color-surface', kind: 'color', role: 'Input background fill' },
-      { name: '--ui-color-border-strong', kind: 'color', role: 'Interactive input border' },
+      { name: '--ui-color-border-input', kind: 'color', role: 'Input, checkbox and switch outline (3:1 on every surface)' },
+      { name: '--ui-color-focus-halo', kind: 'color', role: 'Soft halo around the focused field' },
       { name: '--ui-color-accent', kind: 'color', role: 'Checked state & slider track fill' },
       { name: '--ui-color-danger-text', kind: 'color', role: 'Inline validation error text & border' },
       { name: '--ui-radius-md', kind: 'radius', role: 'Input & control corner radius' },
       { name: '--ui-control-md', kind: 'size', role: 'Standard 40px control height' },
+    ],
+  },
+
+  'Inputs & Actions/TagInput': {
+    packageName: '@yourorg/ui',
+    version: CURRENT_VERSION,
+    since: 'v0.4',
+    sourcePath: 'packages/ui/src/forms/inputs.tsx',
+    cssPath: 'packages/ui/src/forms/more.css',
+    imports: ['TagInput'],
+    summary: 'Multi-value keyword, topic or email chip input with delimiter commit, paste splitting, duplicate prevention, maxTags cap and native form submission.',
+    aria: 'Field label/error · Accessible remove',
+    keyboard: [
+      { keys: ['Enter', ','], action: 'Commit the typed text as a new tag' },
+      { keys: ['Backspace'], action: 'Remove the last tag when the text input is empty' },
+      { keys: ['⌘', 'V'], action: 'Paste a comma- or newline-delimited list into individual tags' },
+    ],
+    tokens: [
+      { name: '--ui-color-surface', kind: 'color', role: 'Tag input container fill' },
+      { name: '--ui-color-border-input', kind: 'color', role: '3:1 field outline' },
+      { name: '--ui-color-focus-halo', kind: 'color', role: 'Focused field halo' },
+      { name: '--ui-color-accent-subtle', kind: 'color', role: 'Committed tag chip fill' },
     ],
   },
 
@@ -187,8 +217,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { keys: ['Esc'], action: 'Close the colour popover and return focus to trigger' },
     ],
     tokens: [
-      { name: '--ui-color-surface', kind: 'color', role: 'Trigger & popover surface' },
-      { name: '--ui-color-border', kind: 'color', role: 'Popover & swatch hairline border' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Floating colour popover surface' },
+      { name: '--ui-color-border-input', kind: 'color', role: 'Hex field & trigger outline' },
       { name: '--ui-color-focus-ring', kind: 'color', role: 'Thumb & swatch focus ring' },
       { name: '--ui-radius-md', kind: 'radius', role: 'Trigger & swatch radius' },
       { name: '--ui-shadow-md', kind: 'shadow', role: 'Floating popover elevation' },
@@ -212,7 +242,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     tokens: [
       { name: '--ui-color-accent', kind: 'color', role: 'Selected date & range endpoints' },
       { name: '--ui-color-accent-subtle', kind: 'color', role: 'In-range day highlight' },
-      { name: '--ui-color-surface', kind: 'color', role: 'Calendar popover surface' },
+      { name: '--ui-color-border-input', kind: 'color', role: 'Picker trigger outline' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Calendar popover surface' },
       { name: '--ui-radius-md', kind: 'radius', role: 'Day cell & popover radius' },
     ],
   },
@@ -254,7 +285,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     ],
     tokens: [
       { name: '--ui-color-surface', kind: 'color', role: 'Digit cell fill' },
-      { name: '--ui-color-border-strong', kind: 'color', role: 'Cell outline' },
+      { name: '--ui-color-border-input', kind: 'color', role: 'Cell outline' },
       { name: '--ui-color-focus-ring', kind: 'color', role: 'Active digit focus ring' },
       { name: '--ui-radius-md', kind: 'radius', role: 'Cell corner radius' },
     ],
@@ -315,11 +346,48 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { keys: ['Enter', 'Space'], action: 'Toggle column sort direction or select focused row' },
     ],
     tokens: [
-      { name: '--ui-color-surface', kind: 'color', role: 'Table body background' },
+      { name: '--ui-color-surface-raised', kind: 'color', role: 'Table body background' },
       { name: '--ui-color-surface-subtle', kind: 'color', role: 'Header & bulk-action bar fill' },
       { name: '--ui-color-accent-subtle', kind: 'color', role: 'Selected row tint' },
       { name: '--ui-color-border', kind: 'color', role: 'Row & frame divider lines' },
       { name: '--ui-radius-lg', kind: 'radius', role: 'Outer table container radius' },
+    ],
+  },
+
+  'Data Display/Charts': {
+    packageName: '@yourorg/ui',
+    version: CURRENT_VERSION,
+    since: 'v0.4',
+    sourcePath: 'packages/ui/src/data/Charts.tsx',
+    cssPath: 'packages/ui/src/styles/extra.css',
+    imports: ['Sparkline', 'ProgressCircle', 'BarList'],
+    summary: 'Zero-dependency SVG Sparkline trend charts, determinate/indeterminate ProgressCircle rings and ranked BarList breakdowns driven by semantic --ui-color-* tokens.',
+    aria: 'role="progressbar" · SVG aria-label',
+    tokens: [
+      { name: '--ui-color-accent', kind: 'color', role: 'Default trend line, fill & progress arc' },
+      { name: '--ui-color-success', kind: 'color', role: 'Positive KPI sparkline & completion ring' },
+      { name: '--ui-color-surface-muted', kind: 'color', role: 'Unfilled ring track stroke' },
+    ],
+  },
+
+  'Data Display/CodeBlock': {
+    packageName: '@yourorg/ui',
+    version: CURRENT_VERSION,
+    since: 'v0.4',
+    sourcePath: 'packages/ui/src/data/CodeBlock.tsx',
+    cssPath: 'packages/ui/src/styles/extra.css',
+    imports: ['CodeBlock', 'Code', 'CopyButton'],
+    summary: 'Multi-line source & terminal frame with dark or theme-adaptive surfaces, line numbers, highlighted lines, inline Code tokens and 1-click CopyButton.',
+    aria: 'Polite copy status · Semantic <pre>',
+    keyboard: [
+      { keys: ['Tab'], action: 'Focus the Copy button or custom header actions' },
+      { keys: ['Enter', 'Space'], action: 'Copy the source snippet to clipboard with live confirmation' },
+    ],
+    tokens: [
+      { name: '--ui-color-surface-raised', kind: 'color', role: 'Surface-mode code card background' },
+      { name: '--ui-color-surface-subtle', kind: 'color', role: 'Header bar & inline Code background' },
+      { name: '--ui-color-border', kind: 'color', role: 'Frame & header hairline border' },
+      { name: '--ui-radius-lg', kind: 'radius', role: 'CodeBlock corner radius' },
     ],
   },
 
@@ -350,15 +418,15 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.1',
     sourcePath: 'packages/ui/src/data/index.tsx',
     cssPath: 'packages/ui/src/data/data.css',
-    imports: ['Table', 'Card', 'Badge', 'Tag', 'Avatar', 'Accordion', 'EmptyState'],
-    summary: 'Core data presentation primitives: sortable Table, multi-surface Card, semantic Badges, removable Tags, Avatars and Accordion.',
+    imports: ['Table', 'Card', 'Badge', 'Tag', 'Avatar', 'AvatarGroup', 'Accordion', 'EmptyState', 'Blockquote'],
+    summary: 'Core data presentation primitives: sortable Table, multi-surface Card, semantic Badges, removable Tags, name-coloured Avatars with presence dots, AvatarGroup, Blockquote and Accordion.',
     aria: 'Semantic tables · aria-expanded',
     keyboard: [
       { keys: ['↑', '↓'], action: 'Move between Accordion triggers' },
       { keys: ['Enter', 'Space'], action: 'Expand/collapse Accordion item or trigger interactive Table row' },
     ],
     tokens: [
-      { name: '--ui-color-surface', kind: 'color', role: 'Default card & table surface' },
+      { name: '--ui-color-surface-raised', kind: 'color', role: 'Card & table surface (one step lighter than the page in dark mode)' },
       { name: '--ui-card-radius', kind: 'radius', role: 'Card corner radius override (defaults to --ui-radius-lg)' },
       { name: '--ui-color-border', kind: 'color', role: 'Card & row borders' },
       { name: '--ui-shadow-md', kind: 'shadow', role: 'Elevated card shadow' },
@@ -466,8 +534,8 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.1',
     sourcePath: 'packages/ui/src/feedback/index.tsx',
     cssPath: 'packages/ui/src/feedback/feedback.css',
-    imports: ['Alert', 'Toaster', 'toast', 'Progress', 'Spinner', 'Skeleton'],
-    summary: 'Inline Alerts, imperative toast notifications (including toast.promise), Progress bars, Spinners and Skeletons.',
+    imports: ['Alert', 'Toaster', 'toast', 'Progress', 'Meter', 'Spinner', 'Skeleton'],
+    summary: 'Inline Alerts (soft, outline and accent variants), imperative toast notifications (including toast.promise), Progress bars, threshold-aware Meter gauges, Spinners and Skeletons.',
     aria: 'ARIA live regions · progressbar',
     tokens: [
       { name: '--ui-color-info-subtle', kind: 'color', role: 'Info alert background' },
@@ -559,7 +627,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { keys: ['Esc'], action: 'Dismiss open menu and restore focus' },
     ],
     tokens: [
-      { name: '--ui-color-surface', kind: 'color', role: 'Menu surface fill' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Menu surface fill' },
       { name: '--ui-color-border', kind: 'color', role: 'Menu border & separators' },
       { name: '--ui-shadow-md', kind: 'shadow', role: 'Floating menu elevation' },
       { name: '--ui-radius-md', kind: 'radius', role: 'Menu & item corner radius' },
@@ -573,7 +641,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     sourcePath: 'packages/ui/src/navigation/index.tsx',
     cssPath: 'packages/ui/src/navigation/navigation.css',
     imports: ['Tabs', 'Breadcrumbs', 'Pagination'],
-    summary: 'Line and pill Tabs, semantic Breadcrumbs trail, and controlled/uncontrolled Pagination.',
+    summary: 'Line and pill Tabs (horizontal, vertical, fullWidth, icons & counter badges), semantic Breadcrumbs trail, and Pagination with item-range summaries, page-size selector and compact mobile mode.',
     aria: 'WAI-ARIA Tabs · nav landmarks',
     keyboard: [
       { keys: ['←', '→'], action: 'Move between tab triggers in Tabs.List' },
@@ -623,7 +691,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     ],
     tokens: [
       { name: '--ui-color-overlay', kind: 'color', role: 'Backdrop scrim colour' },
-      { name: '--ui-color-surface', kind: 'color', role: 'Palette modal background' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Palette modal background' },
       { name: '--ui-color-accent-subtle', kind: 'color', role: 'Highlighted command row' },
       { name: '--ui-shadow-lg', kind: 'shadow', role: 'Modal elevation' },
     ],
@@ -636,7 +704,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     sourcePath: 'packages/ui/src/overlays/index.tsx',
     cssPath: 'packages/ui/src/overlays/overlays.css',
     imports: ['Dialog', 'AlertDialog', 'Drawer', 'Popover', 'Tooltip', 'DropdownMenu'],
-    summary: 'Focus-trapped modals, destructive confirmations, edge Drawers, Popovers, Tooltips and DropdownMenus with submenus.',
+    summary: 'Focus-trapped modals, destructive confirmations, right/left/top/bottom Drawers & swipeable mobile Bottom Sheets, Popovers, Tooltips and DropdownMenus.',
     aria: 'Focus trap · Escape · Portal',
     keyboard: [
       { keys: ['Tab', 'Shift+Tab'], action: 'Cycle focus safely inside modal Dialog / AlertDialog / Drawer' },
@@ -644,7 +712,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     ],
     tokens: [
       { name: '--ui-color-overlay', kind: 'color', role: 'Modal & drawer backdrop scrim' },
-      { name: '--ui-color-surface', kind: 'color', role: 'Overlay container surface' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Overlay container surface' },
       { name: '--ui-radius-lg', kind: 'radius', role: 'Dialog & drawer corner radius' },
       { name: '--ui-shadow-lg', kind: 'shadow', role: 'Overlay elevation shadow' },
     ],
@@ -660,7 +728,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     summary: 'Pointer preview card anchored to a trigger link for non-essential supplementary details.',
     aria: 'Pointer preview only',
     tokens: [
-      { name: '--ui-color-surface', kind: 'color', role: 'Floating card background' },
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Floating card background' },
       { name: '--ui-color-border', kind: 'color', role: 'Card border' },
       { name: '--ui-shadow-md', kind: 'shadow', role: 'Card shadow' },
       { name: '--ui-radius-lg', kind: 'radius', role: 'Card corner radius' },

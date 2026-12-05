@@ -17,6 +17,8 @@ const toneIcon: Record<StatusTone, React.ReactNode> = {
 export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Default `'info'`. */
   tone?: StatusTone;
+  /** `soft` (default) tints the background, `outline` draws a tone border, `accent` adds a bar on the starting edge. */
+  variant?: 'soft' | 'outline' | 'accent';
   title?: React.ReactNode;
   /** Replace the tone's default icon, or pass `null` for none. */
   icon?: React.ReactNode;
@@ -30,12 +32,12 @@ export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
 
 /** A persistent message about the state of a page or section. */
 export const Alert = /* @__PURE__ */ React.forwardRef<HTMLDivElement, AlertProps>(function Alert(
-  { tone = 'info', title, icon, actions, onDismiss, live, className, children, ...rest },
+  { tone = 'info', variant = 'soft', title, icon, actions, onDismiss, live, className, children, ...rest },
   ref,
 ) {
   const locale = useLocaleOverrides();
   return (
-    <div ref={ref} role={live ? 'alert' : undefined} className={cx('ui-alert', className)} data-tone={tone} {...rest}>
+    <div ref={ref} role={live ? 'alert' : undefined} className={cx('ui-alert', className)} data-tone={tone} data-variant={variant} {...rest}>
       {icon === null ? null : <span className="ui-alert__icon">{icon ?? toneIcon[tone]}</span>}
       <div className="ui-alert__body">
         {title ? <p className="ui-alert__title">{title}</p> : null}
@@ -102,6 +104,98 @@ export const Progress = /* @__PURE__ */ React.forwardRef<HTMLDivElement, Progres
           data-indeterminate={pct === null || undefined}
           style={pct === null ? undefined : { transform: `translateX(-${100 - pct}%)` }}
         />
+      </div>
+    </div>
+  );
+});
+
+/* ---------- Meter ---------- */
+export interface MeterProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
+  /** Current scalar measurement between `min` and `max`. */
+  value: number;
+  min?: number;
+  max?: number;
+  /** Lower threshold (`min <= low <= high <= max`). */
+  low?: number;
+  /** Upper threshold. */
+  high?: number;
+  /** Optimal value: `< low` means lower is healthier (e.g. quota/CPU); `> high` means higher is healthier (e.g. score). */
+  optimum?: number;
+  /** Visible label above the bar (also its accessible name). */
+  label?: React.ReactNode;
+  /** Custom formatted reading on the trailing edge (e.g. `"8.4 / 10 GB"`). */
+  valueLabel?: React.ReactNode;
+  /** Show rounded percentage when `valueLabel` is omitted. */
+  showValue?: boolean;
+  /** Bar thickness: 4 / 8 / 12 px. Default `'md'`. */
+  size?: Size;
+  /** Explicit tone override; when omitted, `low`/`high`/`optimum` pick `success`, `warning` or `danger`. */
+  tone?: 'accent' | 'success' | 'warning' | 'danger';
+}
+
+function resolveMeterTone(
+  val: number,
+  min: number,
+  max: number,
+  low?: number,
+  high?: number,
+  optimum?: number,
+): 'accent' | 'success' | 'warning' | 'danger' {
+  if (low === undefined && high === undefined) return 'accent';
+  const lo = low ?? min;
+  const hi = high ?? max;
+  const opt = optimum ?? (lo + hi) / 2;
+  if (opt < lo) return val <= lo ? 'success' : val <= hi ? 'warning' : 'danger';
+  if (opt > hi) return val >= hi ? 'success' : val >= lo ? 'warning' : 'danger';
+  return val >= lo && val <= hi ? 'success' : 'warning';
+}
+
+/** Scalar gauge for known-range measurements such as disk usage, seat quotas or health scores. */
+export const Meter = /* @__PURE__ */ React.forwardRef<HTMLDivElement, MeterProps>(function Meter(
+  {
+    value,
+    min = 0,
+    max = 100,
+    low,
+    high,
+    optimum,
+    label,
+    valueLabel,
+    showValue = false,
+    size = 'md',
+    tone,
+    className,
+    'aria-label': ariaLabel,
+    ...rest
+  },
+  ref,
+) {
+  const id = React.useId();
+  const safeMax = max > min ? max : min + 100;
+  const clamped = Math.min(safeMax, Math.max(min, value));
+  const pct = Math.round(((clamped - min) / (safeMax - min)) * 100);
+  const resolvedTone = tone ?? resolveMeterTone(clamped, min, safeMax, low, high, optimum);
+  const displayValue = valueLabel ?? (showValue ? `${pct}%` : null);
+
+  return (
+    <div ref={ref} className={cx('ui-progress', 'ui-meter', className)} data-size={size} data-tone={resolvedTone} {...rest}>
+      {label || displayValue !== null ? (
+        <div className="ui-progress__header">
+          {label ? <span id={`${id}-label`}>{label}</span> : <span />}
+          {displayValue !== null ? <span className="ui-progress__value">{displayValue}</span> : null}
+        </div>
+      ) : null}
+      <div
+        role="meter"
+        className="ui-progress__track"
+        aria-valuemin={min}
+        aria-valuemax={safeMax}
+        aria-valuenow={clamped}
+        aria-valuetext={typeof displayValue === 'string' ? displayValue : `${pct}%`}
+        aria-label={ariaLabel}
+        aria-labelledby={label ? `${id}-label` : undefined}
+      >
+        <div className="ui-progress__bar" style={{ width: `${pct}%` }} />
       </div>
     </div>
   );

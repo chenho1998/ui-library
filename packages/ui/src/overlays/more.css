@@ -39,4 +39,4 @@
 .ui-scroll[data-orientation='horizontal'] { overflow: auto hidden; }
 .ui-scroll[data-orientation='both'] { overflow: auto; }
 .ui-scroll:hover { scrollbar-color: var(--ui-color-text-secondary) transparent; }
-.ui-scroll:focus-visible { outline: 2px solid var(--ui-color-focus-ring); outline-offset: -2px; }
+.ui-scroll:focus-visible { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: -2px; }

@@ -83,16 +83,22 @@ export interface GridProps extends React.HTMLAttributes<HTMLDivElement> {
   columns?: number;
   /** Responsive alternative to `columns`: as many columns as fit at this minimum width. */
   minChildWidth?: string;
+  /**
+   * With `minChildWidth`: when there are fewer children than columns that fit, stretch them to fill the row
+   * (CSS `auto-fit`), e.g. a row of four stat cards. By default the empty columns are kept (`auto-fill`), so
+   * items keep the same width as in fuller rows.
+   */
+  stretch?: boolean;
   gap?: Space;
 }
 
 /** CSS grid with token gaps. */
 export const Grid = /* @__PURE__ */ React.forwardRef<HTMLDivElement, GridProps>(function Grid(
-  { columns, minChildWidth, gap = 4, style, className, ...rest },
+  { columns, minChildWidth, stretch, gap = 4, style, className, ...rest },
   ref,
 ) {
   const template = minChildWidth
-    ? `repeat(auto-fill, minmax(min(${minChildWidth}, 100%), 1fr))`
+    ? `repeat(${stretch ? 'auto-fit' : 'auto-fill'}, minmax(min(${minChildWidth}, 100%), 1fr))`
     : `repeat(${columns ?? 1}, minmax(0, 1fr))`;
   return (
     <div
@@ -197,3 +203,26 @@ export const VisuallyHidden = /* @__PURE__ */ React.forwardRef<HTMLSpanElement, 
     return <span ref={ref} className={cx('ui-visually-hidden', className)} {...rest} />;
   },
 );
+
+/* ---------- Blockquote ---------- */
+export interface BlockquoteProps extends React.BlockquoteHTMLAttributes<HTMLQuoteElement> {
+  /** Attribution line displayed beneath the quotation. */
+  author?: React.ReactNode;
+  /** Semantic accent bar colour. Default `'accent'`. */
+  tone?: 'accent' | 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+}
+
+/** Styled editorial pull-quote or callout quotation with optional attribution. */
+export const Blockquote = /* @__PURE__ */ React.forwardRef<HTMLQuoteElement, BlockquoteProps>(function Blockquote(
+  { author, tone = 'accent', className, children, ...rest },
+  ref,
+) {
+  return (
+    <figure className={cx('ui-blockquote', className)} data-tone={tone}>
+      <blockquote ref={ref} className="ui-blockquote__body" {...rest}>
+        {children}
+      </blockquote>
+      {author ? <figcaption className="ui-blockquote__author">— {author}</figcaption> : null}
+    </figure>
+  );
+});

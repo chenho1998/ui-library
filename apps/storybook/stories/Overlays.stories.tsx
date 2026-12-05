@@ -83,34 +83,60 @@ export const Confirm: Story = {
 };
 
 export const DrawerExample: Story = {
-  name: 'Drawer',
+  name: 'Drawer & Bottom Sheet',
   render: () => (
     <DemoFrame
-      title="Slide-over drawer"
-      description="Edge-anchored overlay for secondary workflows, filters and mobile navigation."
+      title="Slide-over drawer & mobile bottom sheet"
+      description="Supports right, left, top and bottom ('Sheet') edges, with a drag handle and pointer swipe-to-dismiss on bottom/top sheets."
+      badge="v0.4"
       code={`<Drawer>
   <Drawer.Trigger asChild><Button variant="outline" tone="neutral">Filters</Button></Drawer.Trigger>
   <Drawer.Content side="right" size="sm">...</Drawer.Content>
+</Drawer>
+<Drawer>
+  <Drawer.Trigger asChild><Button>Open bottom sheet</Button></Drawer.Trigger>
+  <Drawer.Content side="bottom">...</Drawer.Content>
 </Drawer>`}
     >
-      <Drawer>
-        <Drawer.Trigger asChild>
-          <Button variant="outline" tone="neutral">Filters</Button>
-        </Drawer.Trigger>
-        <Drawer.Content side="right" size="sm">
-          <Drawer.Title>Filters</Drawer.Title>
-          <Drawer.Body>
-            <Stack gap={4}>
-              <Switch label="Only active" defaultChecked />
-              <Switch label="Show archived" />
-              <TextField label="Owner" />
-            </Stack>
-          </Drawer.Body>
-          <Drawer.Footer>
-            <Drawer.Close asChild><Button>Apply</Button></Drawer.Close>
-          </Drawer.Footer>
-        </Drawer.Content>
-      </Drawer>
+      <Stack direction="row" gap={3} wrap>
+        <Drawer>
+          <Drawer.Trigger asChild>
+            <Button variant="outline" tone="neutral">Right drawer</Button>
+          </Drawer.Trigger>
+          <Drawer.Content side="right" size="sm">
+            <Drawer.Title>Filters</Drawer.Title>
+            <Drawer.Body>
+              <Stack gap={4}>
+                <Switch label="Only active" defaultChecked />
+                <Switch label="Show archived" />
+                <TextField label="Owner" />
+              </Stack>
+            </Drawer.Body>
+            <Drawer.Footer>
+              <Drawer.Close asChild><Button>Apply</Button></Drawer.Close>
+            </Drawer.Footer>
+          </Drawer.Content>
+        </Drawer>
+
+        <Drawer>
+          <Drawer.Trigger asChild>
+            <Button>Bottom sheet</Button>
+          </Drawer.Trigger>
+          <Drawer.Content side="bottom" size="sm">
+            <Drawer.Title>Quick share</Drawer.Title>
+            <Drawer.Description>Drag the handle downward or press Escape to dismiss.</Drawer.Description>
+            <Drawer.Body>
+              <Stack gap={3} style={{ maxWidth: 480 }}>
+                <TextField label="Invite link" readOnly defaultValue="https://app.acme.dev/invite/9f4c" />
+                <Switch label="Allow comment access" defaultChecked />
+              </Stack>
+            </Drawer.Body>
+            <Drawer.Footer>
+              <Drawer.Close asChild><Button>Done</Button></Drawer.Close>
+            </Drawer.Footer>
+          </Drawer.Content>
+        </Drawer>
+      </Stack>
     </DemoFrame>
   ),
 };

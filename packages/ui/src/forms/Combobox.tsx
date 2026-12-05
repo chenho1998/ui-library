@@ -2,7 +2,7 @@ import * as React from 'react';
 import * as PopoverPrimitive from '@radix-ui/react-popover';
 import { cx, mergeRefs, useControllableState, type Size } from '../utils';
 import { useLocaleOverrides, usePortalContainer } from '../theme/ThemeProvider';
-import { CheckIcon, ChevronDownIcon, XIcon } from '../icons';
+import { CheckIcon, ChevronDownIcon, PlusIcon, XIcon } from '../icons';
 import { Spinner } from '../feedback/Spinner';
 import { Field, type FieldContextValue, type FieldProps } from './Field';
 
@@ -33,6 +33,10 @@ interface ComboboxBaseProps extends Pick<FieldProps, 'label' | 'hideLabel' | 'hi
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Show a button to clear the current selection when non-empty. */
+  clearable?: boolean;
+  /** Allow creating a new option when the typed query doesn't match an existing option. */
+  onCreateOption?: (query: string) => ComboboxOption | void;
   className?: string;
   fieldClassName?: string;
 }
@@ -64,7 +68,8 @@ const toArray = (v: string | string[] | null | undefined): string[] => (v == nul
 export const Combobox = /* @__PURE__ */ React.forwardRef<HTMLInputElement, ComboboxProps>(function Combobox(props, ref) {
   const {
     label, hideLabel, hint, error, options, onInputChange, filter = defaultFilter, loading, placeholder, emptyMessage,
-    size = 'md', required, disabled, id, name, open: controlledOpen, defaultOpen = false, onOpenChange, className, fieldClassName,
+    size = 'md', required, disabled, id, name, open: controlledOpen, defaultOpen = false, onOpenChange,
+    clearable = false, onCreateOption, className, fieldClassName,
   } = props;
   const multiple = props.multiple === true;
   const locale = useLocaleOverrides();
@@ -86,10 +91,17 @@ export const Combobox = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Combo
   const inputRef = React.useRef<HTMLInputElement>(null);
   const setInputRef = React.useMemo(() => mergeRefs(inputRef, ref), [ref]);
 
-  const visible = React.useMemo(
-    () => (query === null || filter === false ? options : options.filter((o) => filter(o, query))),
-    [options, query, filter],
+  const trimmedQuery = query?.trim() ?? '';
+  const canCreate = Boolean(
+    onCreateOption &&
+      trimmedQuery &&
+      !options.some((o) => o.label.toLowerCase() === trimmedQuery.toLowerCase() || o.value.toLowerCase() === trimmedQuery.toLowerCase()),
   );
+  const createLabel = (locale.createOption ?? ((q: string) => `Create "${q}"`))(trimmedQuery);
+  const visible = React.useMemo(() => {
+    const base = query === null || filter === false ? options : options.filter((o) => filter(o, query));
+    return canCreate ? [...base, { value: `__create__:${trimmedQuery}`, label: createLabel }] : base;
+  }, [options, query, filter, canCreate, trimmedQuery, createLabel]);
 
   const commit = (next: string[]) => {
     if (!controlled) setInner(next);
@@ -99,6 +111,15 @@ export const Combobox = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Combo
 
   const choose = (option: ComboboxOption) => {
     if (option.disabled) return;
+    if (canCreate && option.value === `__create__:${trimmedQuery}`) {
+      const created = onCreateOption?.(trimmedQuery) ?? { value: trimmedQuery, label: trimmedQuery };
+      setPicked((m) => new Map(m).set(created.value, created));
+      commit(multiple ? (selected.includes(created.value) ? selected : [...selected, created.value]) : [created.value]);
+      setQuery(null);
+      onInputChange?.('');
+      if (!multiple) setOpen(false);
+      return;
+    }
     setPicked((m) => new Map(m).set(option.value, option));
     if (!multiple) {
       commit([option.value]);
@@ -255,6 +276,21 @@ export const Combobox = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Combo
               {name ? selected.map((v) => <input key={v} type="hidden" name={name} value={v} />) : null}
               {name && selected.length === 0 && !multiple ? <input type="hidden" name={name} value="" /> : null}
               {loading ? <Spinner size="sm" decorative className="ui-combobox__spinner" /> : null}
+              {clearable && selected.length > 0 && !disabled ? (
+                <button
+                  type="button"
+                  className="ui-combobox__clear"
+                  aria-label={locale.clearSelection ?? 'Clear selection'}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    commit([]);
+                    setQuery(null);
+                    inputRef.current?.focus();
+                  }}
+                >
+                  <XIcon size={14} />
+                </button>
+              ) : null}
               <span
                 className="ui-input__adornment ui-combobox__toggle"
                 aria-hidden="true"
@@ -305,27 +341,35 @@ export const Combobox = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Combo
                   </li>
                 ) : (
                   visible.map((o, i) => {
-                    const isSelected = selected.includes(o.value);
-                    return (
-                      // Keyboard selection runs through the input (aria-activedescendant), so options only need clicks.
-                      // eslint-disable-next-line jsx-a11y/click-events-have-key-events
-                      <li
-                        key={o.value}
-                        id={`${listId}-opt-${i}`}
-                        role="option"
-                        aria-selected={isSelected}
-                        aria-disabled={o.disabled || undefined}
-                        data-highlighted={i === active ? '' : undefined}
-                        data-disabled={o.disabled ? '' : undefined}
-                        className="ui-menu-item"
-                        onMouseDown={(e) => e.preventDefault()}
-                        onMouseMove={() => !o.disabled && setActive(i)}
-                        onClick={() => choose(o)}
-                      >
-                        <span className="ui-menu-item__text">
-                          {o.label}
-                          {o.description ? <span className="ui-menu-item__description">{o.description}</span> : null}
-                        </span>
+                      const isCreate = canCreate && o.value === `__create__:${trimmedQuery}`;
+                      const isSelected = !isCreate && selected.includes(o.value);
+                      return (
+                        // Keyboard selection runs through the input (aria-activedescendant), so options only need clicks.
+                        // eslint-disable-next-line jsx-a11y/click-events-have-key-events
+                        <li
+                          key={o.value}
+                          id={`${listId}-opt-${i}`}
+                          role="option"
+                          aria-selected={isSelected}
+                          aria-disabled={o.disabled || undefined}
+                          data-highlighted={i === active ? '' : undefined}
+                          data-disabled={o.disabled ? '' : undefined}
+                          data-create={isCreate || undefined}
+                          className="ui-menu-item"
+                          onMouseDown={(e) => e.preventDefault()}
+                          onMouseMove={() => !o.disabled && setActive(i)}
+                          onClick={() => choose(o)}
+                        >
+                          <span className="ui-menu-item__text">
+                            {isCreate ? (
+                              <span className="ui-combobox__create-text">
+                                <PlusIcon size={14} /> {o.label}
+                              </span>
+                            ) : (
+                              o.label
+                            )}
+                            {o.description ? <span className="ui-menu-item__description">{o.description}</span> : null}
+                          </span>
                         {isSelected ? (
                           <span className="ui-menu-item__indicator">
                             <CheckIcon size="sm" />

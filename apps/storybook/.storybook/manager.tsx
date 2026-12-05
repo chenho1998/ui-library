@@ -56,13 +56,29 @@ const darkTheme = create({
 
 const THEME_SWATCHES = [
   { id: 'default', label: 'Default', dot: '#2c5df5' },
-  { id: 'violet', label: 'Violet', dot: '#7c3aed' },
-  { id: 'teal', label: 'Teal', dot: '#0d9488' },
+  { id: 'editorial', label: 'Editorial', dot: '#b83b2a' },
+  { id: 'terminal', label: 'Terminal', dot: '#10b981' },
   { id: 'anime', label: 'Anime', dot: '#ff2e88' },
   { id: 'pixel', label: 'Pixel', dot: '#3d5afe' },
   { id: 'brutalist', label: 'Brutalist', dot: '#eab308' },
   { id: 'sketch', label: 'Sketch', dot: '#2457c5' },
   { id: 'neon', label: 'Neon', dot: '#d946ef' },
+] as const;
+
+const DENSITY_OPTIONS = [
+  { id: '0.9', label: '0.9×', title: 'Compact density (0.9× — 36px controls)' },
+  { id: '1', label: '1×', title: 'Default density (1× — 40px controls)' },
+  { id: '1.1', label: '1.1×', title: 'Comfortable density (1.1× — 44px controls)' },
+] as const;
+
+const FONT_OPTIONS = [
+  { id: 'theme', label: 'Auto', title: "Use each theme's default font" },
+  { id: 'roboto', label: 'Roboto', title: 'Roboto (FONT_STACKS.roboto)' },
+  { id: 'plusJakartaSans', label: 'Jakarta', title: 'Plus Jakarta Sans (FONT_STACKS.plusJakartaSans)' },
+  { id: 'dmSans', label: 'DM Sans', title: 'DM Sans (FONT_STACKS.dmSans)' },
+  { id: 'ibmPlexSans', label: 'Plex', title: 'IBM Plex Sans (FONT_STACKS.ibmPlexSans)' },
+  { id: 'lora', label: 'Lora', title: 'Lora Serif (FONT_STACKS.lora)' },
+  { id: 'openDyslexic', label: 'Dyslexic', title: 'OpenDyslexic (FONT_STACKS.openDyslexic)' },
 ] as const;
 
 function SunSvg() {
@@ -94,7 +110,8 @@ function resolveScheme(raw: unknown): 'light' | 'dark' {
  * Custom inline toolbar (zero dropdowns):
  * - Direct Light / Dark segmented toggle (syncs BOTH Manager shell and Docs/Canvas iframe)
  * - Direct inline Theme colour-dot pills (1 click switches all 8 themes)
- * - Direct 1-click OpenDyslexic font toggle
+ * - Direct inline Density segmented switch (0.9× Compact / 1× Default / 1.1× Comfortable)
+ * - Direct inline Font family switch (Auto, Roboto, Jakarta, DM Sans, Plex, Lora, Dyslexic)
  */
 function InlinePreviewToolbar() {
   const [globals, updateGlobals] = useGlobals();
@@ -102,7 +119,9 @@ function InlinePreviewToolbar() {
 
   const scheme = resolveScheme(globals.scheme);
   const currentTheme = (globals.theme as string) || 'default';
-  const isDyslexic = globals.font === 'openDyslexic';
+  const currentScaling = globals.scaling === '0.9' || globals.scaling === '1.1' ? globals.scaling : '1';
+  const currentFont = FONT_OPTIONS.some((f) => f.id === globals.font) ? (globals.font as string) : 'theme';
+  const currentDir = globals.dir === 'rtl' ? 'rtl' : 'ltr';
 
   React.useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -161,17 +180,67 @@ function InlinePreviewToolbar() {
 
       <span className="ui-tb-sep" aria-hidden="true" />
 
-      {/* Direct 1-click OpenDyslexic toggle */}
-      <button
-        type="button"
-        className={`ui-tb-font-btn${isDyslexic ? ' is-active' : ''}`}
-        aria-pressed={isDyslexic}
-        onClick={() => updateGlobals({ font: isDyslexic ? 'theme' : 'openDyslexic' })}
-        title="Toggle OpenDyslexic font everywhere"
-      >
-        <span className="ui-tb-aa" aria-hidden="true">Aa</span>
-        <span>Dyslexic</span>
-      </button>
+      {/* Direct inline Density switch (0.9× / 1× / 1.1×) */}
+      <div className="ui-tb-segment" role="group" aria-label="Density">
+        {DENSITY_OPTIONS.map((d) => {
+          const active = currentScaling === d.id;
+          return (
+            <button
+              key={d.id}
+              type="button"
+              className={`ui-tb-density-btn${active ? ' is-active' : ''}`}
+              aria-pressed={active}
+              onClick={() => updateGlobals({ scaling: d.id })}
+              title={d.title}
+            >
+              {d.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <span className="ui-tb-sep" aria-hidden="true" />
+
+      {/* Direct inline Font family switch */}
+      <div className="ui-tb-fonts" role="group" aria-label="Font family">
+        <span className="ui-tb-aa-chip" aria-hidden="true">Aa</span>
+        {FONT_OPTIONS.map((f) => {
+          const active = currentFont === f.id;
+          return (
+            <button
+              key={f.id}
+              type="button"
+              className={`ui-tb-font-pill${active ? ' is-active' : ''}`}
+              aria-pressed={active}
+              onClick={() => updateGlobals({ font: f.id })}
+              title={f.title}
+            >
+              {f.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <span className="ui-tb-sep" aria-hidden="true" />
+
+      {/* Direct inline Direction switch (LTR / RTL) */}
+      <div className="ui-tb-segment" role="group" aria-label="Direction">
+        {(['ltr', 'rtl'] as const).map((d) => {
+          const active = currentDir === d;
+          return (
+            <button
+              key={d}
+              type="button"
+              className={`ui-tb-density-btn${active ? ' is-active' : ''}`}
+              aria-pressed={active}
+              onClick={() => updateGlobals({ dir: d })}
+              title={d === 'rtl' ? 'Right-to-left direction (dir="rtl")' : 'Left-to-right direction (dir="ltr")'}
+            >
+              {d.toUpperCase()}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -203,10 +272,11 @@ addons.setConfig({
     renderLabel: (item) => {
       const tags = (item as { tags?: string[] }).tags;
       const isLeaf = item.type === 'docs' || item.type === 'story' || item.type === 'component';
-      return isLeaf && tags?.includes('new') ? (
+      const badge = tags?.includes('v04') ? 'v0.4' : tags?.includes('new') ? 'v0.3' : null;
+      return isLeaf && badge ? (
         <span className="ui-sb-label">
           <span className="ui-sb-name">{item.name}</span>
-          <span className="ui-sb-badge">v0.3</span>
+          <span className="ui-sb-badge">{badge}</span>
         </span>
       ) : (
         item.name

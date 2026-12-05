@@ -3,6 +3,12 @@
 // The library ships no font files: install a face in your app (the Fontsource package is named per stack) and import it once.
 
 export const INTER = "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+export const ROBOTO = "Roboto, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+export const PLUS_JAKARTA_SANS = "'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+export const DM_SANS = "'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+export const IBM_PLEX_SANS = "'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+export const LORA = "Lora, ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif";
+export const JETBRAINS_MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 export const SYSTEM = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 export const OPEN_DYSLEXIC = "OpenDyslexic, 'Comic Sans MS', ui-sans-serif, system-ui, sans-serif";
 export const M_PLUS_ROUNDED = "'M PLUS Rounded 1c', ui-rounded, 'Hiragino Maru Gothic ProN', ui-sans-serif, system-ui, sans-serif";
@@ -18,6 +24,18 @@ export const EXO_2 = "'Exo 2', ui-sans-serif, system-ui, sans-serif";
 export const FONT_STACKS = {
   /** The default: Inter, then the platform UI font. Package: `@fontsource/inter`. */
   inter: INTER,
+  /** Neo-grotesque Material UI classic. Package: `@fontsource/roboto`. */
+  roboto: ROBOTO,
+  /** Modern geometric UI sans. Package: `@fontsource/plus-jakarta-sans`. */
+  plusJakartaSans: PLUS_JAKARTA_SANS,
+  /** Low-contrast geometric UI sans. Package: `@fontsource/dm-sans`. */
+  dmSans: DM_SANS,
+  /** Technical grotesque with crisp legibility. Package: `@fontsource/ibm-plex-sans`. */
+  ibmPlexSans: IBM_PLEX_SANS,
+  /** Contemporary editorial serif. Package: `@fontsource/lora`. */
+  lora: LORA,
+  /** Developer monospace stack. Package: `@fontsource/jetbrains-mono`. */
+  jetbrainsMono: JETBRAINS_MONO,
   /** No web font at all. */
   system: SYSTEM,
   /** Dyslexia-friendly face (SIL Open Font License). Package: `@fontsource/opendyslexic`. */
