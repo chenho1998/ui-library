@@ -58,8 +58,8 @@
   .sb-bar button[aria-label='Vision filter'],
   .sb-bar button[aria-label='Change zoom level'],
   .sb-bar button[aria-label='Viewport size'],
-  .sb-bar button[aria-label*='editor' i],
-  .sb-bar button[title*='editor' i] {
+  .sb-bar button:not(.ui-tb-theme-btn)[aria-label*='editor' i],
+  .sb-bar button:not(.ui-tb-theme-btn)[title*='editor' i] {
     display: none !important;
   }
 
