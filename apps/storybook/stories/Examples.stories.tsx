@@ -203,7 +203,9 @@ export const SettingsPage: Story = {
                       title="Delete this workspace?"
                       description="This removes 12 projects and 8 members. You can't undo this."
                       confirmLabel="Delete workspace"
-                      onConfirm={() => toast.error('Workspace scheduled for deletion')}
+                      onConfirm={() => {
+                        toast.error('Workspace scheduled for deletion');
+                      }}
                     />
                   </Stack>
                 </Card>

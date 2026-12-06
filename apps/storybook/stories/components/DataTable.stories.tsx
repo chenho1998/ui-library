@@ -50,7 +50,7 @@ const columns: DataTableColumn<Member>[] = [
 
 const meta = {
   title: 'Data Display/DataTable',
-  component: DataTable,
+  component: DataTable<Member>,
   tags: ['new'],
   args: {
     caption: 'Workspace members',
@@ -62,6 +62,9 @@ const meta = {
     stickyHeader: false,
   },
   argTypes: {
+    columns: { control: false, table: { disable: true } },
+    data: { control: false, table: { disable: true } },
+    rowKey: { control: false, table: { disable: true } },
     density: { control: 'inline-radio', options: ['default', 'compact'] },
     pageSize: { control: { type: 'number', min: 2, max: 10 } },
     searchable: { control: 'boolean' },
@@ -82,6 +85,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
+  args: { columns, data: members, rowKey: (r: Member) => r.id },
   render: (args) => (
     <DemoFrame
       title="Workspace members"

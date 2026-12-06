@@ -5,6 +5,8 @@ type Scale = Record<string, string>;
 export interface ThemeOptions {
   /** One brand colour; the full 50–950 palette and the accent tokens are generated from it. */
   brand?: string;
+  /** Optional neutral seed colour; generates the 50–950 `--ui-neutral-*` scale. */
+  neutral?: string;
   /** Global token overrides, e.g. `{ radius: { md: '6px' }, font: { sans: 'Geist, system-ui' } }`. */
   tokens?: {
     radius?: Scale;
@@ -51,6 +53,10 @@ export function createTheme(options: ThemeOptions = {}): Theme {
   if (options.brand) {
     const palette = generatePalette(options.brand);
     for (const [step, hex] of Object.entries(palette)) vars[v(`brand-${step}`)] = hex;
+  }
+  if (options.neutral) {
+    const palette = generatePalette(options.neutral);
+    for (const [step, hex] of Object.entries(palette)) vars[v(`neutral-${step}`)] = hex;
   }
   const { tokens = {} } = options;
   for (const group of ['radius', 'space', 'shadow'] as const) {

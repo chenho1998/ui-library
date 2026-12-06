@@ -111,20 +111,17 @@ export const Dashboard: Story = {
                 <Timeline>
                   <Timeline.Item
                     title="Invoice INV-2041 paid"
-                    description="RM 2,058 settled via FPX"
                     time="10:24"
                     tone="success"
                     icon={<CheckIcon size="sm" />}
                   />
                   <Timeline.Item
                     title="Wei Ling joined the workspace"
-                    description="Assigned Editor role in Design System"
                     time="09:12"
                     tone="accent"
                   />
                   <Timeline.Item
                     title="Brand refresh moved to Review"
-                    description="16 visual regression checks passed"
                     time="Yesterday"
                   />
                 </Timeline>

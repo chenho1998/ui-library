@@ -490,7 +490,7 @@ const GUIDE_CARDS = [
 function buildStudioSnippet(themeId: string, fontId: string, scalingId: string, scheme: ColorScheme): string {
   const themeEntry = STUDIO_THEMES.find((t) => t.id === themeId) ?? STUDIO_THEMES[0]!;
   const fontEntry = STUDIO_FONTS.find((f) => f.id === fontId) ?? STUDIO_FONTS[0]!;
-  let expr = themeEntry.expr;
+  let expr: string = themeEntry.expr;
   if (fontEntry.stackKey) {
     expr = `withFont(${expr}, FONT_STACKS.${fontEntry.stackKey})`;
   }

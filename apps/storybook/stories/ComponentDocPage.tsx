@@ -5,7 +5,7 @@ import {
 } from '@yourorg/ui';
 import { DocFooterNav, navigateTop, useDocsGlobals } from './DocsChrome';
 import {
-  CURRENT_VERSION,
+  PACKAGE_VERSIONS,
   componentRegistry,
   githubBlobUrl,
   githubHistoryUrl,
@@ -217,7 +217,7 @@ export function ComponentDocPage() {
                   className="ui-doc-header__version"
                   title="View version & commit history on GitHub"
                 >
-                  {meta?.version ?? CURRENT_VERSION}
+                  {PACKAGE_VERSIONS[packageName]}
                 </a>
                 {meta ? <span className="ui-doc-header__since">Added in {meta.since}</span> : null}
               </dd>

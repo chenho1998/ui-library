@@ -1,6 +1,6 @@
 {
   "name": "@yourorg/tokens",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "description": "Design tokens for @yourorg/ui: CSS variables, TS constants and the palette generator",
   "type": "module",
   "sideEffects": ["*.css"],
