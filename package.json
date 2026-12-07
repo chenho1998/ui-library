@@ -9,7 +9,7 @@
   "scripts": {
     "build": "pnpm --filter @yourorg/tokens build && pnpm --filter @yourorg/icons build && pnpm --filter @yourorg/ui build",
     "test": "pnpm --filter @yourorg/ui test",
-    "typecheck": "pnpm --filter @yourorg/icons typecheck && pnpm --filter @yourorg/ui typecheck",
+    "typecheck": "pnpm --filter @yourorg/icons typecheck && pnpm --filter @yourorg/ui typecheck && pnpm --filter @yourorg/storybook typecheck",
     "lint": "eslint . && stylelint \"packages/**/*.css\"",
     "storybook": "pnpm --filter @yourorg/storybook dev",
     "build-storybook": "pnpm --filter @yourorg/storybook build",

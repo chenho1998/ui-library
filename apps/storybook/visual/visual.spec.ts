@@ -3,11 +3,14 @@ import { expect, test } from '@playwright/test';
 interface VisualCase {
   name: string;
   id: string;
+  viewMode?: 'story' | 'docs';
   scheme?: 'light' | 'dark';
   theme?: 'default' | 'editorial' | 'terminal' | 'anime' | 'pixel' | 'brutalist' | 'sketch' | 'neon';
 }
 
 const cases: VisualCase[] = [
+  { name: 'button-docs-light', id: 'inputs-actions-button--docs', viewMode: 'docs', scheme: 'light' },
+  { name: 'button-docs-dark', id: 'inputs-actions-button--docs', viewMode: 'docs', scheme: 'dark' },
   { name: 'button-variants-light', id: 'inputs-actions-button--variants', scheme: 'light' },
   { name: 'button-variants-dark', id: 'inputs-actions-button--variants', scheme: 'dark' },
   { name: 'forms-textfields-light', id: 'inputs-actions-text-forms--text-fields', scheme: 'light' },
@@ -37,13 +40,21 @@ for (const c of cases) {
       if (res.status() >= 400) errors.push(`${res.status()} ${res.url()}`);
     });
 
-    const globals = `scheme:${c.scheme ?? 'light'};theme:${c.theme ?? 'default'};font:theme`;
-    await page.goto(`/iframe.html?id=${c.id}&viewMode=story&globals=${encodeURIComponent(globals)}`, {
+    const viewMode = c.viewMode ?? 'story';
+    const scheme = c.scheme ?? 'light';
+    const globals = `scheme:${scheme};theme:${c.theme ?? 'default'};font:theme`;
+    await page.goto(`/iframe.html?id=${c.id}&viewMode=${viewMode}&globals=${encodeURIComponent(globals)}`, {
       waitUntil: 'networkidle',
     });
 
-    const root = page.locator('#storybook-root .ui-theme').first();
-    await expect(root).toBeVisible();
+    if (viewMode === 'docs') {
+      await expect(page.locator('#storybook-docs .ui-doc-page')).toBeVisible();
+      await expect(page.locator('#storybook-docs .sbdocs-preview .ui-theme').first()).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('data-ui-docs-scheme', scheme);
+    } else {
+      const root = page.locator('#storybook-root .ui-theme').first();
+      await expect(root).toBeVisible();
+    }
     await page.evaluate(() => document.fonts.ready);
 
     expect(errors, `Console/page errors in ${c.name}`).toEqual([]);

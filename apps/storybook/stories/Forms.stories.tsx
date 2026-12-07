@@ -175,7 +175,7 @@ export const Choices: Story = {
         title="Checkboxes, radios, switches & sliders"
         description="Indeterminate checkboxes, radio groups, toggle switches, and single/range sliders."
       >
-        <Grid minChildWidth="240px" gap={7}>
+        <Grid minChildWidth="240px" gap={6}>
           <Stack gap={3}>
             <Checkbox
               label="All notifications"

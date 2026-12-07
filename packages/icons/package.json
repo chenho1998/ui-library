@@ -1,6 +1,6 @@
 {
   "name": "@yourorg/icons",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "description": "Tree-shakeable SVG icons and createIcon helper for @yourorg/ui",
   "type": "module",
   "sideEffects": false,

@@ -93,9 +93,14 @@ describe('withFont', () => {
     expect(themed.vars['--ui-font-display']).toBeUndefined();
   });
 
-  it('createTheme accepts display fonts and a component style', () => {
-    const theme = createTheme({ style: 'anime', tokens: { font: { display: 'Georgia, serif', displayWeight: 600 } } });
+  it('createTheme accepts display fonts, neutral seed and a component style', () => {
+    const theme = createTheme({
+      neutral: '#64748b',
+      style: 'anime',
+      tokens: { font: { display: 'Georgia, serif', displayWeight: 600 } },
+    });
     expect(theme).toMatchObject({ style: 'anime', vars: { '--ui-font-display': 'Georgia, serif', '--ui-font-display-weight': '600' } });
+    expect(theme.vars['--ui-neutral-500']).toMatch(/^#[0-9a-f]{6}$/i);
   });
 
   it('names the same families the Fontsource packages register', () => {

@@ -40,7 +40,7 @@ export const AuthenticationFlow: Story = {
             borderInlineEnd: '1px solid var(--ui-color-border)',
           }}
         >
-          <Stack gap={7} style={{ maxWidth: 460, width: '100%', margin: '0 auto' }}>
+          <Stack gap={6} style={{ maxWidth: 460, width: '100%', margin: '0 auto' }}>
             <Stack gap={4}>
               <Stack direction="row" gap={2} align="center">
                 <Badge tone="accent" variant="solid">Acme Cloud</Badge>
