@@ -128,7 +128,7 @@ export const Dashboard: Story = {
               </Card>
             </Grid>
             <Text size="sm" tone="secondary">
-              Tip: switch the Theme toolbar to anime, pixel, brutalist, sketch or neon — or press ⌘K to test CommandPalette.
+              Tip: switch the Theme toolbar to editorial, terminal, anime, pixel, brutalist, sketch or neon — or press ⌘K to test CommandPalette.
             </Text>
           </Stack>
         </main>

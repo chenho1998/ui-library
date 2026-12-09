@@ -94,8 +94,8 @@ Interactive components follow one consistent convention (powered by `useControll
 
 ## CSS cascade layers, modular bundles & Tailwind v4
 
-- **All-in-one bundle**: `@yourorg/ui/styles.css` (16.5 KB gzip) includes tokens, all 63 components, and the 5 expressive themes (`animeTheme`, `pixelTheme`, `brutalistTheme`, `sketchTheme`, `neonTheme`) inside `@layer ui.reset, ui.tokens, ui.components`.
-- **Lean core bundle**: Import `@yourorg/ui/core.css` (15.6 KB gzip) when your app only uses the default or `createTheme()` palettes, and load `@yourorg/ui/expressive.css` only where needed.
+- **All-in-one bundle**: `@yourorg/ui/styles.css` (16.8 KB gzip) includes tokens, all 63 components, and the 7 expressive themes (`editorialTheme`, `terminalTheme`, `animeTheme`, `pixelTheme`, `brutalistTheme`, `sketchTheme`, `neonTheme`) inside `@layer ui.reset, ui.tokens, ui.components`.
+- **Lean core bundle**: Import `@yourorg/ui/core.css` (15.4 KB gzip) when your app only uses the default or `createTheme()` palettes, and load `@yourorg/ui/expressive.css` only where needed.
 - **Tailwind CSS v4 bridge**: Import `@yourorg/tokens/tailwind.css` after `@yourorg/ui/core.css` to expose every semantic token as native Tailwind utilities (`bg-ui-accent`, `text-ui-text-secondary`, `rounded-ui-md`, `shadow-ui-sm`).
 
 ## Internationalization (`LOCALES`) & RTL (`dir="rtl"`)

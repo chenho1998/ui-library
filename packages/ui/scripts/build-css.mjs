@@ -24,13 +24,13 @@ const coreParts = [
   'overlays/more.css',
   'data/more.css',
   'styles/extra.css',
-  'styles/themes.css',
 ];
-const expressivePart = `/* styles/expressive.css */\n` + readFileSync(join(root, 'src/styles/expressive.css'), 'utf8');
-const coreComponents = coreParts.map((p) => `/* ${p} */\n` + readFileSync(join(root, 'src', p), 'utf8')).join('\n');
-const allComponents = [...coreParts.slice(0, -1), 'styles/expressive.css', 'styles/themes.css']
-  .map((p) => `/* ${p} */\n` + readFileSync(join(root, 'src', p), 'utf8'))
-  .join('\n');
+// Expressive themes only: the shared [data-ui-style] recipe plus per-theme effects (they never match without a style).
+const expressiveParts = ['styles/expressive.css', 'styles/themes.css'];
+const read = (parts) => parts.map((p) => `/* ${p} */\n` + readFileSync(join(root, 'src', p), 'utf8')).join('\n');
+const expressivePart = read(expressiveParts);
+const coreComponents = read(coreParts);
+const allComponents = read([...coreParts, ...expressiveParts]);
 
 const coreSource = `@layer ui.reset, ui.tokens, ui.components;\n${tokens}\n@layer ui.components {\n${coreComponents}\n}\n`;
 const expressiveSource = `@layer ui.components {\n${expressivePart}\n}\n`;
@@ -50,7 +50,7 @@ writeFileSync(join(root, 'dist/styles.css'), out);
 
 const coreGz = gzipSync(coreOut).length / 1024;
 const gz = gzipSync(out).length / 1024;
-// Core CSS excludes the 5 optional art-direction themes; full styles.css includes everything (raised from 16 KB in v0.4).
+// Core CSS excludes the 7 built-in expressive themes; full styles.css includes everything (raised from 16 KB in v0.4).
 const CORE_BUDGET_KB = 16;
 const BUDGET_KB = 18;
 console.log(`core.css written (${(coreOut.length / 1024).toFixed(1)} KB, ${coreGz.toFixed(1)} KB gzipped, budget ${CORE_BUDGET_KB} KB)`);
