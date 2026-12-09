@@ -43,6 +43,9 @@ import '@fontsource/lora/400.css';
 import '@fontsource/lora/500.css';
 import '@fontsource/lora/600.css';
 import '@fontsource/lora/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/jetbrains-mono/700.css';
 
 /** Strip Storybook's internal `<DemoFrame ...>` shell from auto-generated Playground snippets so Show/Copy Code yields clean JSX. */
 function unwrapDemoFrameSource(src: string): string {

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="296" viewBox="0 0 970 296">
+  <rect width="970" height="296" rx="18" fill="#faf5f8"/>
+  <text x="24" y="32" font-family="ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif" font-size="18.5" font-weight="800" fill="#2b0f2e">Anime Character-Archetype Sub-Palettes (createTheme + style: 'anime')</text>
+  <text x="24" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#6b5b70">All four variants keep cel-shading, 2.5 px ink outlines, screentone, sparkles, and anime cursors while shifting character colours.</text>
+  
+      <g transform="translate(24, 66)">
+        <rect x="0" y="0" width="220" height="210" rx="14" fill="#fff7fb" stroke="#e2d6e5" stroke-width="1.4"/>
+        <path d="M0 116 H220 V196 A14 14 0 0 1 206 210 H14 A14 14 0 0 1 0 196 Z" fill="#180d1d"/>
+
+        <rect x="14" y="13" width="32" height="32" rx="10" fill="#ffffff" stroke="#2b0f2e" stroke-width="1.8"/>
+        <g transform="translate(14, 13)"><path d="M16 5 L18.5 11.5 L25.5 12 L20 16.5 L21.8 23.5 L16 19.6 L10.2 23.5 L12 16.5 L6.5 12 L13.5 11.5 Z" fill="#ffb300" stroke="#2b0f2e" stroke-width="1.7" stroke-linejoin="round"/></g>
+        <text x="54" y="26" font-family="ui-rounded, system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#2b0f2e">Magical Sakura</text>
+        <text x="54" y="41" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.2" fill="#5e5468">Built-in · Magical Girl</text>
+
+        <g transform="translate(14, 58)">
+          <rect x="2.2" y="2.2" width="94" height="28" rx="8" fill="#2b0f2e"/>
+          <rect x="0" y="0" width="94" height="28" rx="8" fill="#cb0567" stroke="#2b0f2e" stroke-width="2"/>
+          <rect x="3" y="3" width="88" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.28"/>
+          <text x="47" y="18" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="11" font-weight="800" fill="#ffffff">Transform</text>
+          <path d="M94 -5 L95.8 -1 L100 0.8 L95.8 2.6 L94 6.6 L92.2 2.6 L88 0.8 L92.2 -1 Z" fill="#ffb300"/>
+
+          <rect x="108" y="5" width="80" height="18" rx="9" fill="#ffffff" stroke="#2b0f2e" stroke-width="1.8"/>
+          <text x="148" y="17.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="#2b0f2e">#ff2e88</text>
+        </g>
+
+        <g transform="translate(14, 128)">
+          <rect x="2.5" y="2.5" width="190" height="66" rx="10" fill="#cb0567"/>
+          <rect x="0" y="0" width="190" height="66" rx="10" fill="#231428" stroke="#ffd9ec" stroke-width="2"/>
+          <text x="12" y="21" font-family="ui-rounded, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#ffd9ec">Dark · #cb0567</text>
+          <rect x="12" y="32" width="86" height="22" rx="7" fill="#cb0567" stroke="#ffd9ec" stroke-width="1.7"/>
+          <rect x="14.5" y="34.5" width="81" height="5.5" rx="2.5" fill="#ffffff" fill-opacity="0.26"/>
+          <text x="55" y="46.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff">Publish</text>
+          <path d="M99 27 L100.5 30.4 L104 31.8 L100.5 33.2 L99 36.6 L97.5 33.2 L94 31.8 L97.5 30.4 Z" fill="#ffe066"/>
+          <circle cx="168" cy="43" r="7" fill="#ffe066" stroke="#ffd9ec" stroke-width="1.5"/>
+        </g>
+      </g>
+    
+
+      <g transform="translate(258, 66)">
+        <rect x="0" y="0" width="220" height="210" rx="14" fill="#f2fdfb" stroke="#e2d6e5" stroke-width="1.4"/>
+        <path d="M0 116 H220 V196 A14 14 0 0 1 206 210 H14 A14 14 0 0 1 0 196 Z" fill="#09191b"/>
+
+        <rect x="14" y="13" width="32" height="32" rx="10" fill="#ffffff" stroke="#0b282b" stroke-width="1.8"/>
+        <g transform="translate(14, 13)"><g><path d="M9 17 V14 A7 7 0 0 1 23 14 V17" fill="none" stroke="#00a896" stroke-width="2.6" stroke-linecap="round"/><rect x="6.5" y="14" width="4.5" height="7.5" rx="2" fill="#ff2e88" stroke="#0b282b" stroke-width="1.5"/><rect x="21" y="14" width="4.5" height="7.5" rx="2" fill="#ff2e88" stroke="#0b282b" stroke-width="1.5"/></g></g>
+        <text x="54" y="26" font-family="ui-rounded, system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#0b282b">Cyber Idol</text>
+        <text x="54" y="41" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.2" fill="#5e5468">Virtual Singer · Teal</text>
+
+        <g transform="translate(14, 58)">
+          <rect x="2.2" y="2.2" width="94" height="28" rx="8" fill="#0b282b"/>
+          <rect x="0" y="0" width="94" height="28" rx="8" fill="#007f73" stroke="#0b282b" stroke-width="2"/>
+          <rect x="3" y="3" width="88" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.28"/>
+          <text x="47" y="18" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="11" font-weight="800" fill="#ffffff">Transform</text>
+          <path d="M94 -5 L95.8 -1 L100 0.8 L95.8 2.6 L94 6.6 L92.2 2.6 L88 0.8 L92.2 -1 Z" fill="#ff2e88"/>
+
+          <rect x="108" y="5" width="80" height="18" rx="9" fill="#ffffff" stroke="#0b282b" stroke-width="1.8"/>
+          <text x="148" y="17.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="#0b282b">#00a896</text>
+        </g>
+
+        <g transform="translate(14, 128)">
+          <rect x="2.5" y="2.5" width="190" height="66" rx="10" fill="#00a896"/>
+          <rect x="0" y="0" width="190" height="66" rx="10" fill="#102629" stroke="#c8fff9" stroke-width="2"/>
+          <text x="12" y="21" font-family="ui-rounded, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#c8fff9">Dark · #00a896</text>
+          <rect x="12" y="32" width="86" height="22" rx="7" fill="#007f73" stroke="#c8fff9" stroke-width="1.7"/>
+          <rect x="14.5" y="34.5" width="81" height="5.5" rx="2.5" fill="#ffffff" fill-opacity="0.26"/>
+          <text x="55" y="46.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff">Publish</text>
+          <path d="M99 27 L100.5 30.4 L104 31.8 L100.5 33.2 L99 36.6 L97.5 33.2 L94 31.8 L97.5 30.4 Z" fill="#ff7eb6"/>
+          <circle cx="168" cy="43" r="7" fill="#ff7eb6" stroke="#c8fff9" stroke-width="1.5"/>
+        </g>
+      </g>
+    
+
+      <g transform="translate(492, 66)">
+        <rect x="0" y="0" width="220" height="210" rx="14" fill="#fff5f5" stroke="#e2d6e5" stroke-width="1.4"/>
+        <path d="M0 116 H220 V196 A14 14 0 0 1 206 210 H14 A14 14 0 0 1 0 196 Z" fill="#1a0a0e"/>
+
+        <rect x="14" y="13" width="32" height="32" rx="10" fill="#ffffff" stroke="#1f0a10" stroke-width="1.8"/>
+        <g transform="translate(14, 13)"><path d="M16 5 C19 10 23 12.5 23 17.5 C23 21.5 19.8 24.5 16 24.5 C12.2 24.5 9 21.5 9 17.5 C9 14.5 11 12 12.5 10.5 C12.2 13 13.8 14 14.5 12 C14.5 9.5 15 7 16 5 Z" fill="#ff9500" stroke="#1f0a10" stroke-width="1.6" stroke-linejoin="round"/></g>
+        <text x="54" y="26" font-family="ui-rounded, system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#1f0a10">Shonen Flame</text>
+        <text x="54" y="41" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.2" fill="#5e5468">Battle Manga · Crimson</text>
+
+        <g transform="translate(14, 58)">
+          <rect x="2.2" y="2.2" width="94" height="28" rx="8" fill="#1f0a10"/>
+          <rect x="0" y="0" width="94" height="28" rx="8" fill="#be123c" stroke="#1f0a10" stroke-width="2"/>
+          <rect x="3" y="3" width="88" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.28"/>
+          <text x="47" y="18" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="11" font-weight="800" fill="#ffffff">Transform</text>
+          <path d="M94 -5 L95.8 -1 L100 0.8 L95.8 2.6 L94 6.6 L92.2 2.6 L88 0.8 L92.2 -1 Z" fill="#ff9500"/>
+
+          <rect x="108" y="5" width="80" height="18" rx="9" fill="#ffffff" stroke="#1f0a10" stroke-width="1.8"/>
+          <text x="148" y="17.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="#1f0a10">#e11d48</text>
+        </g>
+
+        <g transform="translate(14, 128)">
+          <rect x="2.5" y="2.5" width="190" height="66" rx="10" fill="#e11d48"/>
+          <rect x="0" y="0" width="190" height="66" rx="10" fill="#261117" stroke="#ffe4e8" stroke-width="2"/>
+          <text x="12" y="21" font-family="ui-rounded, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#ffe4e8">Dark · #e11d48</text>
+          <rect x="12" y="32" width="86" height="22" rx="7" fill="#be123c" stroke="#ffe4e8" stroke-width="1.7"/>
+          <rect x="14.5" y="34.5" width="81" height="5.5" rx="2.5" fill="#ffffff" fill-opacity="0.26"/>
+          <text x="55" y="46.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff">Publish</text>
+          <path d="M99 27 L100.5 30.4 L104 31.8 L100.5 33.2 L99 36.6 L97.5 33.2 L94 31.8 L97.5 30.4 Z" fill="#ffd166"/>
+          <circle cx="168" cy="43" r="7" fill="#ffd166" stroke="#ffe4e8" stroke-width="1.5"/>
+        </g>
+      </g>
+    
+
+      <g transform="translate(726, 66)">
+        <rect x="0" y="0" width="220" height="210" rx="14" fill="#f8f5ff" stroke="#e2d6e5" stroke-width="1.4"/>
+        <path d="M0 116 H220 V196 A14 14 0 0 1 206 210 H14 A14 14 0 0 1 0 196 Z" fill="#120b20"/>
+
+        <rect x="14" y="13" width="32" height="32" rx="10" fill="#ffffff" stroke="#1e1035" stroke-width="1.8"/>
+        <g transform="translate(14, 13)"><g><path d="M8.5 15 L8 7.5 L13.8 11 L18.2 11 L24 7.5 L23.5 15 C23.5 20 19.5 23.5 16 24.5 C12.5 23.5 8.5 20 8.5 15 Z" fill="#fff7fb" stroke="#1e1035" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 15.5 Q13 14 14.5 15.5 M17.5 15.5 Q19 14 20.5 15.5" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="19.8" r="1.4" fill="#f59e0b"/></g></g>
+        <text x="54" y="26" font-family="ui-rounded, system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#1e1035">Spirit Kitsune</text>
+        <text x="54" y="41" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.2" fill="#5e5468">Mystic Shrine · Violet</text>
+
+        <g transform="translate(14, 58)">
+          <rect x="2.2" y="2.2" width="94" height="28" rx="8" fill="#1e1035"/>
+          <rect x="0" y="0" width="94" height="28" rx="8" fill="#6d28d9" stroke="#1e1035" stroke-width="2"/>
+          <rect x="3" y="3" width="88" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.28"/>
+          <text x="47" y="18" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="11" font-weight="800" fill="#ffffff">Transform</text>
+          <path d="M94 -5 L95.8 -1 L100 0.8 L95.8 2.6 L94 6.6 L92.2 2.6 L88 0.8 L92.2 -1 Z" fill="#f59e0b"/>
+
+          <rect x="108" y="5" width="80" height="18" rx="9" fill="#ffffff" stroke="#1e1035" stroke-width="1.8"/>
+          <text x="148" y="17.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="#1e1035">#7c3aed</text>
+        </g>
+
+        <g transform="translate(14, 128)">
+          <rect x="2.5" y="2.5" width="190" height="66" rx="10" fill="#7c3aed"/>
+          <rect x="0" y="0" width="190" height="66" rx="10" fill="#1c1230" stroke="#ede9fe" stroke-width="2"/>
+          <text x="12" y="21" font-family="ui-rounded, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#ede9fe">Dark · #7c3aed</text>
+          <rect x="12" y="32" width="86" height="22" rx="7" fill="#6d28d9" stroke="#ede9fe" stroke-width="1.7"/>
+          <rect x="14.5" y="34.5" width="81" height="5.5" rx="2.5" fill="#ffffff" fill-opacity="0.26"/>
+          <text x="55" y="46.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff">Publish</text>
+          <path d="M99 27 L100.5 30.4 L104 31.8 L100.5 33.2 L99 36.6 L97.5 33.2 L94 31.8 L97.5 30.4 Z" fill="#fde68a"/>
+          <circle cx="168" cy="43" r="7" fill="#fde68a" stroke="#ede9fe" stroke-width="1.5"/>
+        </g>
+      </g>
+    
+</svg>

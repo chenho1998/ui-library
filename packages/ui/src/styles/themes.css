@@ -52,7 +52,13 @@
   letter-spacing: -0.02em;
 }
 
-/* Terminal: subtle console prompt prefix on card titles & crisp phosphor hover glow */
+/* Terminal: console prompt prefix on card titles & crisp phosphor hover glow */
+[data-ui-style='terminal'] .ui-card__title::before {
+  content: '> ';
+  content: '> ' / '';
+  color: var(--ui-color-accent-text);
+}
+
 [data-ui-style='terminal'] .ui-button:is([data-variant='solid'], [data-variant='outline']) {
   letter-spacing: 0.05em;
 }

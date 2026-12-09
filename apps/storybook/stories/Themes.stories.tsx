@@ -18,15 +18,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const themes: Array<{ name: string; tag: string; theme?: Theme; code: string }> = [
-  { name: 'Default', tag: 'System', code: '<ThemeProvider>' },
-  { name: 'Editorial', tag: 'Broadsheet', theme: editorialTheme, code: 'theme={editorialTheme}' },
-  { name: 'Terminal', tag: 'CRT console', theme: terminalTheme, code: 'theme={terminalTheme}' },
-  { name: 'Anime', tag: 'Cel-shaded', theme: animeTheme, code: 'theme={animeTheme}' },
-  { name: 'Pixel', tag: '8-bit', theme: pixelTheme, code: 'theme={pixelTheme}' },
-  { name: 'Brutalist', tag: 'Neo-brutalist', theme: brutalistTheme, code: 'theme={brutalistTheme}' },
-  { name: 'Sketch', tag: 'Hand-drawn', theme: sketchTheme, code: 'theme={sketchTheme}' },
-  { name: 'Neon', tag: 'Synthwave', theme: neonTheme, code: 'theme={neonTheme}' },
+// Each theme is a personality: the same components, a different voice.
+const themes: Array<{ name: string; tag: string; persona: string; traits: string; theme?: Theme; code: string }> = [
+  { name: 'Default', tag: 'System', persona: 'The Professional', traits: 'Calm · Reliable · Intelligent', code: '<ThemeProvider>' },
+  { name: 'Editorial', tag: 'Broadsheet', persona: 'The Intellectual', traits: 'Elegant · Witty · Thoughtful', theme: editorialTheme, code: 'theme={editorialTheme}' },
+  { name: 'Terminal', tag: 'CRT console', persona: 'The Operator', traits: 'Logical · Efficient · Technical', theme: terminalTheme, code: 'theme={terminalTheme}' },
+  { name: 'Anime', tag: 'Cel-shaded', persona: 'The Cheerful Companion', traits: 'Cute · Expressive · Encouraging', theme: animeTheme, code: 'theme={animeTheme}' },
+  { name: 'Pixel', tag: '8-bit', persona: 'Game Master', traits: 'Playful · Adventurous · Competitive', theme: pixelTheme, code: 'theme={pixelTheme}' },
+  { name: 'Brutalist', tag: 'Neo-brutalist', persona: 'The Provocateur', traits: 'Bold · Blunt · Fearless', theme: brutalistTheme, code: 'theme={brutalistTheme}' },
+  { name: 'Sketch', tag: 'Hand-drawn', persona: 'The Thoughtful Teacher', traits: 'Curious · Warm · Creative', theme: sketchTheme, code: 'theme={sketchTheme}' },
+  { name: 'Neon', tag: 'Synthwave', persona: 'The Cyberpunk Maverick', traits: 'Mysterious · Cool · Futuristic', theme: neonTheme, code: 'theme={neonTheme}' },
 ];
 
 const densities = [
@@ -35,13 +36,17 @@ const densities = [
   { label: 'Comfortable', scaling: 1.1, note: '44 px controls' },
 ];
 
-function Sample({ name, tag, code }: { name: string; tag: string; code: string }) {
+function Sample({ name, tag, persona, traits, code }: { name: string; tag: string; persona: string; traits: string; code: string }) {
   return (
     <Card variant="outline" style={{ height: '100%' }}>
       <Stack gap={3}>
         <Stack direction="row" justify="between" align="center" gap={2}>
           <Heading level={3} size="lg">{name}</Heading>
           <Badge tone="accent" size="sm">{tag}</Badge>
+        </Stack>
+        <Stack gap={0}>
+          <Text weight="semibold" style={{ color: 'var(--ui-color-accent-text)' }}>{persona}</Text>
+          <Text size="xs" tone="secondary">{traits}</Text>
         </Stack>
         <code
           style={{
@@ -96,14 +101,16 @@ export const Gallery: Story = {
           }}
         >
           <Stack gap={1}>
-            <Heading level={1} size="xl">Themes gallery</Heading>
+            <Heading level={1} size="xl">One component library. Eight distinct personalities.</Heading>
             <Text size="sm" tone="secondary">
-              Every theme restyles all 63 components from a single <code>ThemeProvider</code> prop. Switch the Scheme toolbar to compare light and dark modes.
+              Same components, completely different vibes: every theme restyles all 63 components from a single <code>ThemeProvider</code> prop.
+              Switch the Scheme toolbar to compare light and dark modes.
             </Text>
           </Stack>
           <Stack direction="row" gap={2}>
             <Badge tone="accent">8 themes</Badge>
             <Badge tone="neutral" variant="outline">{scheme} mode</Badge>
+            <Badge tone="success" variant="outline">WCAG AA</Badge>
           </Stack>
         </div>
         <div
@@ -112,7 +119,7 @@ export const Gallery: Story = {
             gridTemplateColumns: 'repeat(auto-fill, minmax(max(265px, 25%), 1fr))',
           }}
         >
-          {themes.map(({ name, tag, theme, code }) => {
+          {themes.map(({ name, tag, persona, traits, theme, code }) => {
             const withSelectedFont = fontSpec
               ? withFont(theme, fontSpec.stack, fontSpec.displayWeight !== undefined ? { displayWeight: fontSpec.displayWeight } : undefined)
               : theme;
@@ -128,7 +135,7 @@ export const Gallery: Story = {
                   borderBlockEnd: '1px solid var(--ui-color-border)',
                 }}
               >
-                <Sample name={name} tag={tag} code={code} />
+                <Sample name={name} tag={tag} persona={persona} traits={traits} code={code} />
               </ThemeProvider>
             );
           })}

@@ -10,7 +10,7 @@ import {
 
 const SQUARE = { none: '0', sm: '0', md: '0', lg: '0', xl: '0', full: '0' };
 
-/** Hot-pink anime look: cel-shaded buttons, ink outlines, squashy offset shadows, sparkles, screentone, wavy links. */
+/** Hot-pink anime look: cel-shaded buttons, sakura-pink outlines, squashy offset shadows, sparkles, screentone, wavy links. */
 export const animeTheme = /* @__PURE__ */ createTheme({
   brand: '#ff2e88',
   style: 'anime',
@@ -34,7 +34,7 @@ export const animeTheme = /* @__PURE__ */ createTheme({
     'style-backdrop-size': '6px 6px',
   },
   colors: {
-    light: { bg: '#fff7fb', 'style-ink': '#2b0f2e', 'style-shadow': '#2b0f2e', 'anime-sparkle': '#ffb300' },
+    light: { bg: '#fff7fb', 'style-ink': '#e0337f', 'style-shadow': 'rgb(255 46 136 / 30%)', 'anime-sparkle': '#ffb300' },
     dark: {
       bg: '#180d1d', surface: '#231428', 'surface-subtle': '#2e1c35', 'surface-muted': '#3a2543', border: '#4a3354',
       'style-ink': '#ffd9ec', 'style-shadow': '#cb0567', 'anime-sparkle': '#ffe066',
@@ -71,7 +71,7 @@ export const pixelTheme = /* @__PURE__ */ createTheme({
   },
 });
 
-/** Neo-brutalist look: thick black borders, flat yellow, big hard shadows, square corners, uppercase buttons. */
+/** Neo-brutalist look: thick black borders, flat yellow, big hard shadows, square corners, heavy bold buttons. */
 export const brutalistTheme = /* @__PURE__ */ createTheme({
   brand: '#ffd400',
   style: 'brutalist',
@@ -81,7 +81,6 @@ export const brutalistTheme = /* @__PURE__ */ createTheme({
     'style-offset': '5px',
     'style-press': 'translate(3px, 3px)',
     'style-raise': 'translate(-3px, -3px)',
-    'style-button-case': 'uppercase',
     'style-hover-fill': 'linear-gradient(color-mix(in srgb, var(--ui-color-accent) 60%, transparent) 0 0)',
   },
   colors: {
@@ -99,7 +98,7 @@ export const brutalistTheme = /* @__PURE__ */ createTheme({
   },
 });
 
-/** Hand-drawn look: wobbly pencil outlines, handwriting, hatched hover, notebook lines; a chalkboard in dark mode. */
+/** Hand-drawn look: wobbly pencil outlines, handwriting, hatched hover, graph-paper grid; a chalkboard in dark mode. */
 export const sketchTheme = /* @__PURE__ */ createTheme({
   brand: '#2457c5',
   style: 'sketch',
@@ -121,7 +120,9 @@ export const sketchTheme = /* @__PURE__ */ createTheme({
     'style-hover-fill': 'repeating-linear-gradient(-45deg, color-mix(in srgb, currentcolor 25%, transparent) 0 1.5px, transparent 1.5px 6px)',
     'style-divider': 'dashed',
     'style-bar-fill': 'repeating-linear-gradient(-45deg, transparent 0 4px, rgb(255 255 255 / 35%) 4px 6px)',
-    'style-page': 'repeating-linear-gradient(transparent 0 31px, color-mix(in srgb, var(--ui-color-accent) 14%, transparent) 31px 32px)',
+    'style-page':
+      'linear-gradient(color-mix(in srgb, var(--ui-color-style-ink) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ui-color-style-ink) 7%, transparent) 1px, transparent 1px)',
+    'style-page-size': '24px 24px',
   },
   colors: {
     light: { bg: '#fdfbf3', 'style-ink': '#33302b', 'style-shadow': 'rgb(51 48 43 / 28%)' },
@@ -144,7 +145,6 @@ export const neonTheme = /* @__PURE__ */ createTheme({
     'style-press': 'scale(0.97)',
     'style-raise': 'translateY(-2px)',
     'style-button-weight': '600',
-    'style-button-case': 'uppercase',
     'style-button-fill': 'linear-gradient(135deg, rgb(255 255 255 / 0%) 40%, rgb(255 255 255 / 22%))',
     'style-hover-fill': 'linear-gradient(90deg, transparent, color-mix(in srgb, currentcolor 18%, transparent), transparent)',
     'style-heading-shadow': '0 0 12px color-mix(in srgb, var(--ui-color-accent) 70%, transparent)',
@@ -162,7 +162,7 @@ export const neonTheme = /* @__PURE__ */ createTheme({
   },
 });
 
-/** Literary broadsheet look: warm newsprint paper, Lora serif typography, terracotta ink, double-rule cards and pill buttons. */
+/** Literary broadsheet look: warm newsprint paper, Lora serif typography, terracotta ink, double-rule cards and squared buttons. */
 export const editorialTheme = /* @__PURE__ */ createTheme({
   brand: '#b83b2a',
   style: 'editorial',
@@ -171,7 +171,6 @@ export const editorialTheme = /* @__PURE__ */ createTheme({
     font: { sans: LORA, display: LORA, displayWeight: 700 },
   },
   components: {
-    'button-radius': '999px',
     'style-border-width': '1px',
     'style-offset': '3px',
     'style-press': 'translate(1px, 1px)',
@@ -195,7 +194,7 @@ export const editorialTheme = /* @__PURE__ */ createTheme({
   },
 });
 
-/** Retro CRT & LCD hardware console: JetBrains Mono everywhere, phosphor emerald glow, scanlines and segmented LED bars. */
+/** Retro CRT & LCD hardware console: JetBrains Mono everywhere, phosphor emerald glow, `>` prompts, scanlines and segmented LED bars. */
 export const terminalTheme = /* @__PURE__ */ createTheme({
   brand: '#0d7a49',
   style: 'terminal',
@@ -209,7 +208,6 @@ export const terminalTheme = /* @__PURE__ */ createTheme({
     'style-blur': '8px',
     'style-press': 'scale(0.98)',
     'style-raise': 'translateY(-1px)',
-    'style-button-case': 'uppercase',
     'style-button-weight': '600',
     'style-hover-fill': 'repeating-linear-gradient(0deg, color-mix(in srgb, currentcolor 14%, transparent) 0 1px, transparent 1px 3px)',
     'style-link-line': 'dashed',

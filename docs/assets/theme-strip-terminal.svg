@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="136" viewBox="0 0 780 136">
+  <clipPath id="clip-terminal"><rect width="780" height="136" rx="14"/></clipPath>
+  <g clip-path="url(#clip-terminal)">
+    
+    <defs><pattern id="pat-terminal-light" width="4" height="4" patternUnits="userSpaceOnUse"><rect y="3" width="4" height="1" fill="#145235" fill-opacity="0.08"/></pattern><filter id="glow-terminal-light" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="rgba(13,122,73,0.28)"/></filter></defs>
+    <g>
+      <rect x="0" y="0" width="390" height="136" fill="#e6efe9"/>
+      <rect x="0" y="0" width="390" height="136" fill="url(#pat-terminal-light)"/>
+      <g >
+        <rect x="18" y="16" width="354" height="104" rx="2" fill="#f1f7f3" stroke="#145235" stroke-width="1.5" filter="url(#glow-terminal-light)"/>
+        
+
+        <text x="34" y="42" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#0c2418"><tspan fill="#1f8452">&gt; </tspan>Terminal (terminalTheme)</text>
+        <text x="356" y="41" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#2f5240">LIGHT</text>
+
+        
+              <g transform="translate(34, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#e6efe9" stroke="#2f5240" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#2f5240">#e6efe9</text>
+              </g>
+            
+              <g transform="translate(116, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#f1f7f3" stroke="#2f5240" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#2f5240">#f1f7f3</text>
+              </g>
+            
+              <g transform="translate(198, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#1f8452" stroke="#2f5240" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#2f5240">#1f8452</text>
+              </g>
+            
+              <g transform="translate(280, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#145235" stroke="#2f5240" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#2f5240">#145235</text>
+              </g>
+            
+
+        <g transform="translate(34, 76)">
+          
+      
+      <rect x="0" y="0" width="88" height="28" rx="2" fill="#1f8452" stroke="#145235" stroke-width="1.5" filter="url(#glow-terminal-light)"/>
+      
+      <text x="44" y="18" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#ffffff">Publish</text>
+      
+      
+      <rect x="100" y="0" width="84" height="28" rx="2" fill="#f1f7f3" stroke="#4d735f" stroke-width="1.5"/>
+      <text x="142" y="18" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#0c2418">Preview</text>
+    
+        </g>
+      </g>
+    </g>
+  
+    
+    <defs><pattern id="pat-terminal-dark" width="4" height="4" patternUnits="userSpaceOnUse"><rect y="3" width="4" height="1" fill="#2ee585" fill-opacity="0.08"/></pattern><filter id="glow-terminal-dark" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="rgba(46,229,133,0.42)"/></filter></defs>
+    <g>
+      <rect x="390" y="0" width="390" height="136" fill="#050d09"/>
+      <rect x="390" y="0" width="390" height="136" fill="url(#pat-terminal-dark)"/>
+      <g >
+        <rect x="408" y="16" width="354" height="104" rx="2" fill="#0a1710" stroke="#2ee585" stroke-width="1.5" filter="url(#glow-terminal-dark)"/>
+        
+
+        <text x="424" y="42" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#d7f9e6"><tspan fill="#4ade94">&gt; </tspan>Terminal (terminalTheme)</text>
+        <text x="746" y="41" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#84c7a3">DARK</text>
+
+        
+              <g transform="translate(424, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#050d09" stroke="#84c7a3" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#84c7a3">#050d09</text>
+              </g>
+            
+              <g transform="translate(506, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#0a1710" stroke="#84c7a3" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#84c7a3">#0a1710</text>
+              </g>
+            
+              <g transform="translate(588, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#108550" stroke="#84c7a3" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#84c7a3">#108550</text>
+              </g>
+            
+              <g transform="translate(670, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#2ee585" stroke="#84c7a3" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#84c7a3">#2ee585</text>
+              </g>
+            
+
+        <g transform="translate(424, 76)">
+          
+      
+      <rect x="0" y="0" width="88" height="28" rx="2" fill="#108550" stroke="#2ee585" stroke-width="1.5" filter="url(#glow-terminal-dark)"/>
+      
+      <text x="44" y="18" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#ffffff">Publish</text>
+      
+      
+      <rect x="100" y="0" width="84" height="28" rx="2" fill="#0a1710" stroke="#3e8c64" stroke-width="1.5"/>
+      <text x="142" y="18" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#d7f9e6">Preview</text>
+    
+        </g>
+      </g>
+    </g>
+  
+    <line x1="390" y1="0" x2="390" y2="136" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="1"/>
+  </g>
+  <rect x="0.5" y="0.5" width="779" height="135" rx="14" fill="none" stroke="#cbd5e1" stroke-opacity="0.6" stroke-width="1"/>
+</svg>
