@@ -4,6 +4,8 @@
 
 `@yourorg/ui` ships **8 themes** out of the box — the **Default** system theme plus **7 built-in expressive themes** — all driven by a single `<ThemeProvider theme={…}>` prop. Every theme supports both **light** and **dark** colour schemes, density scaling (`0.9×` / `1×` / `1.1×`), custom font overrides (`withFont`), RTL (`dir="rtl"`), and passes automated WCAG AA contrast checks across all 63 components.
 
+**How to read this doc:** sections 1–3 and 5 describe what ships today. Section 4 is a **proposal** (custom anime cursors) that is not built yet. Section 6 tracks open and resolved review findings.
+
 ---
 
 ## Table of Contents
@@ -19,14 +21,13 @@
    - [3.6 Brutalist (`brutalistTheme`)](#36-brutalist-brutalisttheme)
    - [3.7 Sketch (`sketchTheme`)](#37-sketch-sketchtheme)
    - [3.8 Neon (`neonTheme`)](#38-neon-neontheme)
-4. [Deep Dive: Anime Theme Character Motifs & Cursor / Pointer Review](#4-deep-dive-anime-theme-character-motifs--cursor--pointer-review)
+4. [Proposal: Anime Character Motifs & Custom Cursors](#4-proposal-anime-character-motifs--custom-cursors)
    - [4.1 Should `animeTheme` Include an Anime Character?](#41-should-animetheme-include-an-anime-character)
    - [4.2 Do `cursor` and `pointer` Need Adjustment?](#42-do-cursor-and-pointer-need-adjustment)
    - [4.3 Recommended Implementation Blueprint (Anime SVG Cursors)](#43-recommended-implementation-blueprint-anime-svg-cursors)
-   - [4.4 Optional Character-Archetype Palette Variants](#44-optional-character-archetype-palette-variants)
+   - [4.4 Character-Archetype Sub-Themes (works today)](#44-character-archetype-sub-themes-works-today)
 5. [Expressive Style Token Reference](#5-expressive-style-token-reference)
-6. [Cross-Theme Audit Findings & Next Steps](#6-cross-theme-audit-findings--next-steps)
-7. [Changelog: Personality Alignment](#7-changelog-personality-alignment)
+6. [Review Findings: Open & Resolved](#6-review-findings-open--resolved)
 
 ---
 
@@ -57,43 +58,45 @@
 
 Each theme is a character with its own voice. The Storybook [Themes gallery](https://chenho1998.github.io/ui-library/?path=/story/getting-started-themes--gallery) shows the persona and traits on every card.
 
-| Theme | Persona | Traits |
-| --- | --- | --- |
-| **Default** | The Professional | Calm · Reliable · Intelligent |
-| **Editorial** | The Intellectual | Elegant · Witty · Thoughtful |
-| **Terminal** | The Operator | Logical · Efficient · Technical |
-| **Anime** | The Cheerful Companion | Cute · Expressive · Encouraging |
-| **Pixel** | Game Master | Playful · Adventurous · Competitive |
-| **Brutalist** | The Provocateur | Bold · Blunt · Fearless |
-| **Sketch** | The Thoughtful Teacher | Curious · Warm · Creative |
-| **Neon** | The Cyberpunk Maverick | Mysterious · Cool · Futuristic |
+| Theme | Persona | Traits | Voice (sample success message) |
+| --- | --- | --- | --- |
+| **Default** | The Professional | Calm · Reliable · Intelligent | "Everything is up to date. You're all set." |
+| **Editorial** | The Intellectual | Elegant · Witty · Thoughtful | "A fresh chapter. Your next story begins here." |
+| **Terminal** | The Operator | Logical · Efficient · Technical | "Operation complete. All systems operational." |
+| **Anime** | The Cheerful Companion | Cute · Expressive · Encouraging | "Yatta! You did it! Keep going ✨" |
+| **Pixel** | Game Master | Playful · Adventurous · Competitive | "Quest complete! +250 XP" |
+| **Brutalist** | The Provocateur | Bold · Blunt · Fearless | "DONE. No excuses." |
+| **Sketch** | The Thoughtful Teacher | Curious · Warm · Creative | "Looking good! One little tweak could make it even better." |
+| **Neon** | The Cyberpunk Maverick | Mysterious · Cool · Futuristic | "Transmission received. Signal stable." |
 
-All button labels keep the case they are written in: no built-in theme forces uppercase.
+A theme changes how components **look**, never what they **say**: the library ships no copy, and your app owns every word. The voice column is guidance. A personality only lands when the words match the look, so a Brutalist app that says "Your changes have been saved successfully" reads as Default in a costume.
+
+All button labels keep the case they are written in: no built-in theme forces uppercase. Write labels the way you want them read; screen readers and translations then get the same text sighted users see.
 
 ### Tokens & Signatures
 
-| # | Theme | Export | `data-ui-style` | Direction / Aesthetic | Brand Seed → Resolved Accent (Light / Dark) | Display / Body Fonts (Fontsource) | Radius (`md`) | Outline & Shadow Signature | Live Preview |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **Default** | `undefined` | *(none)* | Clean modern SaaS | `#3366ff` → `#2c5df5` / `#2c5df5` | Inter / Inter (`@fontsource/inter`) | `8px` | `1px` hairlines, soft elevation shadows, dark Oklab raised surfaces | [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:default;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:default;scheme:dark) |
-| 2 | **Editorial** | `editorialTheme` | `editorial` | Literary broadsheet | `#b83b2a` → `#bd3f2e` / `#bd3f2e` | Lora / Lora (`@fontsource/lora`) | `4px` (squared buttons) | `1px` espresso ink, `4px double` card top-rule, `3px` warm offset shadow | [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:editorial;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:editorial;scheme:dark) |
-| 3 | **Terminal** | `terminalTheme` | `terminal` | CRT & LCD hardware console | `#0d7a49` → `#1f8452` / `#108550` | JetBrains Mono (`@fontsource/jetbrains-mono`) | `2px` | `1.5px` emerald ink, `8px` phosphor blur glow, `> ` prompt card titles, scanlines, LED bars | [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:terminal;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:terminal;scheme:dark) |
-| 4 | **Anime** | `animeTheme` | `anime` | Cel-shaded pop / magical girl | `#ff2e88` → `#cb0567` / `#cb0567` | Mochiy Pop One / M PLUS Rounded 1c (`@fontsource/mochiy-pop-one`, `@fontsource/m-plus-rounded-1c`) | `12px` | `2.5px` sakura-pink ink, `3px` soft-pink offset shadow, cel sheen, gold sparkles, screentone | [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:anime;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:anime;scheme:dark) |
-| 5 | **Pixel** | `pixelTheme` | `pixel` | 8-bit arcade game | `#3d5afe` → `#3b57fb` / `#3b57fb` | Silkscreen / Pixelify Sans (`@fontsource/silkscreen`, `@fontsource/pixelify-sans`) | `0` | `0px` border + `3px` 4-way notched pixel ring, `4px` hard shadow, dithered backdrop | [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:pixel;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:pixel;scheme:dark) |
-| 6 | **Brutalist** | `brutalistTheme` | `brutalist` | High-contrast neo-brutalist | `#ffd400` → `#ffd400` / `#ffd400` | Space Grotesk (`@fontsource/space-grotesk`) | `0` | `3px` black/white borders, `5px` hard block shadows (yellow in dark mode) | [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:brutalist;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:brutalist;scheme:dark) |
-| 7 | **Sketch** | `sketchTheme` | `sketch` | Hand-drawn notebook / chalkboard | `#2457c5` → `#3368d7` / `#3368d7` | Patrick Hand (`@fontsource/patrick-hand`) | Asymmetric hand-drawn | `2px` pencil/chalk ink, wobbly radii, 24 px graph-paper grid / green chalkboard, askew cards | [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:sketch;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:sketch;scheme:dark) |
-| 8 | **Neon** | `neonTheme` | `neon` | 80s synthwave / cyber grid | `#e335ff` → `#af02c7` / `#af02c7` | Orbitron / Exo 2 (`@fontsource/orbitron`, `@fontsource/exo-2`) | `10px` | `1.5px` purple/cyan ink, `10px` neon tube blur glow, 40×40 px background grid | [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:neon;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:neon;scheme:dark) |
+| Theme | Export | `data-ui-style` | Direction / Aesthetic | Brand Seed → Resolved Accent (Light / Dark) | Display / Body Fonts (Fontsource) | Radius (`md`) | Outline & Shadow Signature |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Default** | `undefined` | *(none)* | Clean modern SaaS | `#3366ff` → `#2c5df5` / `#2c5df5` | Inter / Inter (`@fontsource/inter`) | `8px` | `1px` hairlines, soft elevation shadows, dark Oklab raised surfaces |
+| **Editorial** | `editorialTheme` | `editorial` | Literary broadsheet | `#b83b2a` → `#bd3f2e` / `#bd3f2e` | Lora / Lora (`@fontsource/lora`) | `4px` (squared buttons) | `1px` espresso ink, `4px double` card top-rule, `3px` warm offset shadow |
+| **Terminal** | `terminalTheme` | `terminal` | CRT & LCD hardware console | `#0d7a49` → `#1f8452` / `#108550` | JetBrains Mono (`@fontsource/jetbrains-mono`) | `2px` | `1.5px` emerald ink, `8px` phosphor blur glow, `> ` prompt card titles, scanlines, LED bars |
+| **Anime** | `animeTheme` | `anime` | Cel-shaded pop / magical girl | `#ff2e88` → `#cb0567` / `#cb0567` | Mochiy Pop One / M PLUS Rounded 1c (`@fontsource/mochiy-pop-one`, `@fontsource/m-plus-rounded-1c`) | `12px` | `2.5px` sakura-pink ink, `3px` soft-pink offset shadow, cel sheen, gold sparkles, screentone |
+| **Pixel** | `pixelTheme` | `pixel` | 8-bit arcade game | `#3d5afe` → `#3b57fb` / `#3b57fb` | Silkscreen / Pixelify Sans (`@fontsource/silkscreen`, `@fontsource/pixelify-sans`) | `0` | `0px` border + `3px` 4-way notched pixel ring, `4px` hard shadow, dithered backdrop |
+| **Brutalist** | `brutalistTheme` | `brutalist` | High-contrast neo-brutalist | `#ffd400` → `#ffd400` / `#ffd400` | Space Grotesk (`@fontsource/space-grotesk`) | `0` | `3px` black/white borders, `5px` hard block shadows (yellow in dark mode) |
+| **Sketch** | `sketchTheme` | `sketch` | Hand-drawn notebook / chalkboard | `#2457c5` → `#3368d7` / `#3368d7` | Patrick Hand (`@fontsource/patrick-hand`) | Asymmetric hand-drawn | `2px` pencil/chalk ink, wobbly radii, 24 px graph-paper grid / green chalkboard, askew cards |
+| **Neon** | `neonTheme` | `neon` | 80s synthwave / cyber grid | `#e335ff` → `#af02c7` / `#af02c7` | Orbitron / Exo 2 (`@fontsource/orbitron`, `@fontsource/exo-2`) | `10px` | `1.5px` purple/cyan ink, `10px` neon tube blur glow, 40×40 px background grid |
 
 ### Side-by-Side Gallery Preview (Light & Dark)
 
-> The gallery snapshots are regenerated with `pnpm test:visual:update`; CI checks the `-linux` baselines.
+> These are the `-linux` Playwright baselines that CI compares against, so they always show what ships. Regenerate them with `pnpm test:visual:update` after any theme change.
 
 #### Light Mode
 
-![All 8 themes in light mode](../apps/storybook/visual/__snapshots__/themes-gallery-light-darwin.png)
+![All 8 themes in light mode](../apps/storybook/visual/__snapshots__/themes-gallery-light-linux.png)
 
 #### Dark Mode
 
-![All 8 themes in dark mode](../apps/storybook/visual/__snapshots__/themes-gallery-dark-darwin.png)
+![All 8 themes in dark mode](../apps/storybook/visual/__snapshots__/themes-gallery-dark-linux.png)
 
 ---
 
@@ -108,13 +111,14 @@ All button labels keep the case they are written in: no built-in theme forces up
 <details>
 <summary>Full App Shell screenshot (Default · Light)</summary>
 
-![Default App Shell preview](../apps/storybook/visual/__snapshots__/app-shell-default-darwin.png)
+![Default App Shell preview](../apps/storybook/visual/__snapshots__/app-shell-default-linux.png)
 
 </details>
 
-- **Usage**: `<ThemeProvider>…</ThemeProvider>`
+- **Usage**: `<ThemeProvider>…</ThemeProvider>` · Live: [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:default;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:default;scheme:dark)
 - **Visual Identity**: Neutral, restrained SaaS baseline with high information density, soft elevation shadows in light mode, and progressive Oklab surface lightening (`+4%` raised, `+7%` overlay) plus `surface-highlight` edges in dark mode.
 - **Best For**: Enterprise dashboards, B2B SaaS workflows, admin tools, and custom brand palettes built via `createTheme({ brand, neutral })`.
+- **Avoid For**: Products whose brand needs to be recognisable at a glance. Default is deliberately neutral; give it a `brand` colour or pick an expressive theme.
 
 | Token / Check | Light | Dark |
 | --- | --- | --- |
@@ -126,7 +130,7 @@ All button labels keep the case they are written in: no built-in theme forces up
 
 - **Review**:
   - **Strengths**: Very clean hierarchy; dark-mode Oklab surface elevation solves the common "invisible shadow on dark background" problem without manual overrides.
-  - **Notes**: In light mode, `bg`, `surface`, `surface-raised`, and `surface-overlay` are all `#ffffff`, relying on `--ui-color-border` and `--ui-shadow-*` for separation. Storybook does not install `@fontsource/inter`, so previews render the platform UI font unless Inter is installed locally.
+  - **Notes**: In light mode, `bg`, `surface`, `surface-raised`, and `surface-overlay` are all `#ffffff`, relying on `--ui-color-border` and `--ui-shadow-*` for separation. Storybook does not install `@fontsource/inter`, so Default previews render the platform UI font unless Inter is installed locally (open item, see [section 6](#6-review-findings-open--resolved)).
 
 ---
 
@@ -136,9 +140,10 @@ All button labels keep the case they are written in: no built-in theme forces up
 
 ![Editorial theme light and dark preview](assets/theme-strip-editorial.svg)
 
-- **Usage**: `<ThemeProvider theme={editorialTheme}>…</ThemeProvider>`
+- **Usage**: `<ThemeProvider theme={editorialTheme}>…</ThemeProvider>` · Live: [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:editorial;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:editorial;scheme:dark)
 - **Visual Identity**: Warm newsprint broadsheet with terracotta ink, Lora serif typography for both display headings and body text, squared buttons on the `4px` `md` radius, subtle 80 px vertical column rules across the page, and classic `4px double` top borders on cards and dialogs.
 - **Best For**: Publishing platforms, long-form reading apps, newsletters, knowledge bases, portfolios, and cultural brands.
+- **Avoid For**: Dense data screens. Serif body text at small sizes is slower to scan in tables and KPI grids; pair it with `withFont(editorialTheme, FONT_STACKS.inter, { display: false })` if a publishing app also needs dashboards.
 
 | Token / Check | Light | Dark |
 | --- | --- | --- |
@@ -161,9 +166,10 @@ All button labels keep the case they are written in: no built-in theme forces up
 
 ![Terminal theme light and dark preview](assets/theme-strip-terminal.svg)
 
-- **Usage**: `<ThemeProvider theme={terminalTheme}>…</ThemeProvider>`
+- **Usage**: `<ThemeProvider theme={terminalTheme}>…</ThemeProvider>` · Live: [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:terminal;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:terminal;scheme:dark)
 - **Visual Identity**: Retro CRT phosphor (dark mode) and vintage green-tinted LCD console (light mode). Uses `JetBrains Mono` everywhere, tight `2px` corners, 4 px horizontal scanlines across the page, 8 px segmented LED progress bars, dashed links/dividers, a `> ` console prompt before every card title (in `accent-text`, hidden from assistive tech), and buttons with `0.05em` letter-spacing and a `14px` phosphor hover glow.
 - **Best For**: Developer tools, observability consoles, CLI dashboards, CTF/security apps, and retro hardware interfaces.
+- **Avoid For**: Long-form reading and non-technical audiences. Monospace text is wider, so labels and table cells wrap sooner (e.g. "Monthly revenue" breaks onto two lines in a 4-column stat grid).
 
 | Token / Check | Light | Dark |
 | --- | --- | --- |
@@ -192,13 +198,14 @@ All button labels keep the case they are written in: no built-in theme forces up
 <details>
 <summary>Full App Shell screenshot (Anime · Light)</summary>
 
-![Anime App Shell preview](../apps/storybook/visual/__snapshots__/app-shell-anime-darwin.png)
+![Anime App Shell preview](../apps/storybook/visual/__snapshots__/app-shell-anime-linux.png)
 
 </details>
 
-- **Usage**: `<ThemeProvider theme={animeTheme}>…</ThemeProvider>`
+- **Usage**: `<ThemeProvider theme={animeTheme}>…</ThemeProvider>` · Live: [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:anime;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:anime;scheme:dark)
 - **Visual Identity**: Energetic cel-shaded pop / magical-girl UI. Combines chunky `Mochiy Pop One` headings (with `2px 2px` accent drop-shadows) and rounded `M PLUS Rounded 1c` body copy, `2.5px` sakura-pink (`#e0337f`) or sakura-cream (`#ffd9ec`) ink outlines, `3px` offset shadows (soft pink `rgb(255 46 136 / 30%)` in light mode, hot pink `#cb0567` in dark), a glossy `10%–40%` horizontal cel-highlight band across solid buttons, squash-and-stretch button press (`translate(2px, 2px) scale(1.03, 0.94)`), manga screentone dot patterns on ghost button hovers and modal backdrops, candy-striped progress bars, wavy links, and animated 8-point gold sparkles (`--ui-color-anime-sparkle`) twinkling on button hover/focus.
 - **Best For**: Consumer creator apps, VTuber / streaming tools, gaming communities, social profiles, fan clubs, and playful web experiences.
+- **Avoid For**: Finance, health, legal or error-heavy flows. A cheerful voice and twinkling sparkles undercut serious or stressful moments.
 
 | Token / Check | Light | Dark |
 | --- | --- | --- |
@@ -225,9 +232,10 @@ All button labels keep the case they are written in: no built-in theme forces up
 
 ![Pixel theme light and dark preview](assets/theme-strip-pixel.svg)
 
-- **Usage**: `<ThemeProvider theme={pixelTheme}>…</ThemeProvider>`
+- **Usage**: `<ThemeProvider theme={pixelTheme}>…</ThemeProvider>` · Live: [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:pixel;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:pixel;scheme:dark)
 - **Visual Identity**: Authentic 8-bit console RPG / arcade aesthetic. Zero border-radius (`SQUARE`), disabled font smoothing (`-webkit-font-smoothing: none`), `Silkscreen` bitmap display headings + `Pixelify Sans` body, `0px` CSS borders replaced by a 4-way `3px` `box-shadow` (`--_ring`) that creates notched pixel corners, top-highlight / bottom-shadow bevelled buttons, conic-gradient checkerboard ghost hovers, 4×4 px dithered modal overlays, and 10 px segmented health-bar progress fills.
 - **Best For**: Indie game portals, retro dashboards, leaderboards, pixel-art editors, and hackathons.
+- **Avoid For**: Text-heavy screens and long forms. Bitmap display type and disabled font smoothing tire the eye at small sizes; keep Pixel to short labels and headings.
 
 | Token / Check | Light | Dark |
 | --- | --- | --- |
@@ -250,9 +258,10 @@ All button labels keep the case they are written in: no built-in theme forces up
 
 ![Brutalist theme light and dark preview](assets/theme-strip-brutalist.svg)
 
-- **Usage**: `<ThemeProvider theme={brutalistTheme}>…</ThemeProvider>`
+- **Usage**: `<ThemeProvider theme={brutalistTheme}>…</ThemeProvider>` · Live: [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:brutalist;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:brutalist;scheme:dark)
 - **Visual Identity**: Bold neo-brutalist poster aesthetic. Square `0` corners, `Space Grotesk` geometric typography, `3px` pure black (`#000000`) or off-white (`#f5f5f5`) borders, `5px` hard block shadows (`#000000` in light mode, `#ffd400` bright yellow in dark mode), flat `#ffd400` yellow primary buttons with heavy `#000000` text, and 60% yellow slab hover fills on ghost buttons.
 - **Best For**: Design agencies, Gumroad/Figma-style creator storefronts, marketing landing pages, zines, and high-contrast interfaces.
+- **Avoid For**: Dense, calm workflows. A 3 px border and 5 px block shadow on every surface adds a lot of visual weight once a screen has more than a handful of cards.
 
 | Token / Check | Light | Dark |
 | --- | --- | --- |
@@ -276,9 +285,10 @@ All button labels keep the case they are written in: no built-in theme forces up
 
 ![Sketch theme light and dark preview](assets/theme-strip-sketch.svg)
 
-- **Usage**: `<ThemeProvider theme={sketchTheme}>…</ThemeProvider>`
+- **Usage**: `<ThemeProvider theme={sketchTheme}>…</ThemeProvider>` · Live: [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:sketch;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:sketch;scheme:dark)
 - **Visual Identity**: Hand-drawn wireframe notebook in light mode (`#fdfbf3` cream paper with a faint 24 px graphite graph-paper grid and `#33302b` graphite pencil outlines) that transforms into a dark-green classroom chalkboard (`#141e19` slate with `#efeadb` chalk outlines) in dark mode. Uses `Patrick Hand` handwriting, asymmetric elliptical `border-radius` values (`255px 15px 225px 15px / 15px 225px 15px 255px`) so boxes look hand-sketched, `-45deg` pencil-hatched hover fills, and subtle alternating `-0.6deg` / `+0.5deg` rotation on read-only cards.
 - **Best For**: Wireframing/prototyping modes, whiteboards, study/note-taking apps, brainstorming tools, and educational products.
+- **Avoid For**: Anything that must look final. Handwriting and askew cards read as "draft", which is the point in a wireframe and a problem in a checkout or invoice.
 
 | Token / Check | Light | Dark |
 | --- | --- | --- |
@@ -291,7 +301,7 @@ All button labels keep the case they are written in: no built-in theme forces up
 
 - **Review**:
   - **Strengths**: The notebook-to-chalkboard light/dark duality is clever and charming. `themes.css` uses `.ui-card:not(:has(input, textarea, [role='combobox']))` so form cards stay straight while display cards sit slightly askew like index cards on a desk.
-  - **Notes**: Cards containing only `Select`, `Switch`, `Checkbox`, or `DatePicker` triggers (which render `<button>` rather than `<input>` / `[role='combobox']`) still receive the `±0.6deg` tilt; extending `:has(...)` with `.ui-select__trigger, .ui-switch, .ui-checkbox` would keep all form-control cards level if desired.
+  - **Notes**: `Select` is already excluded (its trigger renders `role="combobox"`), but `Switch`, `Checkbox` and `Radio` render `<button role="switch|checkbox|radio">`, so a settings card made only of toggles still gets the `±0.6deg` tilt. Extending the `:has(...)` list with `[role='switch'], [role='checkbox'], [role='radio']` would keep every form card level.
 
 ---
 
@@ -304,13 +314,14 @@ All button labels keep the case they are written in: no built-in theme forces up
 <details>
 <summary>Full App Shell screenshot (Neon · Dark)</summary>
 
-![Neon Dark App Shell preview](../apps/storybook/visual/__snapshots__/app-shell-neon-dark-darwin.png)
+![Neon Dark App Shell preview](../apps/storybook/visual/__snapshots__/app-shell-neon-dark-linux.png)
 
 </details>
 
-- **Usage**: `<ThemeProvider theme={neonTheme}>…</ThemeProvider>`
+- **Usage**: `<ThemeProvider theme={neonTheme}>…</ThemeProvider>` · Live: [Light](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:neon;scheme:light) · [Dark](https://chenho1998.github.io/ui-library/?path=/story/templates-app-shell--dashboard&globals=theme:neon;scheme:dark)
 - **Visual Identity**: 80s synthwave / cyberpunk grid. Pairs `Orbitron` sci-fi display headings (with `12px` glowing `text-shadow`) and `Exo 2` body copy, `0px` offset with `10px` blur shadows, a 40×40 px background coordinate grid, diagonal specular sheen on buttons, and an intensified dual outer + `inset` neon tube glow (`0 0 18px var(--_glow), inset 0 0 8px var(--_glow)`) on hover/focus. In dark mode (`#0c0420`), electric cyan outlines (`#2de2e6`) glow with hot magenta (`rgb(255 47 214 / 70%)`).
 - **Best For**: Music/audio apps, esports & gaming dashboards, Web3/crypto visualizers, dark-first media apps, and synthwave landing pages.
+- **Avoid For**: Light-first products and long reading. The glow needs a dark backdrop to work, and blurred edges are less crisp than plain borders for extended text.
 
 | Token / Check | Light | Dark |
 | --- | --- | --- |
@@ -327,7 +338,9 @@ All button labels keep the case they are written in: no built-in theme forces up
 
 ---
 
-## 4. Deep Dive: Anime Theme Character Motifs & Cursor / Pointer Review
+## 4. Proposal: Anime Character Motifs & Custom Cursors
+
+> **Status: proposal, not shipped.** None of the cursor tokens below exist yet; this section records the design so it can be picked up later. [4.4](#44-character-archetype-sub-themes-works-today) is the exception: it works with today's API.
 
 ### 4.1 Should `animeTheme` Include an Anime Character?
 
@@ -337,7 +350,8 @@ Why this balance works best for `@yourorg/ui`:
 
 1. **Zero IP / licensing risk**: Original anime motifs (magical star-wand, winged sakura arrow, chibi neko-paw, gloved anime pointer, sparkle burst) evoke classic anime UIs and visual novels while keeping the library 100% MIT/open-source safe.
 2. **Respects the CSS bundle budget**: `styles.css` is currently `16.8 KB` gzipped against an `18.0 KB` budget (`1.2 KB` remaining). Two compact inline SVG cursors add only **~`0.35 KB` gzipped**, whereas embedded character illustrations would blow past the budget.
-3. **Doesn't collide with app content**: Component libraries render inside data tables, forms, dialogs, and SaaS dashboards (`AppShell`). Custom anime cursors + button sparkles add unmistakable character charm everywhere the user moves the mouse without obstructing form fields or KPI cards.
+3. **Characters belong to the brand, not the components**: Persona illustrations (like the character art on a theme's marketing page) speak for a product, and every product built on `@yourorg/ui` is a different product. Keep them in marketing pages, onboarding and empty-state art that the app supplies, never in component CSS.
+4. **Doesn't collide with app content**: Component libraries render inside data tables, forms, dialogs, and SaaS dashboards (`AppShell`). Custom anime cursors + button sparkles add unmistakable character charm everywhere the user moves the mouse without obstructing form fields or KPI cards.
 
 ---
 
@@ -347,13 +361,13 @@ Why this balance works best for `@yourorg/ui`:
 
 #### Current Cursor Audit Across `packages/ui/src`
 
-Currently, **no theme modifies `cursor`**. Across 10 component CSS files, there are **58 hardcoded `cursor:` declarations**:
+Currently, **no theme modifies `cursor`**. Across 10 component CSS files, there are **71 hardcoded `cursor:` declarations**:
 
 | Cursor Value | Count | Where It Appears | Should `animeTheme` Override It? |
 | --- | --- | --- | --- |
 | *(default / inherited)* | Root | `.ui-theme` page background, cards, body copy, labels | **Yes** → Anime default arrow cursor (`--ui-style-cursor`) |
-| `cursor: pointer` | 37 rules + UA `<a>` | `.ui-button`, `.ui-link` (via browser UA `a[href]`), `.ui-switch`, `.ui-checkbox`, `.ui-radio`, `.ui-choice__label`, `.ui-select__trigger`, `.ui-menu-item`, `.ui-tabs__trigger`, `.ui-pagination__item`, `.ui-sidebar__item`, `.ui-stepper__button`, `.ui-card[data-interactive]`, `.ui-table tbody tr[data-clickable]`, `.ui-tree__row`, `.ui-rating__option`, `.ui-carousel__nav`, `.ui-color__trigger`, etc. | **Yes** → Anime interactive pointer (`--ui-style-cursor-pointer`) |
-| `cursor: not-allowed` | 17 rules | `:disabled`, `[data-disabled]`, `[aria-disabled='true']` controls | **No** — keep native `not-allowed` so disabled states remain unmistakable |
+| `cursor: pointer` | 41 rules + UA `<a>` | `.ui-button`, `.ui-link` (via browser UA `a[href]`), `.ui-switch`, `.ui-checkbox`, `.ui-radio`, `.ui-choice__label`, `.ui-select__trigger`, `.ui-menu-item`, `.ui-tabs__trigger`, `.ui-pagination__item`, `.ui-sidebar__item`, `.ui-stepper__button`, `.ui-card[data-interactive]`, `.ui-table tbody tr[data-clickable]`, `.ui-tree__row`, `.ui-rating__option`, `.ui-carousel__nav`, `.ui-color__trigger`, etc. | **Yes** → Anime interactive pointer (`--ui-style-cursor-pointer`) |
+| `cursor: not-allowed` | 20 rules | `:disabled`, `[data-disabled]`, `[aria-disabled='true']` controls | **No** — keep native `not-allowed` so disabled states remain unmistakable |
 | `cursor: text` | 2 rules + UA inputs | `.ui-tag-input`, `.ui-combobox[data-multiple]`, `<input>`, `<textarea>` | **No** — keep native I-beam for precise text caret placement |
 | `cursor: grab` / `grabbing` | 4 rules | `.ui-slider__thumb`, `.ui-drawer__handle`, `.ui-toast[data-swiping]` | **No** — keep native drag affordance |
 | `cursor: progress` | 1 rule | `.ui-button[data-loading]` | **No** — keep native busy feedback |
@@ -382,7 +396,10 @@ If you only set `cursor: url(...) 3 2, auto` on `[data-ui-style='anime']`:
 
 > **Mix-and-match works too**: For example, **Option A's** crisp magical arrow (`default`) paired with **Option B's** chibi neko paw (`pointer`) or **Option C's** anime star-cuff pointing glove (`pointer`).
 
-#### 1. Token Hook Strategy (`--ui-cursor-pointer` + `--ui-style-cursor`)
+#### 1. Token Hook Strategy (`--ui-style-cursor` + `--ui-style-cursor-pointer`)
+
+Both names follow the existing style-token family, so a theme sets them like any other: `components: { 'style-cursor': …, 'style-cursor-pointer': … }`.
+
 
 The cleanest, lowest-byte way to support custom theme cursors across all 63 components:
 
@@ -392,8 +409,8 @@ The cleanest, lowest-byte way to support custom theme cursors across all 63 comp
      cursor: var(--ui-style-cursor, auto);
    }
    ```
-2. **Pointer cursor token (`--ui-cursor-pointer`)**:
-   - Either replace hardcoded `cursor: pointer` in component CSS with `cursor: var(--ui-cursor-pointer, pointer)` and add `cursor: var(--ui-cursor-pointer, pointer)` to `.ui-link` (zero net gzip increase after minification, and automatically respects `:disabled { cursor: not-allowed }` & `[data-loading] { cursor: progress }` specificity!), **or**
+2. **Pointer cursor token (`--ui-style-cursor-pointer`)**:
+   - Either replace hardcoded `cursor: pointer` in component CSS with `cursor: var(--ui-style-cursor-pointer, pointer)` and add `cursor: var(--ui-style-cursor-pointer, pointer)` to `.ui-link` (zero net gzip increase after minification, and automatically respects `:disabled { cursor: not-allowed }` & `[data-loading] { cursor: progress }` specificity!), **or**
    - Scope a single rule in `expressive.css` for `a[href]`, `.ui-link`, and interactive controls `:not(:disabled, [data-disabled], [aria-disabled='true'], [data-loading])`.
    - Because `<ThemeProvider>` renders `<div data-ui-portal-root="">` *inside* `.ui-theme`, portaled `Dialog`, `Drawer`, `Popover`, `DropdownMenu`, and `CommandPalette` overlays inherit both cursor tokens automatically.
 
@@ -401,15 +418,13 @@ The cleanest, lowest-byte way to support custom theme cursors across all 63 comp
 
 - **Dual-contrast outline for Light & Dark modes**: Inline `data:image/svg+xml` cursors cannot read live DOM `var(--ui-...)` tokens. Give each SVG a **`1.5px` white outer halo + `2px` `#2b0f2e` dark-plum ink outline** (darker than the theme's `#e0337f` component ink on purpose: a cursor must stay visible over pink buttons too) so it stands out sharply over both `#fff7fb` light surfaces and `#180d1d` dark surfaces.
 - **24×24 to 28×28 CSS px viewBox**: Fits comfortably within cross-browser custom cursor limits (32×32 standard) while matching `animeTheme`'s `2.5px` outline weight.
-- **Exact `(x, y)` hotspot coordinates**:
-  - Default arrow / star-wand tip: hotspot at **`3 2`** (top-left tip of the arrow/wand).
-  - Interactive sparkle / chibi paw / gloved pointer: hotspot at **`7 2`** (exact pointing tip).
+- **Hotspot = the drawn tip of that exact SVG**: a hotspot is a property of one drawing, not of the cursor style. Use the coordinates in the options table for the `docs/assets/cursor-anime-*.svg` files; the example code below draws its own shapes, so its hotspots (`3 2` for the arrow, `8 3` for the paw) differ. Check every hotspot by clicking a 1 px target before shipping.
 - **Mandatory keyword fallback**: Always end with `, auto` or `, pointer` (`url("...") 3 2, auto` and `url("...") 7 2, pointer`).
 
 #### 3. Recommended Anime Cursor Pair (Original Magical-Girl / Chibi Motif)
 
 - **Default Cursor (`style-cursor`) — Winged Magical Star Arrow**: A cel-shaded hot-pink (`#ff2e88`) anime pointer arrow with `#2b0f2e` plum ink outlines, a white outer halo, and a tiny gold (`#ffb300`) star crest at the tail.
-- **Pointer Cursor (`cursor-pointer`) — Chibi Neko-Paw / Sparkling Wand Tap**: A cute cel-shaded chibi cat-paw (with pink toe-beans `#ff2e88` on a white glove `#ffffff` outlined in `#2b0f2e`) *or* a tilted magical star-wand emitting a gold 4-point sparkle (`#ffb300`) right at the click hotspot.
+- **Pointer Cursor (`style-cursor-pointer`) — Chibi Neko-Paw / Sparkling Wand Tap**: A cute cel-shaded chibi cat-paw (with pink toe-beans `#ff2e88` on a white glove `#ffffff` outlined in `#2b0f2e`) *or* a tilted magical star-wand emitting a gold 4-point sparkle (`#ffb300`) right at the click hotspot.
 
 Example `animeTheme` token addition in `packages/ui/src/theme/themes.ts`:
 
@@ -435,15 +450,15 @@ const ANIME_CURSOR_POINTER =
   `%3C/svg%3E") 8 3, pointer`;
 ```
 
-> **Bonus reuse for other expressive themes**: Once `--ui-style-cursor` and `--ui-cursor-pointer` exist, `pixelTheme` can optionally define a crisp 8-bit staircase pixel arrow & pixel glove pointer using the exact same two tokens with zero extra component CSS!
+> **Bonus reuse for other expressive themes**: Once `--ui-style-cursor` and `--ui-style-cursor-pointer` exist, `pixelTheme` can optionally define a crisp 8-bit staircase pixel arrow & pixel glove pointer using the exact same two tokens with zero extra component CSS!
 
 ---
 
-### 4.4 Optional Character-Archetype Palette Variants
+### 4.4 Character-Archetype Sub-Themes (works today)
 
 ![Anime Character-Archetype Sub-Palettes Preview](assets/anime-character-archetypes.svg)
 
-Because `animeTheme` is powered by `data-ui-style="anime"` in `expressive.css` and `themes.css`, any app can spin up character-inspired anime sub-themes in a few lines while keeping all cel-shading, screentone, sparkles, and anime fonts:
+Because `animeTheme` is powered by `data-ui-style="anime"` in `expressive.css` and `themes.css`, any app can spin up character-inspired anime sub-themes in a few lines while keeping all cel-shading, screentone, sparkles, and anime fonts (the snippet below runs against the current API; the cursor tokens are not part of it):
 
 | Archetype | Vibe | Brand Seed | Sparkle (`anime-sparkle`) | Ink (`light` / `dark`) |
 | --- | --- | --- | --- | --- |
@@ -459,7 +474,7 @@ import { animeTheme, createTheme } from '@yourorg/ui';
 
 export const cyberIdolAnimeTheme = createTheme({
   brand: '#00a896',
-  style: 'anime', // inherits sparkles, cel-shading, screentone & anime cursors
+  style: 'anime', // inherits sparkles, cel-shading & screentone
   tokens: {
     radius: { sm: '8px', md: '12px', lg: '18px' },
   },
@@ -517,38 +532,21 @@ Per-scheme expressive colour tokens (`colors: { light: { … }, dark: { … } }`
 
 ---
 
-## 6. Cross-Theme Audit Findings & Next Steps
+## 6. Review Findings: Open & Resolved
 
-During this review of all 8 themes, several small codebase & documentation discrepancies surfaced that are worth addressing alongside any cursor updates:
+### Open
 
-1. **Add Anime custom cursor tokens (`--ui-style-cursor` & `--ui-cursor-pointer`)**:
-   - Wire `--ui-style-cursor` on `[data-ui-style]` and `--ui-cursor-pointer` across interactive controls + `.ui-link`, then ship the original dual-outlined SVG star-arrow & chibi paw/sparkle pointer on `animeTheme` (keeping `text`, `not-allowed`, `progress`, `grab`, `crosshair`, and `*-resize` native).
-2. ✅ **Done — moved `styles/themes.css` out of `core.css` in `packages/ui/scripts/build-css.mjs`** (`core.css` is now `15.4 KB` gzip; `themes.css` ships in `expressive.css` and `styles.css`):
-   - `coreParts` (line 27) currently bundles `styles/themes.css` into `dist/core.css`, leaving `core.css` at `15.9 KB` gzip against its `16.0 KB` budget (`0.1 KB` margin) even though `themes.css` only targets expressive `[data-ui-style='…']` selectors. Bundling `themes.css` with `expressive.css` (and `styles.css`) instead of `core.css` frees headroom in `core.css` and matches the script's comment (which should also be updated from *"5 optional art-direction themes"* to *"7 built-in expressive themes"*).
-3. ✅ **Done — synced theme counts in Storybook docs & templates**:
-   - `apps/storybook/stories/UsageGuidelines.mdx` (line 97) still lists *"the 5 expressive themes (`animeTheme`, `pixelTheme`, `brutalistTheme`, `sketchTheme`, `neonTheme`)"* — update to **7 expressive themes** (adding `editorialTheme` and `terminalTheme`).
-   - `apps/storybook/stories/AppShell.stories.tsx` (line 131) tip copy omits `editorial` and `terminal`.
-4. ✅ **Done — loaded `@fontsource/jetbrains-mono` in Storybook (`apps/storybook`)**:
-   - All expressive theme Fontsource packages are imported in `apps/storybook/.storybook/preview.tsx` except `@fontsource/jetbrains-mono` (used by `terminalTheme` and `CodeBlock`).
-5. ✅ **Done — aligned `terminalTheme` with its comment in `packages/ui/src/styles/themes.css`**:
-   - The `> ` console prompt `::before` prefix is now shipped on `.ui-card__title`.
+| # | Finding | Where | Suggested fix |
+| --- | --- | --- | --- |
+| 1 | No theme can change the cursor; hand pointers break the Anime look | Component CSS (`cursor: pointer` ×41) | Add `--ui-style-cursor` / `--ui-style-cursor-pointer` and the cursor pair from [section 4](#4-proposal-anime-character-motifs--custom-cursors) |
+| 2 | Sketch tilts cards that hold only `Switch`, `Checkbox` or `Radio` | `packages/ui/src/styles/themes.css`, Sketch rule | Add `[role='switch'], [role='checkbox'], [role='radio']` to its `:has(...)` list |
+| 3 | Anime sparkles (`-10px` / `-7px` offsets) can clip inside `overflow: hidden` parents and `ButtonGroup` seams | `packages/ui/src/styles/themes.css`, Anime rule | Pull the sparkles inside the button box, or skip them on grouped buttons |
+| 4 | Storybook renders Default without Inter, so previews show the platform font instead of the documented one | `apps/storybook/package.json`, `.storybook/preview.tsx` | Install and import `@fontsource/inter` like the other theme fonts |
 
-Still open: item 1 (anime cursor tokens) and the Sketch `:has(...)` tilt refinement noted in [3.7](#37-sketch-sketchtheme).
+### Resolved
 
----
-
-## 7. Changelog: Personality Alignment
-
-The themes were checked against the *Eight Distinct Personalities* design reference and adjusted where they did not match:
-
-| Theme | Before | After |
-| --- | --- | --- |
-| Editorial | Pill buttons (`button-radius: 999px`) | Squared buttons on the `4px` radius |
-| Terminal | Uppercase buttons; no prompt | Labels keep their case; `> ` prompt before card titles |
-| Anime | Dark-plum `#2b0f2e` outlines and hard plum shadows (light) | Sakura-pink `#e0337f` outlines and soft pink `rgb(255 46 136 / 30%)` shadows (light) |
-| Brutalist | Uppercase buttons | Labels keep their case (still heavy bold) |
-| Sketch | 32 px ruled notebook lines | 24 px graph-paper grid |
-| Neon | Uppercase buttons | Labels keep their case |
-| All | Gallery showed names and style tags only | Gallery shows each persona and its traits |
-
-Default and Pixel already matched the reference and are unchanged. Every theme still passes the contrast test suite in light and dark.
+- **Themes aligned with their personas**: Editorial buttons are squared, Terminal / Brutalist / Neon keep label case, Anime light mode uses sakura-pink ink, Sketch uses a graph-paper grid, and the gallery shows each persona. Details are in the release changeset (`.changeset/themes-match-personalities.md`).
+- **Terminal prompt**: card titles get a `> ` prompt that screen readers skip, matching the comment in `themes.css`.
+- **`themes.css` left `core.css`**: per-theme effects now ship in `expressive.css` and `styles.css` only; `core.css` dropped from `15.9 KB` to `15.4 KB` gzip.
+- **Theme counts in Storybook docs**: the usage guidelines and the App Shell tip list all 7 expressive themes.
+- **JetBrains Mono in Storybook**: `@fontsource/jetbrains-mono` is installed and imported, so Terminal and `CodeBlock` previews use the real face.
