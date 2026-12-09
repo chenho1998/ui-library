@@ -80,7 +80,7 @@ are outlined with `border-input`, which the token build keeps at 3:1 or more on 
 
 ### Built-in themes
 
-One theme switch restyles every component, in light and dark; there is nothing else to import or wrap ([compare all side by side](https://chenho1998.github.io/ui-library/?path=/story/getting-started-themes--gallery)):
+One theme switch restyles every component, in light and dark; there is nothing else to import or wrap ([compare all side by side](https://chenho1998.github.io/ui-library/?path=/story/getting-started-themes--gallery) · [full catalog & design review](docs/THEMES.md)):
 
 ```tsx
 import { ThemeProvider, pixelTheme } from '@yourorg/ui';
