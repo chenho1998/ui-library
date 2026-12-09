@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="136" viewBox="0 0 780 136">
+  <clipPath id="clip-default"><rect width="780" height="136" rx="14"/></clipPath>
+  <g clip-path="url(#clip-default)">
+    
+    <defs><filter id="glow-default-light" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="rgba(15,23,42,0.08)"/></filter></defs>
+    <g>
+      <rect x="0" y="0" width="390" height="136" fill="#ffffff"/>
+      
+      <g >
+        <rect x="18" y="16" width="354" height="104" rx="8" fill="#ffffff" stroke="#e2e6ee" stroke-width="1" filter="url(#glow-default-light)"/>
+        
+
+        <text x="34" y="42" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#282a2d">Default Theme</text>
+        <text x="356" y="41" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#5b6472">LIGHT</text>
+
+        
+              <g transform="translate(34, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#ffffff" stroke="#5b6472" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#5b6472">#ffffff</text>
+              </g>
+            
+              <g transform="translate(116, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#ffffff" stroke="#5b6472" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#5b6472">#ffffff</text>
+              </g>
+            
+              <g transform="translate(198, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#2c5df5" stroke="#5b6472" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#5b6472">#2c5df5</text>
+              </g>
+            
+              <g transform="translate(280, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#e2e6ee" stroke="#5b6472" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#5b6472">#e2e6ee</text>
+              </g>
+            
+
+        <g transform="translate(34, 76)">
+          
+      
+      <rect x="0" y="0" width="88" height="28" rx="8" fill="#2c5df5" stroke="#2c5df5" stroke-width="1" />
+      
+      <text x="44" y="18" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Publish</text>
+      
+      
+      <rect x="100" y="0" width="84" height="28" rx="8" fill="#ffffff" stroke="#8a9098" stroke-width="1"/>
+      <text x="142" y="18" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#282a2d">Preview</text>
+    
+        </g>
+      </g>
+    </g>
+  
+    
+    <defs><filter id="glow-default-dark" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="rgba(0,0,0,0.45)"/></filter></defs>
+    <g>
+      <rect x="390" y="0" width="390" height="136" fill="#090b10"/>
+      
+      <g >
+        <rect x="408" y="16" width="354" height="104" rx="8" fill="#141824" stroke="#232a3b" stroke-width="1" filter="url(#glow-default-dark)"/>
+        
+
+        <text x="424" y="42" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Default Theme</text>
+        <text x="746" y="41" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#9fb0c7">DARK</text>
+
+        
+              <g transform="translate(424, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#090b10" stroke="#9fb0c7" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#9fb0c7">#090b10</text>
+              </g>
+            
+              <g transform="translate(506, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#141824" stroke="#9fb0c7" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#9fb0c7">#141824</text>
+              </g>
+            
+              <g transform="translate(588, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#2c5df5" stroke="#9fb0c7" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#9fb0c7">#2c5df5</text>
+              </g>
+            
+              <g transform="translate(670, 52)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#232a3b" stroke="#9fb0c7" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="18" y="10.8" font-family="ui-monospace, monospace" font-size="9.5" fill="#9fb0c7">#232a3b</text>
+              </g>
+            
+
+        <g transform="translate(424, 76)">
+          
+      
+      <rect x="0" y="0" width="88" height="28" rx="8" fill="#2c5df5" stroke="#2c5df5" stroke-width="1" />
+      
+      <text x="44" y="18" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Publish</text>
+      
+      
+      <rect x="100" y="0" width="84" height="28" rx="8" fill="#141824" stroke="#606d88" stroke-width="1"/>
+      <text x="142" y="18" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">Preview</text>
+    
+        </g>
+      </g>
+    </g>
+  
+    <line x1="390" y1="0" x2="390" y2="136" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="1"/>
+  </g>
+  <rect x="0.5" y="0.5" width="779" height="135" rx="14" fill="none" stroke="#cbd5e1" stroke-opacity="0.6" stroke-width="1"/>
+</svg>
