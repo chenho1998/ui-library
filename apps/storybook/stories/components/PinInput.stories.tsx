@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Grid, PinInput, toast } from '@yourorg/ui';
+import { Grid, PinInput, toast } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Inputs & Actions/PinInput', parameters: { controls: { disable: true } } } satisfies Meta;

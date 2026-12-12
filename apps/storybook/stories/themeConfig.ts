@@ -1,7 +1,7 @@
 import {
   FONT_STACKS, animeTheme, brutalistTheme, editorialTheme, neonTheme, pixelTheme, sketchTheme, terminalTheme, withFont,
   withScaling, type Theme,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 
 export const storybookThemes: Record<string, Theme | undefined> = {
   default: undefined,

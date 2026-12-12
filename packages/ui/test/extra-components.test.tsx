@@ -205,11 +205,11 @@ describe('CopyButton, Code & CodeBlock', () => {
       Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
       const onCopy = vi.fn();
 
-      renderUI(<CopyButton value="pnpm add @yourorg/ui" label="Copy cmd" copiedLabel="Copied!" timeout={800} onCopy={onCopy} />);
+      renderUI(<CopyButton value="pnpm add @chenho1998/ui" label="Copy cmd" copiedLabel="Copied!" timeout={800} onCopy={onCopy} />);
       const btn = screen.getByRole('button', { name: 'Copy cmd' });
       fireEvent.click(btn);
-      expect(writeText).toHaveBeenCalledWith('pnpm add @yourorg/ui');
-      expect(onCopy).toHaveBeenCalledWith('pnpm add @yourorg/ui');
+      expect(writeText).toHaveBeenCalledWith('pnpm add @chenho1998/ui');
+      expect(onCopy).toHaveBeenCalledWith('pnpm add @chenho1998/ui');
       expect(btn).toHaveTextContent('Copied!');
       expect(btn).toHaveAttribute('data-copied', 'true');
 
@@ -232,7 +232,7 @@ describe('CopyButton, Code & CodeBlock', () => {
           language="tsx"
           showLineNumbers
           highlightLines={[2]}
-          code={'import { Button } from "@yourorg/ui";\nexport const App = () => <Button>Hi</Button>;'}
+          code={'import { Button } from "@chenho1998/ui";\nexport const App = () => <Button>Hi</Button>;'}
         />
       </div>,
     );
@@ -307,8 +307,8 @@ describe('Accessibility (axe) of extra components', () => {
           <Resizable.Handle aria-label="Resize navigation" />
           <Resizable.Panel>Content</Resizable.Panel>
         </Resizable>
-        <CopyButton value="npm i @yourorg/ui" />
-        <CodeBlock title="install.sh" language="bash" code="pnpm add @yourorg/ui" />
+        <CopyButton value="npm i @chenho1998/ui" />
+        <CodeBlock title="install.sh" language="bash" code="pnpm add @chenho1998/ui" />
         <TagInput label="Skills" defaultValue={['Accessibility', 'Tokens']} />
         <Fieldset legend="Account">
           <PasswordField label="Password" defaultValue="Strong#Pass99" showStrength />

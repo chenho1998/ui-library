@@ -2,9 +2,9 @@
   "$schema": "https://unpkg.com/@changesets/config@3.0.0/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [["@yourorg/ui", "@yourorg/tokens", "@yourorg/icons"]],
-  "access": "restricted",
+  "fixed": [["@chenho1998/ui", "@chenho1998/tokens", "@chenho1998/icons"]],
+  "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@yourorg/storybook"]
+  "ignore": ["@chenho1998/storybook"]
 }

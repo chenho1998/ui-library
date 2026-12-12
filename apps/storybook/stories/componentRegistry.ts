@@ -14,7 +14,7 @@ export interface KeyboardShortcut {
 }
 
 export interface ComponentDocMeta {
-  packageName: '@yourorg/ui' | '@yourorg/icons' | '@yourorg/tokens';
+  packageName: '@chenho1998/ui' | '@chenho1998/icons' | '@chenho1998/tokens';
   since: 'v0.1' | 'v0.2' | 'v0.3' | 'v0.4';
   sourcePath: string;
   cssPath?: string;
@@ -35,9 +35,9 @@ export interface NavEntry {
 export const REPO_URL = 'https://github.com/chenho1998/ui-library';
 export const CURRENT_VERSION = `v${uiPkg.version}`;
 export const PACKAGE_VERSIONS: Record<ComponentDocMeta['packageName'], string> = {
-  '@yourorg/ui': `v${uiPkg.version}`,
-  '@yourorg/icons': `v${iconsPkg.version}`,
-  '@yourorg/tokens': `v${tokensPkg.version}`,
+  '@chenho1998/ui': `v${uiPkg.version}`,
+  '@chenho1998/icons': `v${iconsPkg.version}`,
+  '@chenho1998/tokens': `v${tokensPkg.version}`,
 };
 
 export function githubBlobUrl(filePath: string) {
@@ -104,7 +104,7 @@ export function getAdjacentPages(currentTitle: string): { prev?: NavEntry; next?
 
 export const componentRegistry: Record<string, ComponentDocMeta> = {
   'Foundations/Design tokens': {
-    packageName: '@yourorg/tokens',
+    packageName: '@chenho1998/tokens',
     since: 'v0.1',
     sourcePath: 'packages/tokens/src/tokens.json',
     cssPath: 'packages/ui/src/styles/themes.css',
@@ -121,7 +121,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Foundations/Icons': {
-    packageName: '@yourorg/icons',
+    packageName: '@chenho1998/icons',
     since: 'v0.3',
     sourcePath: 'packages/icons/src/index.tsx',
     imports: ['SearchIcon', 'CheckIcon', 'PlusIcon', 'createIcon'],
@@ -134,7 +134,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Inputs & Actions/Button': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.1',
     sourcePath: 'packages/ui/src/actions/index.tsx',
     cssPath: 'packages/ui/src/actions/actions.css',
@@ -157,7 +157,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Inputs & Actions/Text & Forms': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.1',
     sourcePath: 'packages/ui/src/forms/index.tsx',
     cssPath: 'packages/ui/src/forms/forms.css',
@@ -180,7 +180,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Inputs & Actions/TagInput': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.4',
     sourcePath: 'packages/ui/src/forms/inputs.tsx',
     cssPath: 'packages/ui/src/forms/more.css',
@@ -200,7 +200,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Inputs & Actions/ColorPicker': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.3',
     sourcePath: 'packages/ui/src/forms/ColorPicker.tsx',
     cssPath: 'packages/ui/src/styles/extra.css',
@@ -221,7 +221,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Inputs & Actions/Date & Time Pickers': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/forms/pickers.tsx',
     cssPath: 'packages/ui/src/forms/more.css',
@@ -242,7 +242,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Inputs & Actions/FileUpload': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/forms/inputs.tsx',
     cssPath: 'packages/ui/src/forms/more.css',
@@ -261,7 +261,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Inputs & Actions/PinInput': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/forms/inputs.tsx',
     cssPath: 'packages/ui/src/forms/more.css',
@@ -281,7 +281,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Inputs & Actions/Rating': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/forms/inputs.tsx',
     cssPath: 'packages/ui/src/forms/more.css',
@@ -299,7 +299,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Inputs & Actions/SegmentedControl': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/forms/inputs.tsx',
     cssPath: 'packages/ui/src/forms/more.css',
@@ -318,7 +318,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Data Display/DataTable': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.3',
     sourcePath: 'packages/ui/src/data/DataTable.tsx',
     cssPath: 'packages/ui/src/styles/extra.css',
@@ -338,7 +338,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Data Display/Charts': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.4',
     sourcePath: 'packages/ui/src/data/Charts.tsx',
     cssPath: 'packages/ui/src/styles/extra.css',
@@ -352,7 +352,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Data Display/CodeBlock': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.4',
     sourcePath: 'packages/ui/src/data/CodeBlock.tsx',
     cssPath: 'packages/ui/src/styles/extra.css',
@@ -371,7 +371,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Data Display/Carousel': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.3',
     sourcePath: 'packages/ui/src/data/Carousel.tsx',
     cssPath: 'packages/ui/src/styles/extra.css',
@@ -390,7 +390,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Data Display/Tables & Cards': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.1',
     sourcePath: 'packages/ui/src/data/index.tsx',
     cssPath: 'packages/ui/src/data/data.css',
@@ -411,7 +411,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Data Display/DescriptionList': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/data/more.tsx',
     cssPath: 'packages/ui/src/data/more.css',
@@ -425,7 +425,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Data Display/Stat': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/data/more.tsx',
     cssPath: 'packages/ui/src/data/more.css',
@@ -440,7 +440,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Data Display/Timeline': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/data/more.tsx',
     cssPath: 'packages/ui/src/data/more.css',
@@ -454,7 +454,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Data Display/TreeView': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/data/more.tsx',
     cssPath: 'packages/ui/src/data/more.css',
@@ -475,7 +475,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Feedback/Banner': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.3',
     sourcePath: 'packages/ui/src/feedback/Banner.tsx',
     cssPath: 'packages/ui/src/styles/extra.css',
@@ -494,7 +494,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Feedback/Alerts & Toasts': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.1',
     sourcePath: 'packages/ui/src/feedback/index.tsx',
     cssPath: 'packages/ui/src/feedback/feedback.css',
@@ -510,7 +510,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Navigation & Layout/Resizable': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.3',
     sourcePath: 'packages/ui/src/layout/Resizable.tsx',
     cssPath: 'packages/ui/src/styles/extra.css',
@@ -531,7 +531,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Navigation & Layout/Sidebar': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/navigation/Sidebar.tsx',
     cssPath: 'packages/ui/src/navigation/more.css',
@@ -551,7 +551,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Navigation & Layout/Stepper': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/navigation/Stepper.tsx',
     cssPath: 'packages/ui/src/navigation/more.css',
@@ -569,7 +569,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Navigation & Layout/Menus': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/overlays/menus.tsx',
     cssPath: 'packages/ui/src/overlays/more.css',
@@ -590,7 +590,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Navigation & Layout/Tabs & Pagination': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.1',
     sourcePath: 'packages/ui/src/navigation/index.tsx',
     cssPath: 'packages/ui/src/navigation/navigation.css',
@@ -609,7 +609,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Navigation & Layout/Collapsible': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/data/Collapsible.tsx',
     cssPath: 'packages/ui/src/data/more.css',
@@ -626,7 +626,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Overlays & Utilities/CommandPalette': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/overlays/more.tsx',
     cssPath: 'packages/ui/src/overlays/more.css',
@@ -647,7 +647,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Overlays & Utilities/Dialogs & Drawers': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.1',
     sourcePath: 'packages/ui/src/overlays/index.tsx',
     cssPath: 'packages/ui/src/overlays/overlays.css',
@@ -666,7 +666,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Overlays & Utilities/HoverCard': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/overlays/more.tsx',
     cssPath: 'packages/ui/src/overlays/more.css',
@@ -681,7 +681,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
   },
 
   'Overlays & Utilities/Kbd & ScrollArea': {
-    packageName: '@yourorg/ui',
+    packageName: '@chenho1998/ui',
     since: 'v0.2',
     sourcePath: 'packages/ui/src/data/more.tsx',
     cssPath: 'packages/ui/src/data/more.css',

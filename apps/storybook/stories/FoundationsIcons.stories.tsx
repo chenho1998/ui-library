@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import * as Icons from '@yourorg/icons';
-import { Card, Grid, SegmentedControl, Stack, Text, TextField, toast } from '@yourorg/ui';
+import * as Icons from '@chenho1998/icons';
+import { Card, Grid, SegmentedControl, Stack, Text, TextField, toast } from '@chenho1998/ui';
 
 const meta = {
   title: 'Foundations/Icons',
@@ -10,7 +10,7 @@ const meta = {
     controls: { disable: true },
     docs: {
       description: {
-        component: '40 tree-shakeable SVG icons from `@yourorg/icons` (also re-exported from `@yourorg/ui`), plus `createIcon` for custom icons.',
+        component: '40 tree-shakeable SVG icons from `@chenho1998/icons` (also re-exported from `@chenho1998/ui`), plus `createIcon` for custom icons.',
       },
     },
   },
@@ -64,13 +64,13 @@ export const Gallery: Story = {
               role="button"
               tabIndex={0}
               onClick={() => {
-                void navigator.clipboard?.writeText(`import { ${name} } from '@yourorg/icons';`);
+                void navigator.clipboard?.writeText(`import { ${name} } from '@chenho1998/icons';`);
                 toast.success(`Copied ${name}`);
               }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  void navigator.clipboard?.writeText(`import { ${name} } from '@yourorg/icons';`);
+                  void navigator.clipboard?.writeText(`import { ${name} } from '@chenho1998/icons';`);
                   toast.success(`Copied ${name}`);
                 }
               }}
@@ -85,7 +85,7 @@ export const Gallery: Story = {
           <Stack direction="row" gap={3} align="center">
             <SparkIcon size="lg" />
             <Text size="sm">
-              Need a custom icon? Use <code>createIcon(&apos;SparkIcon&apos;, &lt;path … /&gt;)</code> from <code>@yourorg/icons</code>.
+              Need a custom icon? Use <code>createIcon(&apos;SparkIcon&apos;, &lt;path … /&gt;)</code> from <code>@chenho1998/icons</code>.
             </Text>
           </Stack>
         </Card>

@@ -1,5 +1,5 @@
 {
-  "name": "@yourorg/storybook",
+  "name": "@chenho1998/storybook",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -26,9 +26,9 @@
     "@fontsource/roboto": "^5.3.0",
     "@fontsource/silkscreen": "^5.3.0",
     "@fontsource/space-grotesk": "^5.3.0",
-    "@yourorg/icons": "workspace:*",
-    "@yourorg/tokens": "workspace:*",
-    "@yourorg/ui": "workspace:*",
+    "@chenho1998/icons": "workspace:*",
+    "@chenho1998/tokens": "workspace:*",
+    "@chenho1998/ui": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

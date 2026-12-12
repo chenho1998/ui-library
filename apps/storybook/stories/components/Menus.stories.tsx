@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ContextMenu, Menubar, Text, toast } from '@yourorg/ui';
+import { ContextMenu, Menubar, Text, toast } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Navigation & Layout/Menus', parameters: { controls: { disable: true } } } satisfies Meta;

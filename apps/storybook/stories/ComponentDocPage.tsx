@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Controls, Description, DocsContext, Primary, Stories } from '@storybook/addon-docs/blocks';
 import {
   Badge, Button, CheckIcon, CopyIcon, ExternalLinkIcon, Kbd, Stack, Text, ThemeProvider, type ColorScheme,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 import { DocFooterNav, navigateTop, useDocsGlobals } from './DocsChrome';
 import {
   PACKAGE_VERSIONS,
@@ -115,7 +115,7 @@ export function ComponentDocPage() {
     primary?.argTypes &&
     Object.values(primary.argTypes).some((arg) => arg && arg.control !== false && !arg.table?.disable);
 
-  const packageName = meta?.packageName ?? '@yourorg/ui';
+  const packageName = meta?.packageName ?? '@chenho1998/ui';
   const importNames = meta ? meta.imports : [name.replace(/[^A-Za-z0-9]/g, '')];
   const importLine = `import { ${importNames.join(', ')} } from '${packageName}';`;
 

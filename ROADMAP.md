@@ -1,26 +1,39 @@
 # Roadmap
 
-Planned work for `@yourorg/ui` and its Storybook docs site. Move items to **Recently done** when they merge, with a
+Planned work for `@chenho1998/ui` and its Storybook docs site. Move items to **Recently done** when they merge, with a
 link to the pull request.
 
 ## Upcoming
 
 ### Release
 
-- [ ] **Publish `0.4.0` to npm.** Rename the placeholder `@yourorg/*` scope, add `NPM_TOKEN`, and set
-      `ENABLE_RELEASE=true` in GitHub Actions so `changesets/action` publishes the `0.4.0` packages.
+- [ ] **Publish the first release to npm.** The packages are named `@chenho1998/*`, publish as public, and ship an MIT
+      license. Still to do in the GitHub repository settings: add the `NPM_TOKEN` secret and set the
+      `ENABLE_RELEASE=true` variable. Because unreleased changesets are pending, `changesets/action` first opens a
+      "Version Packages" pull request that bumps the packages to `0.5.0`; merging it publishes them.
+
+### Visual tests
+
+- [ ] **Regenerate the macOS visual baselines** for `themes-gallery-light`, `themes-gallery-dark` and
+      `app-shell-anime` on a Mac with `pnpm test:visual:update`. The Linux baselines CI uses are current; the
+      `-darwin` copies still show the themes from before
+      [#10](https://github.com/chenho1998/ui-library/pull/10).
 
 ## Recently done
 
+- Aligned the built-in themes with their personality designs, added a Density section to the Themes gallery, and
+  added the themes catalog in `docs/THEMES.md`
+  ([#10](https://github.com/chenho1998/ui-library/pull/10)).
+
 - Added light and dark mode Playwright visual regression tests for the `Button` component docs page
   ([#9](https://github.com/chenho1998/ui-library/pull/9)).
-- Added `apps/storybook/tsconfig.json`, included `@yourorg/storybook` in `pnpm typecheck`, and fixed surfaced story
+- Added `apps/storybook/tsconfig.json`, included `@chenho1998/storybook` in `pnpm typecheck`, and fixed surfaced story
   and `createTheme({ neutral })` type issues
   ([#9](https://github.com/chenho1998/ui-library/pull/9)).
 - Read package versions in the Storybook docs header directly from `packages/*/package.json` instead of hardcoded
   registry strings
   ([#9](https://github.com/chenho1998/ui-library/pull/9)).
-- Cut the `0.4.0` release bump across `@yourorg/ui`, `@yourorg/tokens`, and `@yourorg/icons` with
+- Cut the `0.4.0` release bump across `@chenho1998/ui`, `@chenho1998/tokens`, and `@chenho1998/icons` with
   `pnpm changeset version` and reviewed the generated changelogs
   ([#9](https://github.com/chenho1998/ui-library/pull/9)).
 - Removed the unused `aria` field from the component registry and added this roadmap

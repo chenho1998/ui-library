@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Badge, BarList, Blockquote, Button, Card, CheckIcon, CopyButton, Drawer, Grid, Heading, Meter, SegmentedControl,
   Sparkline, Stack, Stat, Table, Text, toast,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 
 const meta = {
   title: 'Templates/Pricing & Billing',

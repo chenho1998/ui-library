@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const tokens = readFileSync(require.resolve('@yourorg/tokens/tokens.css'), 'utf8');
+const tokens = readFileSync(require.resolve('@chenho1998/tokens/tokens.css'), 'utf8');
 const coreParts = [
   'styles/base.css',
   'layout/layout.css',

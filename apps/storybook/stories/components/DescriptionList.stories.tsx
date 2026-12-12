@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, Card, DescriptionList, Grid } from '@yourorg/ui';
+import { Badge, Card, DescriptionList, Grid } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Data Display/DescriptionList', parameters: { controls: { disable: true } } } satisfies Meta;

@@ -1,4 +1,4 @@
-import { generatePalette } from '@yourorg/tokens';
+import { generatePalette } from '@chenho1998/tokens';
 
 type Scale = Record<string, string>;
 

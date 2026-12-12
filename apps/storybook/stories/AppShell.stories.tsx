@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Badge, Banner, Button, Card, ChartIcon, CheckIcon, CommandPalette, Grid, Heading, HomeIcon, Kbd, PlusIcon,
   SearchIcon, SettingsIcon, Stack, Stat, Stepper, Text, Timeline, UsersIcon, toast,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 import { AppNav } from './components/Sidebar.stories';
 
 const meta = {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Avatar, Badge, Card, HoverCard, Link, Stack, Text } from '@yourorg/ui';
+import { Avatar, Badge, Card, HoverCard, Link, Stack, Text } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Overlays & Utilities/HoverCard', parameters: { controls: { disable: true } } } satisfies Meta;

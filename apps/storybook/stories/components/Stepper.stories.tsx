@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, Stack, Stepper } from '@yourorg/ui';
+import { Button, Stack, Stepper } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Navigation & Layout/Stepper', component: Stepper } satisfies Meta<typeof Stepper>;

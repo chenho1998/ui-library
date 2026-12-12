@@ -2,7 +2,7 @@
 
 > **One component library. Eight distinct personalities.** Same powerful components, completely different vibes.
 
-`@yourorg/ui` ships **8 themes** out of the box — the **Default** system theme plus **7 built-in expressive themes** — all driven by a single `<ThemeProvider theme={…}>` prop. Every theme supports both **light** and **dark** colour schemes, density scaling (`0.9×` / `1×` / `1.1×`), custom font overrides (`withFont`), RTL (`dir="rtl"`), and passes automated WCAG AA contrast checks across all 63 components.
+`@chenho1998/ui` ships **8 themes** out of the box — the **Default** system theme plus **7 built-in expressive themes** — all driven by a single `<ThemeProvider theme={…}>` prop. Every theme supports both **light** and **dark** colour schemes, density scaling (`0.9×` / `1×` / `1.1×`), custom font overrides (`withFont`), RTL (`dir="rtl"`), and passes automated WCAG AA contrast checks across all 63 components.
 
 **How to read this doc:** sections 1–3 and 5 describe what ships today. Section 4 is a **proposal** (custom anime cursors) that is not built yet. Section 6 tracks open and resolved review findings.
 
@@ -46,9 +46,9 @@
 
 | Bundle | Size (minified / gzip) | Budget | When to import |
 | --- | --- | --- | --- |
-| `@yourorg/ui/styles.css` | `16.8 KB` gzip | `18.0 KB` | Full bundle: tokens, all 63 components, and all 8 themes. |
-| `@yourorg/ui/core.css` | `15.4 KB` gzip | `16.0 KB` | Core components + Default / plain `createTheme()` palettes. |
-| `@yourorg/ui/expressive.css` | ~`1.8 KB` gzip | — | Add on top of `core.css` to enable expressive `[data-ui-style]` themes on demand (shared recipe `expressive.css` + per-theme effects `themes.css`). |
+| `@chenho1998/ui/styles.css` | `16.8 KB` gzip | `18.0 KB` | Full bundle: tokens, all 63 components, and all 8 themes. |
+| `@chenho1998/ui/core.css` | `15.4 KB` gzip | `16.0 KB` | Core components + Default / plain `createTheme()` palettes. |
+| `@chenho1998/ui/expressive.css` | ~`1.8 KB` gzip | — | Add on top of `core.css` to enable expressive `[data-ui-style]` themes on demand (shared recipe `expressive.css` + per-theme effects `themes.css`). |
 
 ---
 
@@ -346,18 +346,18 @@ All button labels keep the case they are written in: no built-in theme forces up
 
 **Short answer:** Keep the current cel-shaded hot-pink foundation (`#ff2e88` / `#cb0567`, `2.5px` sakura-pink ink outlines, manga screentone, and gold sparkles) and bring in the **"anime character" personality through original chibi / magical-girl SVG cursors** (plus optional character-archetype palette recipes) rather than embedding a specific licensed anime character or full-body illustration into component chrome.
 
-Why this balance works best for `@yourorg/ui`:
+Why this balance works best for `@chenho1998/ui`:
 
 1. **Zero IP / licensing risk**: Original anime motifs (magical star-wand, winged sakura arrow, chibi neko-paw, gloved anime pointer, sparkle burst) evoke classic anime UIs and visual novels while keeping the library 100% MIT/open-source safe.
 2. **Respects the CSS bundle budget**: `styles.css` is currently `16.8 KB` gzipped against an `18.0 KB` budget (`1.2 KB` remaining). Two compact inline SVG cursors add only **~`0.35 KB` gzipped**, whereas embedded character illustrations would blow past the budget.
-3. **Characters belong to the brand, not the components**: Persona illustrations (like the character art on a theme's marketing page) speak for a product, and every product built on `@yourorg/ui` is a different product. Keep them in marketing pages, onboarding and empty-state art that the app supplies, never in component CSS.
+3. **Characters belong to the brand, not the components**: Persona illustrations (like the character art on a theme's marketing page) speak for a product, and every product built on `@chenho1998/ui` is a different product. Keep them in marketing pages, onboarding and empty-state art that the app supplies, never in component CSS.
 4. **Doesn't collide with app content**: Component libraries render inside data tables, forms, dialogs, and SaaS dashboards (`AppShell`). Custom anime cursors + button sparkles add unmistakable character charm everywhere the user moves the mouse without obstructing form fields or KPI cards.
 
 ---
 
 ### 4.2 Do `cursor` and `pointer` Need Adjustment?
 
-**Yes — if `animeTheme` (or any expressive theme) introduces custom cursors, `@yourorg/ui`'s cursor CSS needs a token hook.**
+**Yes — if `animeTheme` (or any expressive theme) introduces custom cursors, `@chenho1998/ui`'s cursor CSS needs a token hook.**
 
 #### Current Cursor Audit Across `packages/ui/src`
 
@@ -470,7 +470,7 @@ Because `animeTheme` is powered by `data-ui-style="anime"` in `expressive.css` a
 Example derivation:
 
 ```tsx
-import { animeTheme, createTheme } from '@yourorg/ui';
+import { animeTheme, createTheme } from '@chenho1998/ui';
 
 export const cyberIdolAnimeTheme = createTheme({
   brand: '#00a896',

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Collapsible, Stack, Switch, TextField } from '@yourorg/ui';
+import { Collapsible, Stack, Switch, TextField } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Navigation & Layout/Collapsible', component: Collapsible } satisfies Meta<typeof Collapsible>;

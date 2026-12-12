@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Banner, Button, Heading, Stack, Text, toast } from '@yourorg/ui';
+import { Banner, Button, Heading, Stack, Text, toast } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = {

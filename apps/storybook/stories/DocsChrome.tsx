@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { DocsContainer, type DocsContainerProps } from '@storybook/addon-docs/blocks';
 import { create } from 'storybook/theming';
-import { Badge, ChevronLeftIcon, ChevronRightIcon, Stack, Text, ThemeProvider, type ColorScheme, type Theme } from '@yourorg/ui';
+import { Badge, ChevronLeftIcon, ChevronRightIcon, Stack, Text, ThemeProvider, type ColorScheme, type Theme } from '@chenho1998/ui';
 import { CURRENT_VERSION, getAdjacentPages } from './componentRegistry';
 import { resolveStorybookTheme } from './themeConfig';
 

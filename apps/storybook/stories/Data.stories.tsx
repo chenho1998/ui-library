@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Accordion, Avatar, AvatarGroup, Badge, Blockquote, Button, Card, EmptyState, Grid, PlusIcon, Stack, Table, Tag, Text,
   type TableSort,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 import { DemoFrame } from './PreviewKit';
 
 const meta = {

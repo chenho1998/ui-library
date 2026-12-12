@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Avatar, Badge, Button, DataTable, EmptyState, Stack, toast, type DataTableColumn } from '@yourorg/ui';
+import { Avatar, Badge, Button, DataTable, EmptyState, Stack, toast, type DataTableColumn } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 interface Member {

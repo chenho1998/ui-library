@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, SegmentedControl, Stack, Text, ToggleGroup } from '@yourorg/ui';
+import { Badge, SegmentedControl, Stack, Text, ToggleGroup } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Inputs & Actions/SegmentedControl', parameters: { controls: { disable: true } } } satisfies Meta;

@@ -1,6 +1,6 @@
 /* Dev entry: same order as the published styles.css */
 @layer ui.reset, ui.tokens, ui.components;
-@import '@yourorg/tokens/tokens.css';
+@import '@chenho1998/tokens/tokens.css';
 @import './base.css' layer(ui.components);
 @import '../layout/layout.css' layer(ui.components);
 @import '../actions/actions.css' layer(ui.components);

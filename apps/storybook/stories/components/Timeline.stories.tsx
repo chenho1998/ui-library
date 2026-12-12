@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CheckIcon, PlusIcon, Timeline } from '@yourorg/ui';
+import { CheckIcon, PlusIcon, Timeline } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Data Display/Timeline', parameters: { controls: { disable: true } } } satisfies Meta;

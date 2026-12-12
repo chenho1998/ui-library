@@ -9,5 +9,5 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   treeshake: true,
-  external: ['react', 'react-dom', /^@radix-ui\//, '@yourorg/tokens', '@yourorg/icons'],
+  external: ['react', 'react-dom', /^@radix-ui\//, '@chenho1998/tokens', '@chenho1998/icons'],
 });

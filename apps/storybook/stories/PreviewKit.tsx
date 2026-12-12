@@ -4,7 +4,7 @@ import {
   EmptyState, ExternalLinkIcon, FolderIcon, Grid, Heading, HomeIcon, Meter, MoonIcon, SearchIcon, SegmentedControl,
   SettingsIcon, Sparkline, Stack, Stat, SunIcon, Switch, TagInput, Text, TextField, ThemeProvider, toast,
   type ColorScheme,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 import { navigateTop, useDocsGlobals } from './DocsChrome';
 import { resolveStorybookTheme } from './themeConfig';
 
@@ -266,13 +266,13 @@ const STUDIO_FONTS = [
 ] as const;
 
 const INSTALL_COMMANDS = {
-  pnpm: 'pnpm add @yourorg/ui @yourorg/icons',
-  npm: 'npm install @yourorg/ui @yourorg/icons',
-  yarn: 'yarn add @yourorg/ui @yourorg/icons',
+  pnpm: 'pnpm add @chenho1998/ui @chenho1998/icons',
+  npm: 'npm install @chenho1998/ui @chenho1998/icons',
+  yarn: 'yarn add @chenho1998/ui @chenho1998/icons',
 } as const;
 
-const QUICK_USAGE_CODE = `import '@yourorg/ui/styles.css';
-import { ThemeProvider, Toaster, Button, toast } from '@yourorg/ui';
+const QUICK_USAGE_CODE = `import '@chenho1998/ui/styles.css';
+import { ThemeProvider, Toaster, Button, toast } from '@chenho1998/ui';
 
 export function App() {
   return (
@@ -285,7 +285,7 @@ export function App() {
   );
 }`;
 
-const CUSTOM_THEME_CODE = `import { createTheme, withFont, FONT_STACKS } from '@yourorg/ui';
+const CUSTOM_THEME_CODE = `import { createTheme, withFont, FONT_STACKS } from '@chenho1998/ui';
 
 const acme = createTheme({
   brand: '#7c3aed',                         // OKLCH 50–950 brand scale
@@ -460,7 +460,7 @@ const GUIDE_CARDS = [
   {
     title: 'Icons Library',
     badge: '40 icons',
-    desc: 'Search and copy tree-shakeable stroke icons from @yourorg/icons or build custom icons with createIcon().',
+    desc: 'Search and copy tree-shakeable stroke icons from @chenho1998/icons or build custom icons with createIcon().',
     href: '?path=/docs/foundations-icons--docs',
     icon: <FolderIcon size="sm" />,
   },
@@ -692,7 +692,7 @@ export function IntroLanding() {
                     defaultChecked
                   />
                   <Stack direction="row" justify="between" align="center" gap={2} wrap>
-                    <CopyButton value="pnpm add @yourorg/ui" label="Copy install" />
+                    <CopyButton value="pnpm add @chenho1998/ui" label="Copy install" />
                     <Button size="sm" onClick={() => toast.success('Preview notification triggered')}>
                       Trigger toast
                     </Button>
@@ -906,7 +906,7 @@ export function IntroLanding() {
                 Quick usage &amp; custom theming
               </Heading>
               <Text size="sm" tone="secondary">
-                Import <Code>@yourorg/ui/styles.css</Code> once, wrap your app in <Code>ThemeProvider</Code>, and customise palettes, density or fonts in a few lines.
+                Import <Code>@chenho1998/ui/styles.css</Code> once, wrap your app in <Code>ThemeProvider</Code>, and customise palettes, density or fonts in a few lines.
               </Text>
             </Stack>
             <Grid minChildWidth="340px" gap={4} stretch>

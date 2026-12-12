@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { BellIcon, Breadcrumbs, Card, Pagination, SettingsIcon, Stack, Tabs, Text, UsersIcon } from '@yourorg/ui';
+import { BellIcon, Breadcrumbs, Card, Pagination, SettingsIcon, Stack, Tabs, Text, UsersIcon } from '@chenho1998/ui';
 import { DemoFrame } from './PreviewKit';
 
 const meta = {

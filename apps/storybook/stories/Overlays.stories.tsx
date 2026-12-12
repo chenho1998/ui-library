@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   AlertDialog, Button, Dialog, Drawer, DropdownMenu, IconButton, MoreIcon, Popover, Select, Stack, Switch, Text,
   TextField, Tooltip, toast,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 import { DemoFrame } from './PreviewKit';
 
 const meta = {

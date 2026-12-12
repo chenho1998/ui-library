@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, Card, FileIcon, FolderIcon, Grid, Stack, Text, TreeView, type TreeNode } from '@yourorg/ui';
+import { Badge, Card, FileIcon, FolderIcon, Grid, Stack, Text, TreeView, type TreeNode } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Data Display/TreeView', parameters: { controls: { disable: true } } } satisfies Meta;
@@ -32,7 +32,7 @@ const files: TreeNode[] = [
 
 const fileDetails: Record<string, { path: string; size: string; note: string }> = {
   src: { path: 'packages/ui/src', size: 'Directory', note: 'Core React components, hooks and CSS layers.' },
-  components: { path: 'packages/ui/src/components', size: 'Directory', note: '50 accessible primitives built on @yourorg/tokens.' },
+  components: { path: 'packages/ui/src/components', size: 'Directory', note: '50 accessible primitives built on @chenho1998/tokens.' },
   button: { path: 'packages/ui/src/actions/index.tsx', size: '2.5 KB gzip', note: 'Button, IconButton, ButtonGroup and Link.' },
   sidebar: { path: 'packages/ui/src/navigation/Sidebar.tsx', size: '3.1 KB gzip', note: 'Collapsible left rail with submenus and mobile Drawer support.' },
   datatable: { path: 'packages/ui/src/data/DataTable.tsx', size: '3.8 KB gzip', note: 'Search, sorting, multi-select bulk actions and pagination.' },

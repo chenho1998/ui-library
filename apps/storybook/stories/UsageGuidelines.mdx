@@ -94,16 +94,16 @@ Interactive components follow one consistent convention (powered by `useControll
 
 ## CSS cascade layers, modular bundles & Tailwind v4
 
-- **All-in-one bundle**: `@yourorg/ui/styles.css` (16.8 KB gzip) includes tokens, all 63 components, and the 7 expressive themes (`editorialTheme`, `terminalTheme`, `animeTheme`, `pixelTheme`, `brutalistTheme`, `sketchTheme`, `neonTheme`) inside `@layer ui.reset, ui.tokens, ui.components`.
-- **Lean core bundle**: Import `@yourorg/ui/core.css` (15.4 KB gzip) when your app only uses the default or `createTheme()` palettes, and load `@yourorg/ui/expressive.css` only where needed.
-- **Tailwind CSS v4 bridge**: Import `@yourorg/tokens/tailwind.css` after `@yourorg/ui/core.css` to expose every semantic token as native Tailwind utilities (`bg-ui-accent`, `text-ui-text-secondary`, `rounded-ui-md`, `shadow-ui-sm`).
+- **All-in-one bundle**: `@chenho1998/ui/styles.css` (16.8 KB gzip) includes tokens, all 63 components, and the 7 expressive themes (`editorialTheme`, `terminalTheme`, `animeTheme`, `pixelTheme`, `brutalistTheme`, `sketchTheme`, `neonTheme`) inside `@layer ui.reset, ui.tokens, ui.components`.
+- **Lean core bundle**: Import `@chenho1998/ui/core.css` (15.4 KB gzip) when your app only uses the default or `createTheme()` palettes, and load `@chenho1998/ui/expressive.css` only where needed.
+- **Tailwind CSS v4 bridge**: Import `@chenho1998/tokens/tailwind.css` after `@chenho1998/ui/core.css` to expose every semantic token as native Tailwind utilities (`bg-ui-accent`, `text-ui-text-secondary`, `rounded-ui-md`, `shadow-ui-sm`).
 
 ## Internationalization (`LOCALES`) & RTL (`dir="rtl"`)
 
 Pass `locale` and `dir` on `<ThemeProvider>` (try them live in the <a href="?path=/story/getting-started-theme-builder--builder" target="_top">Theme Builder</a> or with the `LTR / RTL` toolbar switch above):
 
 ```tsx
-import { ThemeProvider, LOCALES } from '@yourorg/ui';
+import { ThemeProvider, LOCALES } from '@chenho1998/ui';
 
 <ThemeProvider locale={LOCALES.ar} dir="rtl">
   <App />
@@ -114,7 +114,7 @@ Built-in locale packs ship for English (`LOCALES.en`), Simplified Chinese (`LOCA
 
 ## SSR and React Server Components
 
-- `@yourorg/ui` ships with `'use client';` at the top of its entry bundle for Next.js App Router compatibility.
+- `@chenho1998/ui` ships with `'use client';` at the top of its entry bundle for Next.js App Router compatibility.
 - To prevent a flash of the wrong light/dark theme before hydration, place `getThemeScript('color-scheme')` inside an inline `<script>` in your document `<head>` and pass the same `storageKey` to `<ThemeProvider>`.
 
 <DocFooterNav currentTitle="Getting Started/Usage guidelines" />

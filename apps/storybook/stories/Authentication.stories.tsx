@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Alert, Avatar, AvatarGroup, Badge, Blockquote, Button, Card, Checkbox, Divider, DropdownMenu, Fieldset, Grid, Heading, Link,
   PasswordField, PinInput, Sparkline, SplitButton, Stack, Stat, Tabs, Text, TextField, toast,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 
 const meta = {
   title: 'Templates/Authentication',
@@ -62,7 +62,7 @@ export const AuthenticationFlow: Story = {
             </Card>
 
             <Blockquote author="VP of Design Systems, Meridian">
-              Switching our workspace apps to @yourorg/ui cut bundle weight by 60% and eliminated every WCAG contrast regression in CI.
+              Switching our workspace apps to @chenho1998/ui cut bundle weight by 60% and eliminated every WCAG contrast regression in CI.
             </Blockquote>
 
             <Stack direction="row" gap={3} align="center">
