@@ -1,4 +1,3 @@
-import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Alert, Badge, Button, Card, Heading, Progress, Stack, Switch, Text, TextField, ThemeProvider, animeTheme, brutalistTheme,

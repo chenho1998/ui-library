@@ -3,7 +3,7 @@ import {
   withScaling, type Theme,
 } from '@chenho1998/ui';
 
-export const storybookThemes: Record<string, Theme | undefined> = {
+const storybookThemes: Record<string, Theme | undefined> = {
   default: undefined,
   editorial: editorialTheme,
   terminal: terminalTheme,

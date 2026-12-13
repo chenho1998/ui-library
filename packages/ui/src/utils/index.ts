@@ -36,7 +36,3 @@ export function useControllableState<T>(
   );
   return [current, set] as const;
 }
-
-let idCounter = 0;
-/** Stable id helper for non-React contexts (React components should use React.useId). */
-export const uniqueId = (prefix = 'ui') => `${prefix}-${++idCounter}`;
