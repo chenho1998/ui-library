@@ -58,9 +58,10 @@ const coreGz = gzipSync(coreOut).length / 1024;
 const gz = gzipSync(out).length / 1024;
 // Core CSS excludes the 7 built-in expressive themes; full styles.css includes everything (raised from 16 KB in v0.4).
 // v0.5 raises core by what it measurably grew: 15.5 → 16.1 KB for NavigationMenu and the chart colour tokens,
-// then 16.1 → 16.5 KB and styles.css 17.7 → 18.1 KB for the DataTable upgrades (resize, pin, expand, virtualise).
-const CORE_BUDGET_KB = 17;
-const BUDGET_KB = 18.5;
+// then 16.1 → 16.5 KB and styles.css 17.7 → 18.1 KB for the DataTable upgrades (resize, pin, expand, virtualise),
+// then → 16.96 KB and styles.css → 18.58 KB for CheckboxCard, RadioCard and SortableList.
+const CORE_BUDGET_KB = 17.5;
+const BUDGET_KB = 19;
 console.log(`core.css written (${(coreOut.length / 1024).toFixed(1)} KB, ${coreGz.toFixed(1)} KB gzipped, budget ${CORE_BUDGET_KB} KB)`);
 console.log(`styles.css written (${(out.length / 1024).toFixed(1)} KB, ${gz.toFixed(1)} KB gzipped, budget ${BUDGET_KB} KB)`);
 const chartsGz = gzipSync(chartsOut).length / 1024;

@@ -137,8 +137,19 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
       selects a radio only when a key is held for a moment, as real keys are; an instant synthetic key press moves
       focus without selecting, the same as the existing `RadioGroup`. Cards are on the theme coverage page, which now
       also checks that themes restyle them and their checked state. Everything budget 104 KB (103.3 measured).
-- [ ] **15. `SortableList`:** drag to reorder, with a keyboard alternative (Space to pick up, arrows to move, Space
+- [x] **15. `SortableList`:** drag to reorder, with a keyboard alternative (Space to pick up, arrows to move, Space
       to drop, Escape to cancel) and screen-reader announcements.
+      **Verified:** each row has a handle button named "Reorder …" that describes the keys; Space or Enter picks the row
+      up (`aria-pressed`), the arrows and Home/End move a draft order, Space or Enter drops it, and Escape or leaving
+      the list puts it back; an assertive live region says "Picked up … Position 2 of 5", "…, position 4 of 5",
+      "Dropped …" or "Cancelled …". Dragging the handle (mouse, pen or touch) slides the other rows aside and stops at
+      either end. `onReorder` fires once per drop that changed the order, with `{ from, to, key }`. 7 tests (keyboard
+      flow with focus kept on the handle and every announcement, Home/End/Enter, Escape, leaving the list, disabled,
+      pointer drag with shifted rows and the end stop, dropping in place and pointer cancel, axe). In a browser, light
+      and dark, LTR and RTL, and under brutalist and neon: mouse drag, a touch drag through Chrome's touch input (the
+      page does not scroll), the full keyboard flow, Escape, Tab-away and the disabled switch; no console errors.
+      Fixed on the way: a row dragged to the very end landed one place short. On the theme coverage page. Budgets
+      raised by the measured growth: Everything 105 KB (104.6), core.css 17.5 KB (16.96), styles.css 19 KB (18.58).
 - [ ] **16. `Editable`:** inline text that turns into an input; Enter saves, Escape cancels.
 - [ ] **17. `Image`:** shows a fallback when the image fails and a skeleton while it loads.
 

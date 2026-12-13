@@ -70,6 +70,7 @@ const NAV_ORDER: NavEntry[] = [
   { title: 'Inputs & Actions/CheckboxCard & RadioCard', category: 'Inputs & Actions', label: 'CheckboxCard & RadioCard', href: '?path=/docs/inputs-actions-checkboxcard-radiocard--docs' },
   { title: 'Inputs & Actions/SegmentedControl', category: 'Inputs & Actions', label: 'SegmentedControl', href: '?path=/docs/inputs-actions-segmentedcontrol--docs' },
   { title: 'Data Display/DataTable', category: 'Data Display', label: 'DataTable', href: '?path=/docs/data-display-datatable--docs' },
+  { title: 'Data Display/SortableList', category: 'Data Display', label: 'SortableList', href: '?path=/docs/data-display-sortablelist--docs' },
   { title: 'Data Display/Charts', category: 'Data Display', label: 'Charts', href: '?path=/docs/data-display-charts--docs' },
   { title: 'Data Display/LineChart', category: 'Data Display', label: 'LineChart', href: '?path=/docs/data-display-linechart--docs' },
   { title: 'Data Display/BarChart', category: 'Data Display', label: 'BarChart', href: '?path=/docs/data-display-barchart--docs' },
@@ -367,6 +368,28 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { name: '--ui-color-border', kind: 'color', role: 'Row & frame divider lines' },
       { name: '--ui-radius-lg', kind: 'radius', role: 'Outer table container radius' },
       { name: '--ui-table-max-height', kind: 'size', role: 'Scroll box height for sticky-header and virtualised tables (default 480px)' },
+    ],
+  },
+
+  'Data Display/SortableList': {
+    packageName: '@chenho1998/ui',
+    since: 'v0.5',
+    sourcePath: 'packages/ui/src/data/SortableList.tsx',
+    cssPath: 'packages/ui/src/data/more.css',
+    imports: ['SortableList'],
+    summary: 'A list the user reorders by dragging a handle or with the keyboard, announcing each step to screen readers; onReorder fires once per drop.',
+    keyboard: [
+      { keys: ['Space', 'Enter'], action: 'On a handle: pick the item up, or drop it' },
+      { keys: ['↑', '↓'], action: 'Move the picked-up item one place' },
+      { keys: ['Home', 'End'], action: 'Move the picked-up item to the start or end' },
+      { keys: ['Escape'], action: 'Put the item back where it was (so does leaving the list)' },
+    ],
+    tokens: [
+      { name: '--ui-color-surface-raised', kind: 'color', role: 'Row background' },
+      { name: '--ui-color-border', kind: 'color', role: 'Row border' },
+      { name: '--ui-color-accent', kind: 'color', role: 'Border of the row being moved' },
+      { name: '--ui-color-accent-subtle', kind: 'color', role: 'Pressed handle while an item is picked up' },
+      { name: '--ui-shadow-md', kind: 'shadow', role: 'Lift of the row being moved' },
     ],
   },
 

@@ -49,6 +49,13 @@ export interface Locale {
   showDetails?: (name: string) => string;
   resizeColumn?: (name: string) => string;
   columns?: string;
+  /** SortableList: each drag handle's name, its keyboard instructions, and what the live region says. */
+  reorder?: (name: string) => string;
+  sortableInstructions?: string;
+  sortablePickedUp?: (name: string, position: number, total: number) => string;
+  sortableMoved?: (name: string, position: number, total: number) => string;
+  sortableDropped?: (name: string, position: number, total: number) => string;
+  sortableCancelled?: (name: string, position: number, total: number) => string;
   /** Charts (@chenho1998/ui/charts): the table-view toggle, and the hint read with a chart's name. */
   chartTable?: string;
   chartHint?: string;

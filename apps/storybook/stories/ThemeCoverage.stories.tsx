@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Accordion, Alert, Avatar, Badge, Banner, Button, Card, Checkbox, CheckboxCard, CodeBlock, Collapsible, Combobox, DatePicker, Fieldset,
   FileUpload, Grid, Heading, Kbd, Menubar, NavigationMenu, NumberField, Pagination, PasswordField, PinInput, Progress, Radio, RadioCardGroup, RadioGroup,
-  SegmentedControl, Select, Sidebar, Slider, Stack, Stepper, Switch, Table, Tabs, Tag, TagInput, Text, Textarea, TextField,
+  SegmentedControl, Select, Sidebar, Slider, SortableList, Stack, Stepper, Switch, Table, Tabs, Tag, TagInput, Text, Textarea, TextField,
   TimePicker, Toggle, ToggleGroup, HomeIcon, InboxIcon,
 } from '@chenho1998/ui';
 import { BarChart, SegmentedBar } from '@chenho1998/ui/charts';
@@ -147,6 +147,14 @@ export const Coverage: Story = {
             resizableColumns
             renderExpanded={(r) => `${r.name} details`}
             defaultExpanded={new Set([rows[0]!.id])}
+          />
+          <SortableList
+            aria-label="Sortable list"
+            items={rows}
+            getKey={(r) => r.id}
+            getLabel={(r) => r.name}
+            renderItem={(r) => `${r.name} · ${r.plan}`}
+            onReorder={() => {}}
           />
           <CodeBlock language="tsx" title="CodeBlock" code={'<ThemeProvider theme={brutalistTheme} />'} />
           <Accordion type="single" collapsible defaultValue="a">

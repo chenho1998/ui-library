@@ -69,6 +69,7 @@ export {
 export { Code, CodeBlock, type CodeProps, type CodeBlockProps } from './data/CodeBlock';
 export { Sparkline, ProgressCircle, BarList, type SparklineProps, type ProgressCircleProps, type BarListProps, type BarListItem, type ChartTone } from './data/Charts';
 export { DataTable, type DataTableProps, type DataTableColumn } from './data/DataTable';
+export { SortableList, type SortableListProps, type SortableMove } from './data/SortableList';
 export { Carousel, type CarouselProps, type CarouselSlideProps } from './data/Carousel';
 export { ColorPicker, type ColorPickerProps } from './forms/ColorPicker';
 export { Resizable, type ResizableProps, type ResizablePanelProps, type ResizableHandleProps } from './layout/Resizable';

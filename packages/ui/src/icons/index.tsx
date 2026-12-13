@@ -26,4 +26,6 @@ export {
   CopyIcon,
   EyeIcon,
   EyeOffIcon,
+  GripVerticalIcon,
+  ImageIcon,
 } from '@chenho1998/icons';

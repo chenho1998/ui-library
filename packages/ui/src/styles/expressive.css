@@ -17,7 +17,7 @@
   box-shadow: var(--_ring, 0 0 transparent), var(--_lift) var(--_lift) var(--ui-style-blur, 0px) var(--_glow);
 }
 
-[data-ui-style] :is(.ui-card:not([data-variant='subtle']), .ui-codeblock, .ui-dialog, .ui-popover, .ui-menu-surface, .ui-toast, .ui-alert, .ui-banner, .ui-table-wrap, .ui-carousel__viewport, .ui-tooltip, .ui-tabs[data-variant='pill'] .ui-tabs__list, .ui-collapsible, .ui-fieldset[data-variant='card'], .ui-choice-card) {
+[data-ui-style] :is(.ui-card:not([data-variant='subtle']), .ui-codeblock, .ui-dialog, .ui-popover, .ui-menu-surface, .ui-toast, .ui-alert, .ui-banner, .ui-table-wrap, .ui-carousel__viewport, .ui-tooltip, .ui-tabs[data-variant='pill'] .ui-tabs__list, .ui-collapsible, .ui-fieldset[data-variant='card'], .ui-choice-card, .ui-sortable__item) {
   --_ink: var(--ui-color-style-ink, currentcolor);
   --_glow: var(--ui-color-style-shadow, transparent);
   --_lift: calc(var(--ui-style-offset, 0px) * 1.6);
@@ -27,7 +27,7 @@
 }
 
 [data-ui-style] :is(.ui-alert, .ui-toast) { --_glow: var(--_tone); }
-[data-ui-style] .ui-choice-card:has(> [data-state='checked']) { --_ring: 0 0 0 2px var(--ui-color-accent); }
+[data-ui-style] :is(.ui-choice-card:has(> [data-state='checked']), .ui-sortable__item[data-moving]) { --_ring: 0 0 0 2px var(--ui-color-accent); }
 
 /* Buttons */
 [data-ui-style] .ui-button:is([data-variant='solid'], [data-variant='outline']) {
