@@ -44,6 +44,11 @@ export {
   SegmentedControl, ToggleGroup, PinInput, FileUpload, Rating, TagInput,
   type SegmentedControlProps, type SegmentedControlItem, type ToggleGroupProps, type PinInputProps, type FileUploadProps, type RatingProps, type TagInputProps,
 } from './forms/inputs';
+export {
+  Form, useForm,
+  type FormProps, type UseFormOptions, type UseFormReturn, type FormErrors, type FieldRules,
+  type InputProps, type CheckboxInputProps, type ValueInputProps,
+} from './forms/Form';
 export { TimePicker, DateRangePicker, type TimePickerProps, type DateRangePickerProps, type DateRange } from './forms/pickers';
 export { Collapsible, type CollapsibleProps } from './data/Collapsible';
 export {

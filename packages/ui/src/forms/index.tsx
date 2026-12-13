@@ -6,7 +6,7 @@ import * as SelectPrimitive from '@radix-ui/react-select';
 import * as SliderPrimitive from '@radix-ui/react-slider';
 import { cx, useControllableState, type Size } from '../utils';
 import { useLocaleOverrides, usePortalContainer } from '../theme/ThemeProvider';
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon, EyeIcon, EyeOffIcon, MinusIcon } from '../icons';
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, DangerIcon, EyeIcon, EyeOffIcon, MinusIcon } from '../icons';
 import { Field, useFieldControlProps, type FieldProps } from './Field';
 
 export { Field, Fieldset, useFieldContext, useFieldControlProps, type FieldProps, type FieldsetProps } from './Field';
@@ -199,12 +199,43 @@ export interface CheckboxProps
   label?: React.ReactNode;
   description?: React.ReactNode;
   invalid?: boolean;
+  /** Error message shown under the label; any value marks the checkbox invalid. */
+  error?: React.ReactNode;
   size?: 'sm' | 'md';
+}
+
+/** Label, description and error under a checkbox or switch, with the ids its control points to. */
+function ChoiceText({ id, label, description, error }: { id: string; label?: React.ReactNode; description?: React.ReactNode; error?: React.ReactNode }) {
+  if (!label && !description && !error) return null;
+  return (
+    <div className="ui-choice__text">
+      {label ? (
+        <label htmlFor={id} className="ui-choice__label">
+          {label}
+        </label>
+      ) : null}
+      {description ? (
+        <p id={`${id}-desc`} className="ui-choice__description">
+          {description}
+        </p>
+      ) : null}
+      {error ? (
+        <p id={`${id}-error`} className="ui-field__error">
+          <DangerIcon size="sm" />
+          <span>{error}</span>
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function describedBy(id: string, description: React.ReactNode, error: React.ReactNode) {
+  return [description ? `${id}-desc` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined;
 }
 
 /** A yes/no choice, or the parent of a group when `checked="indeterminate"`. */
 export const Checkbox = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, CheckboxProps>(function Checkbox(
-  { label, description, invalid, size = 'md', id, className, ...rest },
+  { label, description, invalid, error, size = 'md', id, className, ...rest },
   ref,
 ) {
   const auto = React.useId();
@@ -215,28 +246,15 @@ export const Checkbox = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, Chec
         ref={ref}
         id={cid}
         className="ui-checkbox"
-        aria-invalid={invalid || undefined}
-        aria-describedby={description ? `${cid}-desc` : undefined}
+        aria-invalid={invalid || Boolean(error) || undefined}
+        aria-describedby={describedBy(cid, description, error)}
         {...rest}
       >
         <CheckboxPrimitive.Indicator className="ui-checkbox__indicator">
           {rest.checked === 'indeterminate' ? <MinusIcon size={14} strokeWidth={3} /> : <CheckIcon size={14} strokeWidth={3} />}
         </CheckboxPrimitive.Indicator>
       </CheckboxPrimitive.Root>
-      {label || description ? (
-        <div className="ui-choice__text">
-          {label ? (
-            <label htmlFor={cid} className="ui-choice__label">
-              {label}
-            </label>
-          ) : null}
-          {description ? (
-            <p id={`${cid}-desc`} className="ui-choice__description">
-              {description}
-            </p>
-          ) : null}
-        </div>
-      ) : null}
+      <ChoiceText id={cid} label={label} description={description} error={error} />
     </div>
   );
 });
@@ -324,12 +342,14 @@ export const RadioGroup = /* @__PURE__ */ Object.assign(RadioGroupRoot, { Item: 
 export interface SwitchProps extends Omit<React.ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>, 'children'> {
   label?: React.ReactNode;
   description?: React.ReactNode;
+  /** Error message shown under the label; any value marks the switch invalid. */
+  error?: React.ReactNode;
   size?: 'sm' | 'md';
 }
 
 /** Turns a setting on or off immediately (no submit needed). */
 export const Switch = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, SwitchProps>(function Switch(
-  { label, description, size = 'md', id, className, ...rest },
+  { label, description, error, size = 'md', id, className, ...rest },
   ref,
 ) {
   const auto = React.useId();
@@ -340,25 +360,13 @@ export const Switch = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, Switch
         ref={ref}
         id={sid}
         className="ui-switch"
-        aria-describedby={description ? `${sid}-desc` : undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(sid, description, error)}
         {...rest}
       >
         <SwitchPrimitive.Thumb className="ui-switch__thumb" />
       </SwitchPrimitive.Root>
-      {label || description ? (
-        <div className="ui-choice__text">
-          {label ? (
-            <label htmlFor={sid} className="ui-choice__label">
-              {label}
-            </label>
-          ) : null}
-          {description ? (
-            <p id={`${sid}-desc`} className="ui-choice__description">
-              {description}
-            </p>
-          ) : null}
-        </div>
-      ) : null}
+      <ChoiceText id={sid} label={label} description={description} error={error} />
     </div>
   );
 });

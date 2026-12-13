@@ -63,9 +63,15 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
 
 ## Phase 4: Larger components
 
-- [ ] **10. Forms:** `useForm` (values, per-field and whole-form validation, sync or async, touched state,
+- [x] **10. Forms:** `useForm` (values, per-field and whole-form validation, sync or async, touched state,
       submit handling, reset) and `Form` (renders `<form noValidate>`, moves focus to the first invalid field on
       submit). Fields are wired with `form.getInputProps(name)`.
+      **Verified:** 7 tests (submit blocked with every error shown and focus on the first invalid field, check on blur
+      and clear on fix, async rules, stale async results ignored, whole-form validation with cross-field errors, server
+      errors, reset, Checkbox/Switch errors linked for screen readers, axe). The Form page was filled in in a browser:
+      empty submit focused "Workspace name" and showed 5 errors, "acme" showed the async error, a valid submit set
+      `aria-busy` and showed the success toast, no console errors. Form + useForm + TextField is 2.9 KB gzip (budget
+      4 KB). Checkbox and Switch gained an `error` prop for this.
 - [ ] **11. `NavigationMenu`:** a top navigation bar with dropdown panels (Radix Navigation Menu), keyboard and
       screen-reader support, themed like the other menus.
 - [ ] **12. Charts (`@chenho1998/ui/charts`):** `LineChart`, `AreaChart`, `BarChart` and `DonutChart` in SVG, with

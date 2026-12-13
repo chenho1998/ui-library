@@ -59,6 +59,7 @@ const NAV_ORDER: NavEntry[] = [
   { title: 'Foundations/Icons', category: 'Foundations', label: 'Icons', href: '?path=/docs/foundations-icons--docs' },
   { title: 'Inputs & Actions/Button', category: 'Inputs & Actions', label: 'Button', href: '?path=/docs/inputs-actions-button--docs' },
   { title: 'Inputs & Actions/Text & Forms', category: 'Inputs & Actions', label: 'Text & Forms', href: '?path=/docs/inputs-actions-text-forms--docs' },
+  { title: 'Inputs & Actions/Form', category: 'Inputs & Actions', label: 'Form', href: '?path=/docs/inputs-actions-form--docs' },
   { title: 'Inputs & Actions/TagInput', category: 'Inputs & Actions', label: 'TagInput', href: '?path=/docs/inputs-actions-taginput--docs' },
   { title: 'Inputs & Actions/ColorPicker', category: 'Inputs & Actions', label: 'ColorPicker', href: '?path=/docs/inputs-actions-colorpicker--docs' },
   { title: 'Inputs & Actions/Date & Time Pickers', category: 'Inputs & Actions', label: 'Date & Time Pickers', href: '?path=/docs/inputs-actions-date-time-pickers--docs' },
@@ -712,6 +713,16 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     sourcePath: 'packages/ui/src/utils/hooks.ts',
     imports: ['useDisclosure', 'useMediaQuery', 'useClipboard', 'useDebouncedValue'],
     summary: 'Open/closed state that plugs into Dialog and Popover, live media queries with a server-rendering default, clipboard copy with success and error state, and debounced values.',
+    tokens: [],
+  },
+
+  'Inputs & Actions/Form': {
+    packageName: '@chenho1998/ui',
+    since: 'v0.5',
+    sourcePath: 'packages/ui/src/forms/Form.tsx',
+    imports: ['Form', 'useForm'],
+    summary: 'Form state, per-field or whole-form validation (sync or async), touched and dirty state, server errors and submit handling; focus moves to the first invalid field on submit.',
+    keyboard: [{ keys: ['Enter'], action: 'Submit from a text field' }],
     tokens: [],
   },
 };
