@@ -1,0 +1,2 @@
+/* Charts styles ship as their own file (@chenho1998/ui/charts.css), in the same layer as the rest of the library. */
+@import '../../../packages/ui/src/charts/charts.css' layer(ui.components);

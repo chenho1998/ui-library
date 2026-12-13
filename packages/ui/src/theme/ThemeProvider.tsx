@@ -44,6 +44,12 @@ export interface Locale {
   browseFiles?: string;
   /** Rating: accessible label for each star, e.g. "3 of 5 stars". */
   ratingValue?: (value: number, max: number) => string;
+  /** Charts (@chenho1998/ui/charts): the table-view toggle, and the hint read with a chart's name. */
+  chartTable?: string;
+  chartHint?: string;
+  /** SegmentedBar table headings. */
+  chartAmount?: string;
+  chartShare?: string;
   /** PinInput: accessible label for each box. */
   pinDigit?: (index: number, length: number) => string;
   /** TimePicker and DateRangePicker. */

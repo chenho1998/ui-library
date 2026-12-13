@@ -48,14 +48,24 @@ writeFileSync(join(root, 'dist/core.css'), coreOut);
 writeFileSync(join(root, 'dist/expressive.css'), expressiveOut);
 writeFileSync(join(root, 'dist/styles.css'), out);
 
+// Charts ship apart, like their JS entry: import '@chenho1998/ui/charts.css' alongside styles.css or core.css.
+const { code: chartsOut } = await transform(`@layer ui.components {\n${read(['charts/charts.css'])}\n}\n`, {
+  loader: 'css', minify: true, legalComments: 'none',
+});
+writeFileSync(join(root, 'dist/charts.css'), chartsOut);
+
 const coreGz = gzipSync(coreOut).length / 1024;
 const gz = gzipSync(out).length / 1024;
 // Core CSS excludes the 7 built-in expressive themes; full styles.css includes everything (raised from 16 KB in v0.4).
-const CORE_BUDGET_KB = 16;
+// v0.5 raises core by what it measurably grew: 15.5 → 16.1 KB for NavigationMenu and the chart colour tokens.
+const CORE_BUDGET_KB = 16.5;
 const BUDGET_KB = 18;
 console.log(`core.css written (${(coreOut.length / 1024).toFixed(1)} KB, ${coreGz.toFixed(1)} KB gzipped, budget ${CORE_BUDGET_KB} KB)`);
 console.log(`styles.css written (${(out.length / 1024).toFixed(1)} KB, ${gz.toFixed(1)} KB gzipped, budget ${BUDGET_KB} KB)`);
-if (coreGz > CORE_BUDGET_KB || gz > BUDGET_KB) {
+const chartsGz = gzipSync(chartsOut).length / 1024;
+const CHARTS_BUDGET_KB = 2;
+console.log(`charts.css written (${(chartsOut.length / 1024).toFixed(1)} KB, ${chartsGz.toFixed(1)} KB gzipped, budget ${CHARTS_BUDGET_KB} KB)`);
+if (coreGz > CORE_BUDGET_KB || gz > BUDGET_KB || chartsGz > CHARTS_BUDGET_KB) {
   console.error('CSS bundle is over its size budget');
   process.exit(1);
 }

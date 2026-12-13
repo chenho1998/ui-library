@@ -153,6 +153,8 @@ const checks = [
   // Raised cards and overlays (menus, dialogs) keep readable text; input outlines stay 3:1 wherever inputs sit.
   ['text-primary', 'surface-raised', 4.5], ['text-secondary', 'surface-raised', 4.5], ['text-secondary', 'surface-overlay', 4.5],
   ['border-input', 'bg', 3], ['border-input', 'surface', 3], ['border-input', 'surface-raised', 3], ['border-input', 'surface-overlay', 3],
+  // Chart series 1 also draws single-series charts and focus marks, so it must stand out from every surface a chart sits on.
+  ['chart-1', 'surface', 3], ['chart-1', 'surface-raised', 3],
 ];
 let failed = 0;
 for (const scheme of ['light', 'dark']) {

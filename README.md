@@ -59,6 +59,25 @@ export function App() {
 
 To avoid a flash of the wrong theme, put `getThemeScript('color-scheme')` in an inline `<script>` in the document head.
 
+### Charts
+
+Charts ship from their own entry point, so apps that don't draw charts never load them:
+
+```tsx
+import '@chenho1998/ui/charts.css'; // once, next to styles.css or core.css
+import { LineChart, AreaChart, BarChart, SegmentedBar } from '@chenho1998/ui/charts';
+
+<BarChart
+  label="Revenue by region, 2026"
+  data={[{ quarter: 'Q1', apac: 182, emea: 240 }, { quarter: 'Q2', apac: 205, emea: 228 }]}
+  index="quarter"
+  series={[{ key: 'apac', label: 'APAC' }, { key: 'emea', label: 'EMEA' }]}
+/>;
+```
+
+Series take `--ui-color-chart-1` … `-8` in a fixed order, checked for colour-blind readers in light and dark mode. Every
+chart has a tooltip you can reach with the arrow keys and a table view of all its values.
+
 ## Theming
 
 ```tsx

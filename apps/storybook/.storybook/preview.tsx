@@ -2,6 +2,7 @@ import * as React from 'react';
 import type { Preview } from '@storybook/react-vite';
 import { ThemeProvider, Toaster } from '@chenho1998/ui';
 import '../../../packages/ui/src/styles/index.css';
+import './charts.css';
 import { ComponentDocPage } from '../stories/ComponentDocPage';
 import { ThemedDocsContainer } from '../stories/DocsChrome';
 import { resolveStorybookTheme } from '../stories/themeConfig';

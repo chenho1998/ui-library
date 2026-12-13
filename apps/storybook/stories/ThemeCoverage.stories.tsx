@@ -5,6 +5,7 @@ import {
   SegmentedControl, Select, Sidebar, Slider, Stack, Stepper, Switch, Table, Tabs, Tag, TagInput, Text, Textarea, TextField,
   TimePicker, Toggle, ToggleGroup, HomeIcon, InboxIcon,
 } from '@chenho1998/ui';
+import { BarChart, SegmentedBar } from '@chenho1998/ui/charts';
 
 /**
  * Every control and surface on one page, used by `visual/theme-coverage.spec.ts` to check that each built-in theme
@@ -156,6 +157,17 @@ export const Coverage: Story = {
           </Tabs>
           <Pagination defaultPage={2} pageCount={5} />
           <Stepper steps={steps} current={1} aria-label="Stepper" />
+        </Section>
+
+        <Section title="Charts">
+          <BarChart
+            label="Tickets by channel"
+            data={[{ week: 'W1', email: 12, chat: 8 }, { week: 'W2', email: 15, chat: 11 }, { week: 'W3', email: 11, chat: 14 }]}
+            index="week"
+            series={[{ key: 'email', label: 'Email' }, { key: 'chat', label: 'Chat' }]}
+            height={180}
+          />
+          <SegmentedBar label="Storage" data={[{ label: 'Images', value: 46 }, { label: 'Video', value: 30 }, { label: 'Other', value: 24 }]} />
         </Section>
 
         <Section title="NavigationMenu (open)">

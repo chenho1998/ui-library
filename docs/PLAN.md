@@ -41,10 +41,18 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
       can only really be tested by running it on GitHub. Two older baselines (`banner-tones-light`,
       `app-shell-default`) differ from this container's rendering by 2–3% of pixels (fonts) but pass in CI, so they
       were left alone.
-- [ ] **4. Ship big optional features as their own entry point.** Add `@chenho1998/ui/charts` (its own JS entry, its
-      own `charts.css`, also bundled into `styles.css`), give each new heavy component a size budget, and only raise
-      the "Everything" budget by what the main entry actually grows.
+- [x] **4. Ship big optional features as their own entry point.** Add `@chenho1998/ui/charts` (its own JS entry, its
+      own `charts.css`), give each new heavy component a size budget, and only raise the "Everything" budget by what
+      the main entry actually grows.
       *Done when* `import { LineChart } from '@chenho1998/ui/charts'` builds, gets `'use client'`, and has a budget.
+      *Changed:* `charts.css` is not bundled into `styles.css` after all: like the JS, it is opt-in, so apps without
+      charts don't carry their styles (`styles.css` stays under its 18 KB budget).
+      **Verified:** tsup builds `dist/charts.js` next to `dist/index.js`; both start with `'use client'` and import one
+      shared chunk, which holds the single ThemeProvider context. An app-style bundle of
+      `import … from '@chenho1998/ui/charts'` plus `import '@chenho1998/ui/charts.css'` resolves both through the
+      package `exports`. Budgets: LineChart 5.8/7 KB, BarChart 6.3/7 KB, SegmentedBar 4.8/6 KB, all charts 8.1/9 KB,
+      charts.css 1.0/2 KB; the main entry and "Everything" don't include them. Storybook aliases the subpath exactly.
+      The chart colour tokens grew `core.css` 0.1 KB past 16 KB, so its budget is now 16.5 KB (measured 16.1).
 - [ ] **5. Publish 0.5.0 to npm (you).** Add the `NPM_TOKEN` repository secret, set the `ENABLE_RELEASE` variable to
       `true`, merge this work, then merge the "Version Packages" pull request the release job opens.
 
@@ -81,8 +89,21 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
       right edge meets its item's, a router link click marks the new page current; no console errors. Panels use the
       menu surface, so the theme coverage test checks them under all 7 themes (passes). 13.2 KB gzip on its own
       (budget 14 KB); the whole library grew 96.9 → 100.3 KB, so that budget is now 101 KB.
-- [ ] **12. Charts (`@chenho1998/ui/charts`):** `LineChart`, `AreaChart`, `BarChart` and `DonutChart` in SVG, with
+- [x] **12. Charts (`@chenho1998/ui/charts`):** `LineChart`, `AreaChart`, `BarChart` and `DonutChart` in SVG, with
       axes, grid lines, legend, keyboard-reachable tooltips, a screen-reader data table, and colours from tokens.
+      *Changed:* `SegmentedBar` replaces `DonutChart`. A donut is hard to read for close values; a segmented bar shows
+      one whole split into parts more exactly, and a horizontal `BarChart` compares the parts. `AreaChart` also stacks.
+      **Verified:** 8 new tokens `--ui-color-chart-1` … `-8` (plus `-other`, `-grid`, `-axis`) for light and dark,
+      checked with a colour-vision validator against this library's surfaces: lightness, chroma, colour-blind separation
+      of neighbouring series (worst ΔE 11.8 light, 10.1 dark, target ≥ 8) and normal-vision separation all pass; 4 light
+      colours are under 3:1 on white, which every chart offsets with its visible table view. 16 tests (round ticks,
+      compact axis numbers, legend and fixed colour order, a pinned colour, a 9th series in grey, gaps for missing
+      values, arrow keys/Home/End/Escape with the live readout, pointer tracking, table toggle, stacked areas reading
+      raw values, grouped/stacked/horizontal bars with rounded outer ends and 2px gaps, values at bar ends, segmented
+      shares, thin bars, locale strings, axe on each). In a browser, light and dark, and under brutalist, terminal,
+      pixel and neon: hover and keyboard tooltips list every series, the live region reads "Feb: Active 21,621,
+      Returning 11,616", Escape hides it, the Table button swaps in an aligned table, bar tooltips sit beside the
+      hovered column; no console errors. Charts are on the theme coverage page too.
 - [ ] **13. DataTable upgrades:** column visibility menu, column resizing, sticky header and pinned first column,
       expandable rows, and virtualised rows for large unpaginated data.
 

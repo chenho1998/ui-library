@@ -14,7 +14,7 @@ interface KeyboardShortcut {
 }
 
 export interface ComponentDocMeta {
-  packageName: '@chenho1998/ui' | '@chenho1998/icons' | '@chenho1998/tokens';
+  packageName: '@chenho1998/ui' | '@chenho1998/ui/charts' | '@chenho1998/icons' | '@chenho1998/tokens';
   since: 'v0.1' | 'v0.2' | 'v0.3' | 'v0.4' | 'v0.5';
   sourcePath: string;
   cssPath?: string;
@@ -36,6 +36,7 @@ const REPO_URL = 'https://github.com/chenho1998/ui-library';
 export const CURRENT_VERSION = `v${uiPkg.version}`;
 export const PACKAGE_VERSIONS: Record<ComponentDocMeta['packageName'], string> = {
   '@chenho1998/ui': `v${uiPkg.version}`,
+  '@chenho1998/ui/charts': `v${uiPkg.version}`,
   '@chenho1998/icons': `v${iconsPkg.version}`,
   '@chenho1998/tokens': `v${tokensPkg.version}`,
 };
@@ -69,6 +70,9 @@ const NAV_ORDER: NavEntry[] = [
   { title: 'Inputs & Actions/SegmentedControl', category: 'Inputs & Actions', label: 'SegmentedControl', href: '?path=/docs/inputs-actions-segmentedcontrol--docs' },
   { title: 'Data Display/DataTable', category: 'Data Display', label: 'DataTable', href: '?path=/docs/data-display-datatable--docs' },
   { title: 'Data Display/Charts', category: 'Data Display', label: 'Charts', href: '?path=/docs/data-display-charts--docs' },
+  { title: 'Data Display/LineChart', category: 'Data Display', label: 'LineChart', href: '?path=/docs/data-display-linechart--docs' },
+  { title: 'Data Display/BarChart', category: 'Data Display', label: 'BarChart', href: '?path=/docs/data-display-barchart--docs' },
+  { title: 'Data Display/SegmentedBar', category: 'Data Display', label: 'SegmentedBar', href: '?path=/docs/data-display-segmentedbar--docs' },
   { title: 'Data Display/CodeBlock', category: 'Data Display', label: 'CodeBlock', href: '?path=/docs/data-display-codeblock--docs' },
   { title: 'Data Display/Carousel', category: 'Data Display', label: 'Carousel', href: '?path=/docs/data-display-carousel--docs' },
   { title: 'Data Display/Tables & Cards', category: 'Data Display', label: 'Tables & Cards', href: '?path=/docs/data-display-tables-cards--docs' },
@@ -695,6 +699,69 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { name: '--ui-color-surface-subtle', kind: 'color', role: 'Keycap background' },
       { name: '--ui-color-border-strong', kind: 'color', role: 'Keycap edge & scrollbar thumb' },
       { name: '--ui-radius-sm', kind: 'radius', role: 'Keycap corner radius' },
+    ],
+  },
+
+  'Data Display/LineChart': {
+    packageName: '@chenho1998/ui/charts',
+    since: 'v0.5',
+    sourcePath: 'packages/ui/src/charts/LineChart.tsx',
+    cssPath: 'packages/ui/src/charts/charts.css',
+    imports: ['LineChart', 'AreaChart'],
+    summary: "Lines, soft-filled areas and stacked areas in SVG, with round axis ticks, a legend, a tooltip that reads every series at a point by pointer or keyboard, and a table view. Import the styles once with import '@chenho1998/ui/charts.css'.",
+    keyboard: [
+      { keys: ['Tab'], action: 'Focus the chart' },
+      { keys: ['ArrowLeft', 'ArrowRight'], action: 'Read the previous or next point; every series at once' },
+      { keys: ['Home', 'End'], action: 'Read the first or last point' },
+      { keys: ['Escape'], action: 'Hide the tooltip' },
+    ],
+    tokens: [
+      { name: '--ui-color-chart-1 … -8', kind: 'color', role: 'Series colours, assigned in a fixed order checked for colour-blind readers' },
+      { name: '--ui-color-chart-grid', kind: 'color', role: 'Hairline grid' },
+      { name: '--ui-color-chart-axis', kind: 'color', role: 'Baseline and crosshair' },
+      { name: '--ui-color-text-secondary', kind: 'color', role: 'Axis labels, legend and values (text never takes a series colour)' },
+    ],
+  },
+
+  'Data Display/BarChart': {
+    packageName: '@chenho1998/ui/charts',
+    since: 'v0.5',
+    sourcePath: 'packages/ui/src/charts/BarChart.tsx',
+    cssPath: 'packages/ui/src/charts/charts.css',
+    imports: ['BarChart'],
+    summary: "Columns or horizontal bars, side by side or stacked, with thin bars, rounded data ends, optional values at the bar ends, a tooltip per category and a table view. Import the styles once with import '@chenho1998/ui/charts.css'.",
+    keyboard: [
+      { keys: ['Tab'], action: 'Focus the chart' },
+      { keys: ['ArrowLeft', 'ArrowRight'], action: 'Read the previous or next category (ArrowUp and ArrowDown too)' },
+      { keys: ['Home', 'End'], action: 'Read the first or last point' },
+      { keys: ['Escape'], action: 'Hide the tooltip' },
+    ],
+    tokens: [
+      { name: '--ui-color-chart-1 … -8', kind: 'color', role: 'Series colours, assigned in a fixed order checked for colour-blind readers' },
+      { name: '--ui-color-chart-grid', kind: 'color', role: 'Hairline grid' },
+      { name: '--ui-color-chart-axis', kind: 'color', role: 'Baseline and crosshair' },
+      { name: '--ui-color-text-secondary', kind: 'color', role: 'Axis labels, legend and values (text never takes a series colour)' },
+    ],
+  },
+
+  'Data Display/SegmentedBar': {
+    packageName: '@chenho1998/ui/charts',
+    since: 'v0.5',
+    sourcePath: 'packages/ui/src/charts/SegmentedBar.tsx',
+    cssPath: 'packages/ui/src/charts/charts.css',
+    imports: ['SegmentedBar'],
+    summary: 'One whole split into parts (a quota by file type, a budget by team), tall with shares printed on the parts or thin beside figures; the library’s answer to a donut. Every part’s name, amount and share is in its accessible name and table.',
+    keyboard: [
+      { keys: ['Tab'], action: 'Focus the chart' },
+      { keys: ['ArrowLeft', 'ArrowRight'], action: 'Read the previous or next part' },
+      { keys: ['Home', 'End'], action: 'Read the first or last point' },
+      { keys: ['Escape'], action: 'Hide the tooltip' },
+    ],
+    tokens: [
+      { name: '--ui-color-chart-1 … -8', kind: 'color', role: 'Series colours, assigned in a fixed order checked for colour-blind readers' },
+      { name: '--ui-color-chart-grid', kind: 'color', role: 'Hairline grid' },
+      { name: '--ui-color-chart-axis', kind: 'color', role: 'Baseline and crosshair' },
+      { name: '--ui-color-text-secondary', kind: 'color', role: 'Axis labels, legend and values (text never takes a series colour)' },
     ],
   },
 

@@ -4,7 +4,10 @@ import { build } from 'esbuild';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
-const dist = fileURLToPath(new URL('../dist/index.js', import.meta.url));
+const entries = {
+  main: fileURLToPath(new URL('../dist/index.js', import.meta.url)),
+  charts: fileURLToPath(new URL('../dist/charts.js', import.meta.url)),
+};
 const budgets = [
   { name: 'Button', imports: 'Button', kb: 3 },
   { name: 'TextField with Field', imports: 'TextField', kb: 4 },
@@ -17,10 +20,17 @@ const budgets = [
   // 12 icons and Form, then → 100.3 KB for NavigationMenu (most of it the Radix primitive). Big optional features
   // ship from their own entry points (e.g. @chenho1998/ui/charts) instead.
   { name: 'Everything', imports: '*', kb: 101 },
+  // @chenho1998/ui/charts: its own entry, so none of this is in "Everything" above. Each chart includes the shared
+  // frame (legend, table view, tooltip, keyboard reading) and the Toggle it uses for the table button.
+  { name: 'charts: LineChart', from: 'charts', imports: 'LineChart', kb: 7 },
+  { name: 'charts: BarChart', from: 'charts', imports: 'BarChart', kb: 7 },
+  { name: 'charts: SegmentedBar', from: 'charts', imports: 'SegmentedBar', kb: 6 },
+  { name: 'charts: everything', from: 'charts', imports: '*', kb: 9 },
 ];
 
 let failed = false;
 for (const b of budgets) {
+  const dist = entries[b.from ?? 'main'];
   const contents = b.imports === '*' ? `export * from ${JSON.stringify(dist)};` : `export { ${b.imports} } from ${JSON.stringify(dist)};`;
   const res = await build({
     stdin: { contents, resolveDir: process.cwd(), loader: 'js' },
