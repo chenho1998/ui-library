@@ -50,12 +50,16 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
 
 ## Phase 3: Small additions
 
-- [ ] **6. `Toggle`:** a single pressed/not-pressed button (`aria-pressed`), sizes and variants like ToggleGroup.
-- [ ] **7. `AspectRatio`:** keeps media at a fixed ratio.
-- [ ] **8. Hooks:** `useDisclosure`, `useMediaQuery`, `useClipboard` and `useDebouncedValue`; `CopyButton` uses
+- [x] **6. `Toggle`:** a single pressed/not-pressed button (`aria-pressed`), sizes and variants like ToggleGroup.
+      **Verified:** unit tests (pressed state, keyboard, controlled, disabled, `preventDefault`, axe); the Button page's Toggles story renders without errors; an outline Toggle is in the theme coverage story and its pressed state is checked under all 7 themes.
+- [x] **7. `AspectRatio`:** keeps media at a fixed ratio.
+      **Verified:** unit test for the ratio; the AspectRatio docs page renders 16/9, 4/3 and square boxes without errors.
+- [x] **8. Hooks:** `useDisclosure`, `useMediaQuery`, `useClipboard` and `useDebouncedValue`; `CopyButton` uses
       `useClipboard`.
-- [ ] **9. Icons:** add ArrowLeft, ArrowRight, Download, Mail, Lock, User, LogOut, Link, Heart, GripVertical, Image
+      **Verified:** unit tests for each hook (callbacks fire once per change, media query updates and unsubscribes, clipboard success/timeout/failure, debounce timing); CopyButton's test updated because it now waits for the clipboard; the Hooks page was clicked through in a browser (dialog opens and closes, search filters after 300 ms).
+- [x] **9. Icons:** add ArrowLeft, ArrowRight, Download, Mail, Lock, User, LogOut, Link, Heart, GripVertical, Image
       and Globe (40 → 52), and document how to use another icon set with the library's sizes.
+      **Verified:** 52 icons; each new one renders decorative by default and as `role="img"` with `label` (12 parametrised tests); the icon gallery lists them automatically.
 
 ## Phase 4: Larger components
 

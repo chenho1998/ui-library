@@ -80,7 +80,7 @@
 /* Tabs, current page, picked day, badges, avatars */
 [data-ui-style] .ui-tabs[data-variant='line'] .ui-tabs__list { border-bottom: max(2px, var(--ui-style-border-width, 2px)) solid var(--ui-color-style-ink, currentcolor); }
 [data-ui-style] .ui-tabs[data-variant='line'] .ui-tabs__trigger[data-state='active']::after { bottom: -2px; height: 5px; border-radius: 5px 5px 0 0; }
-[data-ui-style] :is(.ui-tabs[data-variant='pill'] .ui-tabs__trigger[data-state='active'], .ui-segmented__item[data-state='on']) { background: var(--ui-color-accent); color: var(--ui-color-text-on-accent); box-shadow: none; }
+[data-ui-style] :is(.ui-tabs[data-variant='pill'] .ui-tabs__trigger[data-state='active'], .ui-segmented__item[data-state='on'], .ui-toggle[data-state='on']) { background: var(--ui-color-accent); color: var(--ui-color-text-on-accent); box-shadow: none; }
 
 [data-ui-style] :is(.ui-pagination__item[aria-current='page'], .ui-calendar__day[data-selected]) {
   box-shadow: 0 0 0 2px var(--ui-color-style-ink, currentcolor), var(--ui-style-offset, 0px) var(--ui-style-offset, 0px) var(--ui-style-blur, 0px) 2px var(--ui-color-style-shadow, transparent);

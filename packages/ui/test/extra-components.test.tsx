@@ -197,7 +197,7 @@ describe('Resizable', () => {
 });
 
 describe('CopyButton, Code & CodeBlock', () => {
-  it('copies text, shows copied feedback and resets after timeout', () => {
+  it('copies text, shows copied feedback and resets after timeout', async () => {
     vi.useFakeTimers();
     try {
       const writeText = vi.fn().mockResolvedValue(undefined);
@@ -206,7 +206,10 @@ describe('CopyButton, Code & CodeBlock', () => {
 
       renderUI(<CopyButton value="pnpm add @chenho1998/ui" label="Copy cmd" copiedLabel="Copied!" timeout={800} onCopy={onCopy} />);
       const btn = screen.getByRole('button', { name: 'Copy cmd' });
-      fireEvent.click(btn);
+      // The confirmation waits for the clipboard write to succeed.
+      await act(async () => {
+        fireEvent.click(btn);
+      });
       expect(writeText).toHaveBeenCalledWith('pnpm add @chenho1998/ui');
       expect(onCopy).toHaveBeenCalledWith('pnpm add @chenho1998/ui');
       expect(btn).toHaveTextContent('Copied!');

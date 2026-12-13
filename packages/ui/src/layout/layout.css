@@ -64,3 +64,7 @@
 .ui-blockquote[data-tone='danger'] { --_bar: var(--ui-color-danger); }
 .ui-blockquote__body { margin: 0; color: var(--ui-color-text-primary); font-size: var(--ui-text-md); line-height: var(--ui-leading-md); font-style: italic; }
 .ui-blockquote__author { color: var(--ui-color-text-secondary); font-size: var(--ui-text-sm); font-weight: var(--ui-font-weight-medium); }
+
+/* AspectRatio: media fills the box and is cropped to it */
+.ui-aspect-ratio { position: relative; width: 100%; overflow: hidden; }
+.ui-aspect-ratio > :is(img, video, iframe, canvas, picture, svg) { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Slot, Slottable } from '@radix-ui/react-slot';
-import { cx, type Size } from '../utils';
+import { cx, useControllableState, type Size } from '../utils';
+import { useClipboard } from '../utils/hooks';
 import { CheckIcon, CopyIcon } from '../icons';
 import { Spinner } from '../feedback/Spinner';
 import { useLocaleOverrides } from '../theme/ThemeProvider';
@@ -89,6 +90,45 @@ export const IconButton = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, Ic
   ref,
 ) {
   return <Button ref={ref} variant={variant} tone={tone} className={cx('ui-icon-button', className)} {...rest} />;
+});
+
+/* ---------- Toggle ---------- */
+export interface ToggleProps extends Omit<ButtonProps, 'variant' | 'tone' | 'asChild' | 'loading' | 'onChange'> {
+  /** Pressed state (controlled). */
+  pressed?: boolean;
+  /** Initial pressed state (uncontrolled). Default `false`. */
+  defaultPressed?: boolean;
+  onPressedChange?: (pressed: boolean) => void;
+  /** Default `'ghost'`. */
+  variant?: 'ghost' | 'outline';
+  /** Square, icon-only button: give it an `aria-label`. */
+  iconOnly?: boolean;
+}
+
+/**
+ * A button that stays pressed until clicked again, e.g. Bold or Mute. Screen readers announce it as a toggle button
+ * (`aria-pressed`). For several related toggles use `ToggleGroup`; for a setting that applies at once, `Switch`.
+ */
+export const Toggle = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
+  { pressed, defaultPressed = false, onPressedChange, variant = 'ghost', iconOnly, className, onClick, ...rest },
+  ref,
+) {
+  const [on, setOn] = useControllableState(pressed, defaultPressed, onPressedChange);
+  return (
+    <Button
+      ref={ref}
+      variant={variant}
+      tone="neutral"
+      aria-pressed={on}
+      data-state={on ? 'on' : 'off'}
+      className={cx('ui-toggle', iconOnly && 'ui-icon-button', className)}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) setOn(!on);
+      }}
+      {...rest}
+    />
+  );
 });
 
 /* ---------- ButtonGroup ---------- */
@@ -180,26 +220,15 @@ export const CopyButton = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, Co
   ref,
 ) {
   const locale = useLocaleOverrides();
-  const [copied, setCopied] = React.useState(false);
-  const timerRef = React.useRef<number | null>(null);
-
-  React.useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    };
-  }, []);
+  const { copy, copied } = useClipboard({ timeout });
 
   const isIconOnly = iconOnly ?? label === undefined;
   const idleAria = ariaLabel ?? locale.copy ?? 'Copy to clipboard';
   const doneText = copiedLabel ?? locale.copied ?? 'Copied';
   const icon = copied ? <CheckIcon size="sm" /> : <CopyIcon size="sm" />;
 
-  const handleCopy = () => {
-    void navigator.clipboard?.writeText(value);
-    setCopied(true);
-    onCopy?.(value);
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopied(false), timeout);
+  const handleCopy = async () => {
+    if (await copy(value)) onCopy?.(value);
   };
 
   return (
@@ -213,7 +242,7 @@ export const CopyButton = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, Co
         startIcon={isIconOnly ? undefined : icon}
         data-copied={copied || undefined}
         className={cx('ui-copy-button', isIconOnly && 'ui-icon-button', className)}
-        onClick={handleCopy}
+        onClick={() => void handleCopy()}
         {...rest}
       >
         {isIconOnly ? icon : (copied ? doneText : label)}

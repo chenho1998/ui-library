@@ -226,3 +226,17 @@ export const Blockquote = /* @__PURE__ */ React.forwardRef<HTMLQuoteElement, Blo
     </figure>
   );
 });
+
+/* ---------- AspectRatio ---------- */
+export interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Width divided by height, e.g. `16 / 9` (default), `4 / 3` or `1`. */
+  ratio?: number;
+}
+
+/** Keeps its content (an image, video, map or iframe) at a fixed width-to-height ratio as the width changes. */
+export const AspectRatio = /* @__PURE__ */ React.forwardRef<HTMLDivElement, AspectRatioProps>(function AspectRatio(
+  { ratio = 16 / 9, className, style, ...rest },
+  ref,
+) {
+  return <div ref={ref} className={cx('ui-aspect-ratio', className)} style={{ aspectRatio: String(ratio), ...style }} {...rest} />;
+});

@@ -3,7 +3,7 @@ import {
   Accordion, Alert, Avatar, Badge, Banner, Button, Card, Checkbox, CodeBlock, Collapsible, Combobox, DatePicker, Fieldset,
   FileUpload, Grid, Heading, Kbd, Menubar, NumberField, Pagination, PasswordField, PinInput, Progress, Radio, RadioGroup,
   SegmentedControl, Select, Sidebar, Slider, Stack, Stepper, Switch, Table, Tabs, Tag, TagInput, Text, Textarea, TextField,
-  TimePicker, ToggleGroup, HomeIcon, InboxIcon,
+  TimePicker, Toggle, ToggleGroup, HomeIcon, InboxIcon,
 } from '@chenho1998/ui';
 
 /**
@@ -87,6 +87,7 @@ export const Coverage: Story = {
             <Button>Solid</Button>
             <Button variant="outline" tone="neutral">Outline</Button>
             <Button variant="ghost">Ghost</Button>
+            <Toggle variant="outline" defaultPressed>Toggle</Toggle>
           </Stack>
           <Menubar>
             <Menubar.Menu>

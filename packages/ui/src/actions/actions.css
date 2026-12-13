@@ -98,3 +98,10 @@
   --_fg: var(--ui-color-success-text);
   --_border: color-mix(in srgb, var(--ui-color-success) 55%, transparent);
 }
+
+/* Toggle: a button that stays pressed */
+.ui-button.ui-toggle[data-state='on'] {
+  --_bg: var(--ui-color-accent-subtle); --_fg: var(--ui-color-accent-text);
+  --_bg-hover: var(--ui-color-accent-subtle); --_bg-active: var(--ui-color-accent-subtle);
+}
+.ui-button.ui-toggle[data-variant='outline'][data-state='on'] { --_border: var(--ui-color-accent); }

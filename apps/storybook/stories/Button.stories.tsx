@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, ButtonGroup, CopyButton, DropdownMenu, IconButton, Link, MoreIcon, PlusIcon, SplitButton, Stack, Text, Tooltip, toast } from '@chenho1998/ui';
+import * as React from 'react';
+import { Button, ButtonGroup, CopyButton, DropdownMenu, HeartIcon, IconButton, Link, MoreIcon, PlusIcon, SplitButton, Stack, Text, Toggle, Tooltip, toast } from '@chenho1998/ui';
 import { DemoFrame } from './PreviewKit';
 
 const meta = {
@@ -133,6 +134,34 @@ export const IconButtons: Story = {
       </Stack>
     </DemoFrame>
   ),
+};
+
+export const Toggles: Story = {
+  parameters: { controls: { disable: true } },
+  render: function Render() {
+    const [saved, setSaved] = React.useState(true);
+    return (
+      <DemoFrame
+        title="Toggle buttons"
+        description="A button that stays pressed until clicked again. Screen readers hear “toggle button, pressed”. Use ToggleGroup for related options and Switch for settings."
+        maxWidth={680}
+        code={`<Toggle defaultPressed>Bold</Toggle>
+<Toggle variant="outline">Show archived</Toggle>
+<Toggle iconOnly aria-label="Favourite" pressed={saved} onPressedChange={setSaved}>
+  <HeartIcon />
+</Toggle>`}
+      >
+        <Stack direction="row" gap={3} align="center" wrap>
+          <Toggle defaultPressed>Bold</Toggle>
+          <Toggle variant="outline">Show archived</Toggle>
+          <Toggle iconOnly aria-label="Favourite" pressed={saved} onPressedChange={setSaved}>
+            <HeartIcon />
+          </Toggle>
+          <Text size="sm" tone="secondary">{saved ? 'Saved to favourites' : 'Not saved'}</Text>
+        </Stack>
+      </DemoFrame>
+    );
+  },
 };
 
 export const Groups: Story = {

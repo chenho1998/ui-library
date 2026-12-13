@@ -81,3 +81,15 @@ export const EyeIcon = /* @__PURE__ */ createIcon('EyeIcon', <><path d="M2 12s3-
 export const EyeOffIcon = /* @__PURE__ */ createIcon('EyeOffIcon', <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-10-8-10-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22" />);
 export const ExternalLinkIcon = /* @__PURE__ */ createIcon('ExternalLinkIcon', <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" />);
 export const RefreshIcon = /* @__PURE__ */ createIcon('RefreshIcon', <path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16" />);
+export const ArrowLeftIcon = /* @__PURE__ */ createIcon('ArrowLeftIcon', <path d="M19 12H5M12 19l-7-7 7-7" />);
+export const ArrowRightIcon = /* @__PURE__ */ createIcon('ArrowRightIcon', <path d="M5 12h14M12 5l7 7-7 7" />);
+export const DownloadIcon = /* @__PURE__ */ createIcon('DownloadIcon', <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />);
+export const MailIcon = /* @__PURE__ */ createIcon('MailIcon', <><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></>);
+export const LockIcon = /* @__PURE__ */ createIcon('LockIcon', <><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>);
+export const UserIcon = /* @__PURE__ */ createIcon('UserIcon', <><circle cx="12" cy="8" r="4" /><path d="M20 21a8 8 0 0 0-16 0" /></>);
+export const LogOutIcon = /* @__PURE__ */ createIcon('LogOutIcon', <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />);
+export const LinkIcon = /* @__PURE__ */ createIcon('LinkIcon', <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />);
+export const HeartIcon = /* @__PURE__ */ createIcon('HeartIcon', <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />);
+export const GripVerticalIcon = /* @__PURE__ */ createIcon('GripVerticalIcon', <><circle cx="9" cy="5" r="1" /><circle cx="9" cy="12" r="1" /><circle cx="9" cy="19" r="1" /><circle cx="15" cy="5" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="15" cy="19" r="1" /></>);
+export const ImageIcon = /* @__PURE__ */ createIcon('ImageIcon', <><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-5-5L5 21" /></>);
+export const GlobeIcon = /* @__PURE__ */ createIcon('GlobeIcon', <><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z" /></>);

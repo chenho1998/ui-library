@@ -15,7 +15,7 @@ interface KeyboardShortcut {
 
 export interface ComponentDocMeta {
   packageName: '@chenho1998/ui' | '@chenho1998/icons' | '@chenho1998/tokens';
-  since: 'v0.1' | 'v0.2' | 'v0.3' | 'v0.4';
+  since: 'v0.1' | 'v0.2' | 'v0.3' | 'v0.4' | 'v0.5';
   sourcePath: string;
   cssPath?: string;
   imports: string[];
@@ -83,10 +83,12 @@ const NAV_ORDER: NavEntry[] = [
   { title: 'Navigation & Layout/Menus', category: 'Navigation & Layout', label: 'Menus', href: '?path=/docs/navigation-layout-menus--docs' },
   { title: 'Navigation & Layout/Tabs & Pagination', category: 'Navigation & Layout', label: 'Tabs & Pagination', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
   { title: 'Navigation & Layout/Collapsible', category: 'Navigation & Layout', label: 'Collapsible', href: '?path=/docs/navigation-layout-collapsible--docs' },
+  { title: 'Navigation & Layout/AspectRatio', category: 'Navigation & Layout', label: 'AspectRatio', href: '?path=/docs/navigation-layout-aspectratio--docs' },
   { title: 'Overlays & Utilities/CommandPalette', category: 'Overlays & Utilities', label: 'CommandPalette', href: '?path=/docs/overlays-utilities-commandpalette--docs' },
   { title: 'Overlays & Utilities/Dialogs & Drawers', category: 'Overlays & Utilities', label: 'Dialogs & Drawers', href: '?path=/docs/overlays-utilities-dialogs-drawers--docs' },
   { title: 'Overlays & Utilities/HoverCard', category: 'Overlays & Utilities', label: 'HoverCard', href: '?path=/docs/overlays-utilities-hovercard--docs' },
   { title: 'Overlays & Utilities/Kbd & ScrollArea', category: 'Overlays & Utilities', label: 'Kbd & ScrollArea', href: '?path=/docs/overlays-utilities-kbd-scrollarea--docs' },
+  { title: 'Overlays & Utilities/Hooks', category: 'Overlays & Utilities', label: 'Hooks', href: '?path=/docs/overlays-utilities-hooks--docs' },
   { title: 'Templates/App Shell', category: 'Templates', label: 'App Shell', href: '?path=/story/templates-app-shell--dashboard' },
   { title: 'Templates/Settings Page', category: 'Templates', label: 'Settings Page', href: '?path=/story/templates-settings-page--settings-page' },
   { title: 'Templates/Authentication', category: 'Templates', label: 'Authentication', href: '?path=/story/templates-authentication--authentication-flow' },
@@ -692,5 +694,24 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { name: '--ui-color-border-strong', kind: 'color', role: 'Keycap edge & scrollbar thumb' },
       { name: '--ui-radius-sm', kind: 'radius', role: 'Keycap corner radius' },
     ],
+  },
+
+  'Navigation & Layout/AspectRatio': {
+    packageName: '@chenho1998/ui',
+    since: 'v0.5',
+    sourcePath: 'packages/ui/src/layout/index.tsx',
+    cssPath: 'packages/ui/src/layout/layout.css',
+    imports: ['AspectRatio'],
+    summary: 'Keeps images, video, maps and iframes at a fixed width-to-height ratio; the media fills the box and is cropped to it.',
+    tokens: [],
+  },
+
+  'Overlays & Utilities/Hooks': {
+    packageName: '@chenho1998/ui',
+    since: 'v0.5',
+    sourcePath: 'packages/ui/src/utils/hooks.ts',
+    imports: ['useDisclosure', 'useMediaQuery', 'useClipboard', 'useDebouncedValue'],
+    summary: 'Open/closed state that plugs into Dialog and Popover, live media queries with a server-rendering default, clipboard copy with success and error state, and debounced values.',
+    tokens: [],
   },
 };
