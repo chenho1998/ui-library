@@ -16,14 +16,19 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
 
 ## Phase 1: Theme coverage (before the first npm release)
 
-- [ ] **1. Theme the components the expressive stylesheet misses.** PinInput boxes, SegmentedControl, Menubar,
+- [x] **1. Theme the components the expressive stylesheet misses.** PinInput boxes, SegmentedControl, Menubar,
       Collapsible, Fieldset, Kbd and the FileUpload drop zone get the theme's outline width, ink colour and offset
       shadow; Checkbox, Radio and the Slider thumb get the theme's hard shadow instead of the default soft one.
       *Done when* every one of them has the same outline as a TextField under each of the 7 built-in themes.
-- [ ] **2. Guard theme coverage with tests.** A *Theme coverage* story renders every control and surface; a
+      **Verified:** the item 2 spec passes for all 7 themes; the brutalist, pixel and anime snapshots were checked by
+      eye. Sidebar edges, the Collapsible divider and upcoming Stepper markers were found by the spec and fixed too.
+- [x] **2. Guard theme coverage with tests.** A *Theme coverage* story renders every control and surface; a
       Playwright spec loads it under every built-in theme and fails if any control or surface is missing the
       theme's outline; visual snapshots of the story are taken under each theme.
       *Done when* the spec fails on `main`'s CSS and passes after item 1.
+      **Verified:** `apps/storybook/visual/theme-coverage.spec.ts` failed on all 7 themes before item 1 (31 problems
+      under brutalist, e.g. "`.ui-pin__box`: border width 1px, TextField has 3px") and passes on all 7 after it. The
+      rest of the visual suite is unchanged.
 
 ## Phase 2: Release readiness
 
