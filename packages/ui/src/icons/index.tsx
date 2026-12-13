@@ -28,4 +28,5 @@ export {
   EyeOffIcon,
   GripVerticalIcon,
   ImageIcon,
+  EditIcon,
 } from '@chenho1998/icons';

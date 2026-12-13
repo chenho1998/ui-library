@@ -56,6 +56,10 @@ export interface Locale {
   sortableMoved?: (name: string, position: number, total: number) => string;
   sortableDropped?: (name: string, position: number, total: number) => string;
   sortableCancelled?: (name: string, position: number, total: number) => string;
+  /** Editable: the preview's hint, and the Save and Cancel buttons. */
+  edit?: string;
+  save?: string;
+  cancel?: string;
   /** Charts (@chenho1998/ui/charts): the table-view toggle, and the hint read with a chart's name. */
   chartTable?: string;
   chartHint?: string;

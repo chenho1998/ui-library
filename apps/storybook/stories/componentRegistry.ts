@@ -68,6 +68,7 @@ const NAV_ORDER: NavEntry[] = [
   { title: 'Inputs & Actions/PinInput', category: 'Inputs & Actions', label: 'PinInput', href: '?path=/docs/inputs-actions-pininput--docs' },
   { title: 'Inputs & Actions/Rating', category: 'Inputs & Actions', label: 'Rating', href: '?path=/docs/inputs-actions-rating--docs' },
   { title: 'Inputs & Actions/CheckboxCard & RadioCard', category: 'Inputs & Actions', label: 'CheckboxCard & RadioCard', href: '?path=/docs/inputs-actions-checkboxcard-radiocard--docs' },
+  { title: 'Inputs & Actions/Editable', category: 'Inputs & Actions', label: 'Editable', href: '?path=/docs/inputs-actions-editable--docs' },
   { title: 'Inputs & Actions/SegmentedControl', category: 'Inputs & Actions', label: 'SegmentedControl', href: '?path=/docs/inputs-actions-segmentedcontrol--docs' },
   { title: 'Data Display/DataTable', category: 'Data Display', label: 'DataTable', href: '?path=/docs/data-display-datatable--docs' },
   { title: 'Data Display/SortableList', category: 'Data Display', label: 'SortableList', href: '?path=/docs/data-display-sortablelist--docs' },
@@ -308,6 +309,26 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { name: '--ui-color-border', kind: 'color', role: 'Card border' },
       { name: '--ui-radius-lg', kind: 'radius', role: 'Card corner radius' },
       { name: '--ui-choice-card-min', kind: 'size', role: 'Narrowest card before the grid wraps (default 14rem)' },
+    ],
+  },
+
+  'Inputs & Actions/Editable': {
+    packageName: '@chenho1998/ui',
+    since: 'v0.5',
+    sourcePath: 'packages/ui/src/forms/Editable.tsx',
+    cssPath: 'packages/ui/src/forms/more.css',
+    imports: ['Editable'],
+    summary: 'Inline text that turns into a field when clicked: Enter saves, Escape cancels, clicking away saves. Takes the surrounding font, so it can sit in a heading; optional validation, multiline and Save/Cancel buttons.',
+    keyboard: [
+      { keys: ['Enter', 'Space'], action: 'On the text: start editing, with the text selected' },
+      { keys: ['Enter'], action: 'Save (Shift+Enter adds a line when multiline)' },
+      { keys: ['Escape'], action: 'Cancel and go back to the text' },
+    ],
+    tokens: [
+      { name: '--ui-color-surface-muted', kind: 'color', role: 'Text background on hover' },
+      { name: '--ui-color-accent', kind: 'color', role: 'Field border and ring while editing' },
+      { name: '--ui-color-danger', kind: 'color', role: 'Field border when the text is invalid' },
+      { name: '--ui-radius-sm', kind: 'radius', role: 'Text and field corner radius' },
     ],
   },
 

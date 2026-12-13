@@ -15,7 +15,7 @@ linuxOnly();
 const themes = ['editorial', 'terminal', 'anime', 'pixel', 'brutalist', 'sketch', 'neon'] as const;
 
 const CONTROLS = [
-  '.ui-input', '.ui-textarea', '.ui-select__trigger', '.ui-tag-input', '.ui-pin__box', '.ui-segmented', '.ui-menubar',
+  '.ui-input', '.ui-textarea', '.ui-select__trigger', '.ui-tag-input', '.ui-pin__box', '.ui-segmented', '.ui-menubar', '.ui-editable__input',
   ".ui-button[data-variant='solid']", ".ui-button[data-variant='outline']",
 ];
 const SURFACES = [

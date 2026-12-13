@@ -8,7 +8,7 @@
 }
 
 /* Controls and surfaces share one recipe; --_ink and --_glow are per element so states can recolour them */
-[data-ui-style] :is(.ui-button:is([data-variant='solid'], [data-variant='outline']), .ui-input, .ui-tag-input, .ui-select__trigger, .ui-textarea, .ui-pin__box, .ui-segmented, .ui-menubar) {
+[data-ui-style] :is(.ui-button:is([data-variant='solid'], [data-variant='outline']), .ui-input, .ui-tag-input, .ui-select__trigger, .ui-textarea, .ui-pin__box, .ui-segmented, .ui-menubar, .ui-editable__input) {
   --_ink: var(--ui-color-style-ink, currentcolor);
   --_glow: var(--ui-color-style-shadow, transparent);
   --_lift: var(--ui-style-offset, 0px);
@@ -60,14 +60,14 @@
 [data-ui-style] :is(.ui-heading, .ui-dialog__title, .ui-card__title, .ui-empty__title) { text-shadow: var(--ui-style-heading-shadow, none); }
 
 /* Inputs: focus and errors recolour the outline and shadow */
-[data-ui-style] :is(.ui-input:focus-within, .ui-tag-input:focus-within, .ui-select__trigger:focus-visible, .ui-select__trigger[data-state='open'], .ui-textarea:focus, .ui-pin__box:focus) {
+[data-ui-style] :is(.ui-input:focus-within, .ui-tag-input:focus-within, .ui-select__trigger:focus-visible, .ui-select__trigger[data-state='open'], .ui-textarea:focus, .ui-pin__box:focus, .ui-editable__input:focus) {
   --_ink: var(--ui-color-accent);
   --_glow: var(--ui-color-accent);
 
   box-shadow: var(--_ring, 0 0 0 1px var(--_ink)), var(--_lift) var(--_lift) var(--ui-style-blur, 0px) var(--_glow);
 }
 
-[data-ui-style] :is(.ui-input, .ui-tag-input, .ui-select__trigger, .ui-textarea, .ui-pin__box):is([data-invalid], [aria-invalid='true']) { --_ink: var(--ui-color-danger); --_glow: var(--ui-color-danger); }
+[data-ui-style] :is(.ui-input, .ui-tag-input, .ui-select__trigger, .ui-textarea, .ui-pin__box, .ui-editable__input):is([data-invalid], [aria-invalid='true']) { --_ink: var(--ui-color-danger); --_glow: var(--ui-color-danger); }
 [data-ui-style] :is(.ui-input, .ui-tag-input, .ui-select__trigger, .ui-textarea, .ui-pin__box):is([data-disabled], :disabled) { --_ink: var(--ui-color-border-strong); --_glow: transparent; }
 [data-ui-style] :is(.ui-checkbox, .ui-radio, .ui-slider__thumb) { border: max(2px, var(--ui-style-border-width, 2px)) solid var(--ui-color-style-ink, currentcolor); }
 [data-ui-style] :is(.ui-checkbox, .ui-radio, .ui-slider__thumb):not(:disabled, [data-disabled]) {

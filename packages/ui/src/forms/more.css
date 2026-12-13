@@ -197,3 +197,38 @@
 .ui-choice-card__meta { color: var(--ui-color-text-secondary); font-size: var(--ui-text-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-choice-card__description { color: var(--ui-color-text-secondary); font-size: var(--ui-text-sm); line-height: var(--ui-leading-sm); }
 .ui-choice-card__content { margin-top: var(--ui-space-2); font-size: var(--ui-text-sm); line-height: var(--ui-leading-sm); }
+
+/* Editable: preview and field share one box, so opening an edit does not move the text */
+/* The negative block margin cancels the box's 2px padding and 1px border, so the text lines up with what is beside it */
+.ui-editable { display: inline-grid; gap: var(--ui-space-1); justify-items: start; max-width: 100%; margin-block: -3px; vertical-align: top; }
+.ui-editable[data-multiline] { display: grid; justify-items: stretch; }
+.ui-editable__preview,
+.ui-editable__input {
+  max-width: 100%; margin: 0; padding: 2px var(--ui-space-2);
+  border: 1px solid transparent; border-radius: var(--ui-radius-sm);
+  color: inherit; font: inherit; letter-spacing: inherit;
+}
+.ui-editable__preview { display: inline-flex; gap: var(--ui-space-2); align-items: center; background: transparent; text-align: start; cursor: text; }
+.ui-editable__preview:hover:not(:disabled) { background: var(--ui-color-surface-muted); }
+.ui-editable__preview:disabled { cursor: default; }
+.ui-editable__preview[data-empty] { color: var(--ui-color-text-secondary); }
+.ui-editable__text { overflow-wrap: anywhere; white-space: pre-wrap; }
+.ui-editable__icon { color: var(--ui-color-text-secondary); opacity: 0; transition: opacity var(--ui-duration-fast) var(--ui-easing-standard); }
+.ui-editable__preview:is(:hover, :focus-visible) .ui-editable__icon { opacity: 1; }
+.ui-editable__preview:disabled .ui-editable__icon { display: none; }
+@media (hover: none) { .ui-editable__icon { opacity: 1; } }
+.ui-editable__field { display: flex; gap: var(--ui-space-1); align-items: flex-start; max-width: 100%; }
+.ui-editable__input {
+  min-width: 12ch; background: var(--ui-color-surface); border-color: var(--ui-color-accent); outline: none;
+  box-shadow: 0 0 0 1px var(--ui-color-accent), 0 0 0 calc(1px + var(--ui-focus-halo-width)) var(--ui-color-focus-halo);
+  field-sizing: content;
+}
+.ui-editable__input[aria-invalid='true'] { border-color: var(--ui-color-danger); box-shadow: 0 0 0 1px var(--ui-color-danger), 0 0 0 calc(1px + var(--ui-focus-halo-width)) color-mix(in srgb, var(--ui-color-danger) 25%, transparent); }
+textarea.ui-editable__input { flex: 1; min-height: calc(2lh + 6px); resize: vertical; }
+.ui-editable__controls { display: inline-flex; flex-shrink: 0; gap: var(--ui-space-1); }
+.ui-editable__control {
+  display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
+  border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface-raised); color: var(--ui-color-text-secondary); cursor: pointer;
+}
+.ui-editable__control:hover { background: var(--ui-color-surface-muted); color: var(--ui-color-text-primary); }
+.ui-editable__error { display: flex; font-size: var(--ui-text-sm); }

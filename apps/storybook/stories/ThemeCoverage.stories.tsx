@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  Accordion, Alert, Avatar, Badge, Banner, Button, Card, Checkbox, CheckboxCard, CodeBlock, Collapsible, Combobox, DatePicker, Fieldset,
+  Accordion, Alert, Avatar, Badge, Banner, Button, Card, Checkbox, CheckboxCard, CodeBlock, Collapsible, Combobox, DatePicker, Editable, Fieldset,
   FileUpload, Grid, Heading, Kbd, Menubar, NavigationMenu, NumberField, Pagination, PasswordField, PinInput, Progress, Radio, RadioCardGroup, RadioGroup,
   SegmentedControl, Select, Sidebar, Slider, SortableList, Stack, Stepper, Switch, Table, Tabs, Tag, TagInput, Text, Textarea, TextField,
   TimePicker, Toggle, ToggleGroup, HomeIcon, InboxIcon,
@@ -49,6 +49,8 @@ export const Coverage: Story = {
         <Section title="Text inputs">
           <TextField label="Text field" defaultValue="Website redesign" />
           <Textarea label="Textarea" defaultValue="Notes" rows={2} />
+          <Editable label="Editable" defaultValue="Editable text" />
+          <Editable label="Editable, open" defaultValue="Editable field" defaultEditing />
           <Select label="Select" defaultValue="pro">
             <Select.Item value="free">Free</Select.Item>
             <Select.Item value="pro">Pro</Select.Item>

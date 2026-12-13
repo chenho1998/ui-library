@@ -61,6 +61,7 @@ export {
   CheckboxCard, CheckboxCardGroup, RadioCard, RadioCardGroup,
   type CheckboxCardProps, type CheckboxCardGroupProps, type RadioCardProps, type RadioCardGroupProps, type ChoiceCardIndicator,
 } from './forms/ChoiceCard';
+export { Editable, type EditableProps } from './forms/Editable';
 export { Collapsible, type CollapsibleProps } from './data/Collapsible';
 export {
   Timeline, TreeView, Stat, DescriptionList,

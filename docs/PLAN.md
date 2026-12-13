@@ -150,7 +150,20 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
       page does not scroll), the full keyboard flow, Escape, Tab-away and the disabled switch; no console errors.
       Fixed on the way: a row dragged to the very end landed one place short. On the theme coverage page. Budgets
       raised by the measured growth: Everything 105 KB (104.6), core.css 17.5 KB (16.96), styles.css 19 KB (18.58).
-- [ ] **16. `Editable`:** inline text that turns into an input; Enter saves, Escape cancels.
+- [x] **16. `Editable`:** inline text that turns into an input; Enter saves, Escape cancels.
+      **Verified:** the text is one button named by the field's label and the value ("Project name Q3 plan", hint
+      "Edit"); clicking it or pressing Enter opens a field named by the label with the text selected. Enter saves,
+      Escape cancels, focus leaving saves (`submitOnBlur={false}` cancels instead); a keyboard save or cancel returns
+      focus to the text, a click elsewhere keeps focus where it went. Also `validate` (keeps the field open with an
+      error), `multiline` (Shift+Enter for a new line), Save and Cancel buttons (pressing Cancel does not blur-save
+      first, which Safari would otherwise do), `placeholder`, `disabled`, and controlled `editing`. It takes the font
+      around it and is made of inline elements, so it is valid inside a heading. 8 tests (each of those, axe open and
+      closed). In a browser, light and dark, LTR and RTL, and under brutalist and terminal: the heading's size and
+      weight carry into the text and the field, opening it does not move the text by a pixel in either direction, the
+      pencil appears on hover (always on touch screens), the empty-name error, Escape, Shift+Enter and both buttons,
+      click-away saving and cancelling; values line up with the labels beside them; no console errors. On the theme
+      coverage page, open and closed, and the spec checks the open field takes the theme's control border. Everything
+      budget 106 KB (105.2 measured).
 - [ ] **17. `Image`:** shows a fallback when the image fails and a skeleton while it loads.
 
 ## Phase 6: Accessibility
