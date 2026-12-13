@@ -21,6 +21,9 @@ link to the pull request.
 
 ## Recently done
 
+- Renamed the packages to `@chenho1998/*`, set them to publish publicly under the MIT license with a README each, and
+  updated the Linux visual baselines that had kept CI red since #10
+  ([#11](https://github.com/chenho1998/ui-library/pull/11)).
 - Aligned the built-in themes with their personality designs, added a Density section to the Themes gallery, and
   added the themes catalog in `docs/THEMES.md`
   ([#10](https://github.com/chenho1998/ui-library/pull/10)).

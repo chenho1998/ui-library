@@ -8,7 +8,7 @@ export interface ComponentToken {
   role: string;
 }
 
-export interface KeyboardShortcut {
+interface KeyboardShortcut {
   keys: string[];
   action: string;
 }
@@ -32,7 +32,7 @@ export interface NavEntry {
   href: string;
 }
 
-export const REPO_URL = 'https://github.com/chenho1998/ui-library';
+const REPO_URL = 'https://github.com/chenho1998/ui-library';
 export const CURRENT_VERSION = `v${uiPkg.version}`;
 export const PACKAGE_VERSIONS: Record<ComponentDocMeta['packageName'], string> = {
   '@chenho1998/ui': `v${uiPkg.version}`,
@@ -49,7 +49,7 @@ export function githubHistoryUrl(filePath: string) {
 }
 
 /** Exact sidebar order used for MUI-style Previous / Next page navigation. */
-export const NAV_ORDER: NavEntry[] = [
+const NAV_ORDER: NavEntry[] = [
   { title: 'Getting Started/Introduction', category: 'Getting Started', label: 'Introduction', href: '?path=/docs/getting-started-introduction--docs' },
   { title: 'Getting Started/Usage guidelines', category: 'Getting Started', label: 'Usage guidelines', href: '?path=/docs/getting-started-usage-guidelines--docs' },
   { title: 'Getting Started/Themes', category: 'Getting Started', label: 'Themes', href: '?path=/story/getting-started-themes--gallery' },

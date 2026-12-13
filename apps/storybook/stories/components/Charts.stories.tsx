@@ -1,4 +1,3 @@
-import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Badge, BarList, Card, Grid, ProgressCircle, Sparkline, Stack, Stat, Text, type SparklineProps,

@@ -41,14 +41,14 @@ interface ComboboxBaseProps extends Pick<FieldProps, 'label' | 'hideLabel' | 'hi
   fieldClassName?: string;
 }
 
-export interface ComboboxSingleProps extends ComboboxBaseProps {
+interface ComboboxSingleProps extends ComboboxBaseProps {
   multiple?: false;
   value?: string | null;
   defaultValue?: string | null;
   onValueChange?: (value: string | null) => void;
 }
 
-export interface ComboboxMultipleProps extends ComboboxBaseProps {
+interface ComboboxMultipleProps extends ComboboxBaseProps {
   /** Pick several values. They show as removable tags; Backspace in the empty input removes the last one. */
   multiple: true;
   value?: string[];

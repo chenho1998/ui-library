@@ -15,7 +15,6 @@
   box-sizing: border-box;
 }
 
-.ui-focusable:focus-visible,
 .ui-theme :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring);
   outline-offset: var(--ui-focus-ring-offset);

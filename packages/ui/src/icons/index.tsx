@@ -1,7 +1,6 @@
-// Icons live in the standalone @chenho1998/icons package and are re-exported by name here to preserve tree-shaking.
+// The icons components use internally, re-exported by name from @chenho1998/icons to preserve tree-shaking.
+// The public API re-exports the full set from @chenho1998/icons in src/index.ts.
 export {
-  createIcon,
-  type IconProps,
   CheckIcon,
   MinusIcon,
   PlusIcon,
@@ -18,28 +17,13 @@ export {
   WarningIcon,
   DangerIcon,
   CalendarIcon,
-  MoreIcon,
   InboxIcon,
-  HomeIcon,
-  SettingsIcon,
-  UsersIcon,
-  FolderIcon,
   FileIcon,
-  ChartIcon,
-  BellIcon,
   ClockIcon,
   UploadIcon,
   StarIcon,
-  MenuIcon,
   PanelLeftIcon,
   CopyIcon,
-  TrashIcon,
-  EditIcon,
-  FilterIcon,
-  SunIcon,
-  MoonIcon,
   EyeIcon,
   EyeOffIcon,
-  ExternalLinkIcon,
-  RefreshIcon,
 } from '@chenho1998/icons';

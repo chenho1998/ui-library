@@ -2,15 +2,15 @@
 // tree-shakable: bundlers treat a property read as a possible side effect and would keep every theme in every bundle.
 // The library ships no font files: install a face in your app (the Fontsource package is named per stack) and import it once.
 
-export const INTER = "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
-export const ROBOTO = "Roboto, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
-export const PLUS_JAKARTA_SANS = "'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
-export const DM_SANS = "'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
-export const IBM_PLEX_SANS = "'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+const INTER = "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+const ROBOTO = "Roboto, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+const PLUS_JAKARTA_SANS = "'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+const DM_SANS = "'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+const IBM_PLEX_SANS = "'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 export const LORA = "Lora, ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif";
 export const JETBRAINS_MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
-export const SYSTEM = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
-export const OPEN_DYSLEXIC = "OpenDyslexic, 'Comic Sans MS', ui-sans-serif, system-ui, sans-serif";
+const SYSTEM = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+const OPEN_DYSLEXIC = "OpenDyslexic, 'Comic Sans MS', ui-sans-serif, system-ui, sans-serif";
 export const M_PLUS_ROUNDED = "'M PLUS Rounded 1c', ui-rounded, 'Hiragino Maru Gothic ProN', ui-sans-serif, system-ui, sans-serif";
 export const MOCHIY_POP_ONE = "'Mochiy Pop One', 'M PLUS Rounded 1c', ui-rounded, ui-sans-serif, system-ui, sans-serif";
 export const SILKSCREEN = "Silkscreen, 'Pixelify Sans', ui-monospace, monospace";

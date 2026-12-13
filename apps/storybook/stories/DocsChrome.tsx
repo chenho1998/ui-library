@@ -47,7 +47,7 @@ export interface DocsGlobalsState {
   theme: Theme | undefined;
 }
 
-export const DocsGlobalsContext = React.createContext<DocsGlobalsState>({
+const DocsGlobalsContext = React.createContext<DocsGlobalsState>({
   scheme: 'dark',
   themeId: 'default',
   font: 'theme',
@@ -58,10 +58,6 @@ export const DocsGlobalsContext = React.createContext<DocsGlobalsState>({
 
 export function useDocsGlobals(): DocsGlobalsState {
   return React.useContext(DocsGlobalsContext);
-}
-
-export function useDocsScheme(): 'light' | 'dark' {
-  return React.useContext(DocsGlobalsContext).scheme;
 }
 
 function resolveColorScheme(raw: unknown): 'light' | 'dark' {
