@@ -104,8 +104,23 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
       pixel and neon: hover and keyboard tooltips list every series, the live region reads "Feb: Active 21,621,
       Returning 11,616", Escape hides it, the Table button swaps in an aligned table, bar tooltips sit beside the
       hovered column; no console errors. Charts are on the theme coverage page too.
-- [ ] **13. DataTable upgrades:** column visibility menu, column resizing, sticky header and pinned first column,
+- [x] **13. DataTable upgrades:** column visibility menu, column resizing, sticky header and pinned first column,
       expandable rows, and virtualised rows for large unpaginated data.
+      **Verified:** `DataTable` gains `columnToggle` (a Columns menu that stays open while you toggle, never hides the
+      last column, skips `hideable: false`, and searches only shown columns); `Table` gains `resizableColumns`,
+      `pinFirstColumn`, `renderExpanded` and `virtualize`. 9 new tests (menu, last column kept, keyboard and drag
+      resize with `minWidth`, opt-out columns, pinned offsets after the selection column, expand button labels and
+      `aria-controls`, controlled expansion, a 1,000-row window with spacers and `aria-rowindex`, data shrinking under a
+      deep scroll offset, axe), 199 in all. In a browser, light and dark, left-to-right and right-to-left, and under
+      brutalist, terminal and pixel: dragging a header edge widens it by exactly the distance dragged, arrow keys add
+      10px, the first resize keeps every other column's width and line breaks, the pinned column and its edge line stay
+      put while the table scrolls sideways (on the right in RTL), selected rows tint pinned cells too, the caption
+      stays in view, Enter and Space open and close rows, 10,000 rows scroll with the header stuck and End reaches row
+      10,001; no console errors. Found and fixed on the way: a search after scrolling to the bottom left an empty
+      window, `:dir(rtl)` was compiled away by the CSS minifier (now `[dir='rtl']`, like the rest of the library), and
+      the handle's focus ring now sits inside its cell. Expand, pin and resize are on the theme coverage page. Budgets
+      raised by the measured growth: Everything 100.3 → 102.2 KB (budget 103), core.css 16.1 → 16.5 KB (budget 17),
+      styles.css 17.7 → 18.1 KB (budget 18.5).
 
 ## Phase 5: Medium additions
 

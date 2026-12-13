@@ -1,9 +1,9 @@
 import * as React from 'react';
 import * as AccordionPrimitive from '@radix-ui/react-accordion';
 import { Slot } from '@radix-ui/react-slot';
-import { cx, type Size } from '../utils';
+import { cx, useControllableState, type Size } from '../utils';
 import { useLocaleOverrides } from '../theme/ThemeProvider';
-import { ArrowDownIcon, ArrowUpIcon, ChevronDownIcon, InboxIcon, XIcon } from '../icons';
+import { ArrowDownIcon, ArrowUpIcon, ChevronDownIcon, ChevronRightIcon, InboxIcon, XIcon } from '../icons';
 import { Checkbox } from '../forms';
 import { Skeleton } from '../feedback';
 
@@ -313,6 +313,12 @@ export interface TableColumn<T> {
   sortable?: boolean;
   align?: 'start' | 'center' | 'end';
   width?: number | string;
+  /** Narrowest width in px a resizable column can be dragged to. Default `64`. */
+  minWidth?: number;
+  /** Set `false` to keep this column at its width when `resizableColumns` is on. */
+  resizable?: boolean;
+  /** Plain-text name for screen-reader labels when `header` is not a string (e.g. "Resize Status column"). */
+  label?: string;
 }
 
 export interface TableSort {
@@ -336,25 +342,71 @@ export interface TableProps<T> extends Omit<React.TableHTMLAttributes<HTMLTableE
   rowLabel?: (row: T) => string;
   /** Row height 36 / 48 px. Default `'default'`. */
   density?: 'compact' | 'default';
+  /** Keep the header in view while the rows scroll (the table scrolls inside a box up to `--ui-table-max-height`). */
   stickyHeader?: boolean;
+  /** Keep the first column (and the selection and expand columns before it) in view while the table scrolls sideways. */
+  pinFirstColumn?: boolean;
+  /** Drag the edge of a header, or focus it and press the arrow keys, to change a column's width. */
+  resizableColumns?: boolean;
+  /** Column widths in px by key (controlled). Widths a user drags are reported through `onColumnWidthsChange`. */
+  columnWidths?: Record<string, number>;
+  defaultColumnWidths?: Record<string, number>;
+  onColumnWidthsChange?: (widths: Record<string, number>) => void;
+  /** Content shown under a row when it is expanded. Adds a show/hide button at the start of each row. */
+  renderExpanded?: (row: T) => React.ReactNode;
+  /** Keys of the expanded rows (controlled). */
+  expanded?: Set<string>;
+  defaultExpanded?: Set<string>;
+  onExpandedChange?: (expanded: Set<string>) => void;
+  /**
+   * Render only the rows in view, for long lists without pagination. The table scrolls inside a box up to
+   * `--ui-table-max-height` with a sticky header; rows keep the density's height, so expanded rows are not shown.
+   */
+  virtualize?: boolean;
   loading?: boolean;
   /** Shown when `data` is empty and not loading. */
   emptyState?: React.ReactNode;
   onRowClick?: (row: T) => void;
 }
 
-/** Shows rows of records with optional sorting and selection. For huge or editable data, use a data grid. */
+const NO_WIDTHS: Record<string, number> = {};
+const NO_KEYS = new Set<string>();
+const SELECT_WIDTH = 48;
+const EXPAND_WIDTH = 44;
+const OVERSCAN = 6;
+
+const columnName = <T,>(col: TableColumn<T>) => col.label ?? (typeof col.header === 'string' ? col.header : col.key);
+
+/** Rows of records with optional sorting, selection, resizable and pinned columns, expandable and virtualised rows. */
 export function Table<T>({
   columns, data, rowKey, caption, hideCaption, sort, onSortChange, selection, onSelectionChange, rowLabel,
-  density = 'default', stickyHeader, loading, emptyState, onRowClick, className, ...rest
+  density = 'default', stickyHeader, pinFirstColumn, resizableColumns, columnWidths, defaultColumnWidths = NO_WIDTHS,
+  onColumnWidthsChange, renderExpanded, expanded: expandedProp, defaultExpanded = NO_KEYS, onExpandedChange, virtualize,
+  loading, emptyState, onRowClick, className, style, ...rest
 }: TableProps<T>) {
   const locale = useLocaleOverrides();
+  const baseId = React.useId();
+  const [widths, setWidths] = useControllableState(columnWidths, defaultColumnWidths, onColumnWidthsChange);
+  const [expanded, setExpanded] = useControllableState(expandedProp, defaultExpanded, onExpandedChange);
+  const wrapRef = React.useRef<HTMLDivElement>(null);
+  const tableRef = React.useRef<HTMLTableElement>(null);
+  const [scroll, setScroll] = React.useState({ top: 0, height: 480 });
+  const [rowHeight, setRowHeight] = React.useState(density === 'compact' ? 36 : 48);
+
   const selectable = selection !== undefined;
+  const expandable = Boolean(renderExpanded) && !virtualize;
   const keys = data.map(rowKey);
   const selectedCount = selectable ? keys.filter((k) => selection.has(k)).length : 0;
   const allState: boolean | 'indeterminate' =
     selectedCount === 0 ? false : selectedCount === keys.length ? true : 'indeterminate';
-  const colCount = columns.length + (selectable ? 1 : 0);
+  const colCount = columns.length + (selectable ? 1 : 0) + (expandable ? 1 : 0);
+  const fixedLayout = Object.keys(widths).length > 0;
+  const rtl = () => wrapRef.current?.closest('[dir]')?.getAttribute('dir') === 'rtl';
+
+  // Pinned cells stick at the inline start, after any pinned leading columns.
+  const pinStart = (expandable ? EXPAND_WIDTH : 0) + (selectable ? SELECT_WIDTH : 0);
+  const pin = (offset: number, edge = false): React.TdHTMLAttributes<HTMLTableCellElement> =>
+    pinFirstColumn ? { 'data-pinned': edge ? 'edge' : '', style: { insetInlineStart: offset } } as React.TdHTMLAttributes<HTMLTableCellElement> : {};
 
   const toggleSort = (key: string) => {
     if (!onSortChange) return;
@@ -369,15 +421,115 @@ export function Table<T>({
     else next.add(key);
     onSelectionChange(next);
   };
+  const toggleExpanded = (key: string) => {
+    const next = new Set(expanded);
+    if (next.has(key)) next.delete(key);
+    else next.add(key);
+    setExpanded(next);
+  };
+
+  /** Current widths of every column, measured once so the first resize keeps the layout the browser chose. */
+  const measuredWidths = () => {
+    if (fixedLayout) return widths;
+    const measured: Record<string, number> = {};
+    tableRef.current?.querySelectorAll<HTMLTableCellElement>('thead th[data-key]').forEach((th) => {
+      measured[th.dataset.key!] = Math.ceil(th.getBoundingClientRect().width);
+    });
+    return measured;
+  };
+  const resizeTo = (col: TableColumn<T>, base: Record<string, number>, width: number) =>
+    setWidths({ ...base, [col.key]: Math.max(col.minWidth ?? 64, Math.round(width)) });
+
+  const onResizeKey = (col: TableColumn<T>) => (event: React.KeyboardEvent) => {
+    const step = event.shiftKey ? 50 : 10;
+    const grow = event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0;
+    if (!grow) return;
+    event.preventDefault();
+    const base = measuredWidths();
+    resizeTo(col, base, (base[col.key] ?? 120) + (rtl() ? -grow : grow));
+  };
+  const onResizeStart = (col: TableColumn<T>) => (event: React.PointerEvent<HTMLElement>) => {
+    event.preventDefault();
+    const handle = event.currentTarget;
+    handle.setPointerCapture?.(event.pointerId);
+    const base = measuredWidths();
+    const startX = event.clientX;
+    const start = base[col.key] ?? 120;
+    const flip = rtl() ? -1 : 1;
+    const move = (e: PointerEvent) => resizeTo(col, base, start + (e.clientX - startX) * flip);
+    const end = () => {
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', end);
+      handle.removeEventListener('pointercancel', end);
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+  };
+
+  // Virtualised rows: render the window in view plus a few on each side, with spacers keeping the scroll height.
+  React.useLayoutEffect(() => {
+    if (!virtualize) return;
+    const wrap = wrapRef.current;
+    const row = tableRef.current?.querySelector<HTMLTableRowElement>('tbody tr[data-row]');
+    if (row?.offsetHeight) setRowHeight(row.offsetHeight);
+    // Reading scrollTop here also picks up the browser clamping it when the data shrinks (say, after a search).
+    if (wrap?.clientHeight) {
+      setScroll((prev) => (prev.height === wrap.clientHeight && prev.top === wrap.scrollTop ? prev : { top: wrap.scrollTop, height: wrap.clientHeight }));
+    }
+  }, [virtualize, density, data.length]);
+  const perView = Math.ceil(scroll.height / rowHeight);
+  // Clamped to the data, so a stale scroll offset past the end still renders the last rows rather than none.
+  const firstInView = Math.max(0, Math.min(Math.floor(scroll.top / rowHeight), data.length - perView));
+  const windowStart = virtualize ? Math.max(0, firstInView - OVERSCAN) : 0;
+  const windowEnd = virtualize ? Math.min(data.length, firstInView + perView + 1 + OVERSCAN) : data.length;
+  const visible = virtualize ? data.slice(windowStart, windowEnd) : data;
+  const spacer = (rows: number, key: string) =>
+    rows > 0 ? (
+      <tr key={key} className="ui-table__spacer" aria-hidden="true">
+        <td colSpan={colCount} style={{ height: rows * rowHeight }} />
+      </tr>
+    ) : null;
+
+  const totalWidth = fixedLayout
+    ? columns.reduce((sum, col) => sum + (widths[col.key] ?? (typeof col.width === 'number' ? col.width : 120)), pinStart)
+    : undefined;
 
   return (
-    <div className="ui-table-wrap" data-sticky={stickyHeader || undefined}>
-      <table className={cx('ui-table', className)} data-density={density} aria-busy={loading || undefined} {...rest}>
-        <caption className={hideCaption ? 'ui-visually-hidden' : 'ui-table__caption'}>{caption}</caption>
+    // A virtualised table scrolls inside its wrapper, so the wrapper (a labelled region) takes focus to scroll it.
+    <div
+      ref={wrapRef}
+      className="ui-table-wrap"
+      data-sticky={stickyHeader || virtualize || undefined}
+      data-pinned={pinFirstColumn || undefined}
+      tabIndex={virtualize ? 0 : undefined}
+      role={virtualize ? 'region' : undefined}
+      aria-label={virtualize ? caption : undefined}
+      onScroll={virtualize ? (e) => setScroll({ top: e.currentTarget.scrollTop, height: e.currentTarget.clientHeight }) : undefined}
+    >
+      <table
+        ref={tableRef}
+        className={cx('ui-table', className)}
+        data-density={density}
+        data-layout={fixedLayout ? 'fixed' : undefined}
+        aria-busy={loading || undefined}
+        aria-rowcount={virtualize ? data.length + 1 : undefined}
+        style={totalWidth ? { width: totalWidth, ...style } : style}
+        {...rest}
+      >
+        <caption className={hideCaption ? 'ui-visually-hidden' : 'ui-table__caption'}>
+          {/* Sticky, so the caption stays in view while a wide table scrolls sideways. */}
+          <span>{caption}</span>
+        </caption>
         <thead>
-          <tr>
+          <tr aria-rowindex={virtualize ? 1 : undefined}>
+            {expandable ? (
+              <th scope="col" className="ui-table__expand" {...pin(0)}>
+                <span className="ui-visually-hidden">{locale.details ?? 'Details'}</span>
+              </th>
+            ) : null}
             {selectable ? (
-              <th scope="col" className="ui-table__select">
+              <th scope="col" className="ui-table__select" {...pin(expandable ? EXPAND_WIDTH : 0)}>
                 <Checkbox
                   aria-label={locale.selectAll ?? 'Select all rows'}
                   checked={allState}
@@ -386,14 +538,18 @@ export function Table<T>({
                 />
               </th>
             ) : null}
-            {columns.map((col) => {
+            {columns.map((col, index) => {
               const active = sort?.key === col.key ? sort.direction : undefined;
+              const width = widths[col.key] ?? col.width;
+              const pinned = index === 0 ? pin(pinStart, true) : {};
               return (
                 <th
                   key={col.key}
                   scope="col"
+                  data-key={col.key}
                   data-align={col.align}
-                  style={{ width: col.width }}
+                  {...pinned}
+                  style={{ ...pinned.style, width }}
                   aria-sort={col.sortable ? (active === 'asc' ? 'ascending' : active === 'desc' ? 'descending' : 'none') : undefined}
                 >
                   {col.sortable ? (
@@ -406,6 +562,22 @@ export function Table<T>({
                   ) : (
                     col.header
                   )}
+                  {resizableColumns && col.resizable !== false ? (
+                    // A focusable separator is the ARIA pattern for a resize handle; its value is the width in px.
+                    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
+                    <span
+                      className="ui-table__resize"
+                      role="separator"
+                      aria-orientation="vertical"
+                      aria-label={(locale.resizeColumn ?? ((n: string) => `Resize ${n} column`))(columnName(col))}
+                      aria-valuenow={typeof width === 'number' ? width : undefined}
+                      aria-valuemin={col.minWidth ?? 64}
+                      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+                      tabIndex={0}
+                      onPointerDown={onResizeStart(col)}
+                      onKeyDown={onResizeKey(col)}
+                    />
+                  ) : null}
                 </th>
               );
             })}
@@ -429,44 +601,75 @@ export function Table<T>({
               </td>
             </tr>
           ) : (
-            data.map((row) => {
-              const key = rowKey(row);
-              const isSelected = selection?.has(key) ?? false;
-              return (
-                <tr
-                  key={key}
-                  data-selected={isSelected || undefined}
-                  data-clickable={onRowClick ? '' : undefined}
-                  tabIndex={onRowClick ? 0 : undefined}
-                  onClick={onRowClick ? () => onRowClick(row) : undefined}
-                  onKeyDown={
-                    onRowClick
-                      ? (e) => {
-                          if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
-                            e.preventDefault();
-                            onRowClick(row);
-                          }
-                        }
-                      : undefined
-                  }
-                >
-                  {selectable ? (
-                    <td className="ui-table__select" onClick={(e) => e.stopPropagation()}>
-                      <Checkbox
-                        aria-label={(locale.selectRow ?? ((n: string) => `Select ${n}`))(rowLabel ? rowLabel(row) : key)}
-                        checked={isSelected}
-                        onCheckedChange={() => toggleRow(key)}
-                      />
-                    </td>
-                  ) : null}
-                  {columns.map((col) => (
-                    <td key={col.key} data-align={col.align}>
-                      {col.cell ? col.cell(row) : String((row as Record<string, unknown>)[col.key] ?? '')}
-                    </td>
-                  ))}
-                </tr>
-              );
-            })
+            <>
+              {spacer(windowStart, 'before')}
+              {visible.map((row, offset) => {
+                const index = windowStart + offset;
+                const key = rowKey(row);
+                const isSelected = selection?.has(key) ?? false;
+                const isExpanded = expandable && expanded.has(key);
+                const detailId = `${baseId}-detail-${index}`;
+                const name = rowLabel ? rowLabel(row) : key;
+                return (
+                  <React.Fragment key={key}>
+                    <tr
+                      data-row=""
+                      aria-rowindex={virtualize ? index + 2 : undefined}
+                      data-selected={isSelected || undefined}
+                      data-expanded={isExpanded || undefined}
+                      data-clickable={onRowClick ? '' : undefined}
+                      tabIndex={onRowClick ? 0 : undefined}
+                      onClick={onRowClick ? () => onRowClick(row) : undefined}
+                      onKeyDown={
+                        onRowClick
+                          ? (e) => {
+                              if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                                e.preventDefault();
+                                onRowClick(row);
+                              }
+                            }
+                          : undefined
+                      }
+                    >
+                      {expandable ? (
+                        <td className="ui-table__expand" onClick={(e) => e.stopPropagation()} {...pin(0)}>
+                          <button
+                            type="button"
+                            className="ui-table__expand-button"
+                            aria-expanded={isExpanded}
+                            aria-controls={isExpanded ? detailId : undefined}
+                            aria-label={(locale.showDetails ?? ((n: string) => `Details for ${n}`))(name)}
+                            onClick={() => toggleExpanded(key)}
+                          >
+                            <ChevronRightIcon size="sm" className="ui-icon" />
+                          </button>
+                        </td>
+                      ) : null}
+                      {selectable ? (
+                        <td className="ui-table__select" onClick={(e) => e.stopPropagation()} {...pin(expandable ? EXPAND_WIDTH : 0)}>
+                          <Checkbox
+                            aria-label={(locale.selectRow ?? ((n: string) => `Select ${n}`))(name)}
+                            checked={isSelected}
+                            onCheckedChange={() => toggleRow(key)}
+                          />
+                        </td>
+                      ) : null}
+                      {columns.map((col, c) => (
+                        <td key={col.key} data-align={col.align} {...(c === 0 ? pin(pinStart, true) : {})}>
+                          {col.cell ? col.cell(row) : String((row as Record<string, unknown>)[col.key] ?? '')}
+                        </td>
+                      ))}
+                    </tr>
+                    {isExpanded ? (
+                      <tr className="ui-table__detail" id={detailId}>
+                        <td colSpan={colCount}>{renderExpanded!(row)}</td>
+                      </tr>
+                    ) : null}
+                  </React.Fragment>
+                );
+              })}
+              {spacer(data.length - windowEnd, 'after')}
+            </>
           )}
         </tbody>
       </table>

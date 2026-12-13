@@ -331,10 +331,12 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     sourcePath: 'packages/ui/src/data/DataTable.tsx',
     cssPath: 'packages/ui/src/styles/extra.css',
     imports: ['DataTable'],
-    summary: 'Full-featured data grid built on Table and Pagination with live search, column sorting, row selection and bulk actions.',
+    summary: 'Full-featured data grid built on Table and Pagination with live search, column sorting, row selection, bulk actions, a column menu, resizable and pinned columns, expandable rows and virtualised rows for large data.',
     keyboard: [
-      { keys: ['Tab'], action: 'Move between search input, sortable column headers, checkboxes and pager' },
-      { keys: ['Enter', 'Space'], action: 'Toggle column sort direction or select focused row' },
+      { keys: ['Tab'], action: 'Move between search input, Columns menu, sortable headers, resize handles, checkboxes, expand buttons and pager' },
+      { keys: ['Enter', 'Space'], action: 'Toggle column sort direction, select the focused row or open its details' },
+      { keys: ['ArrowLeft', 'ArrowRight'], action: 'On a resize handle, narrow or widen the column by 10px (Shift for 50px)' },
+      { keys: ['ArrowUp', 'ArrowDown'], action: 'In a virtualised table (focused), scroll the rows' },
     ],
     tokens: [
       { name: '--ui-color-surface-raised', kind: 'color', role: 'Table body background' },
@@ -342,6 +344,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { name: '--ui-color-accent-subtle', kind: 'color', role: 'Selected row tint' },
       { name: '--ui-color-border', kind: 'color', role: 'Row & frame divider lines' },
       { name: '--ui-radius-lg', kind: 'radius', role: 'Outer table container radius' },
+      { name: '--ui-table-max-height', kind: 'size', role: 'Scroll box height for sticky-header and virtualised tables (default 480px)' },
     ],
   },
 

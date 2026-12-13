@@ -133,7 +133,16 @@ export const Coverage: Story = {
 
       <Grid minChildWidth="340px" gap={8}>
         <Section title="Data">
-          <Table caption="Table" columns={[{ key: 'name', header: 'Name' }, { key: 'plan', header: 'Plan' }]} data={rows} rowKey={(r) => r.id} />
+          <Table
+            caption="Table"
+            columns={[{ key: 'name', header: 'Name' }, { key: 'plan', header: 'Plan' }]}
+            data={rows}
+            rowKey={(r) => r.id}
+            pinFirstColumn
+            resizableColumns
+            renderExpanded={(r) => `${r.name} details`}
+            defaultExpanded={new Set([rows[0]!.id])}
+          />
           <CodeBlock language="tsx" title="CodeBlock" code={'<ThemeProvider theme={brutalistTheme} />'} />
           <Accordion type="single" collapsible defaultValue="a">
             <Accordion.Item value="a" title="Accordion">Answer.</Accordion.Item>

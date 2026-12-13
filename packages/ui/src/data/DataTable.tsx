@@ -1,7 +1,9 @@
 import * as React from 'react';
 import { cx, useControllableState } from '../utils';
 import { useLocaleOverrides } from '../theme/ThemeProvider';
-import { SearchIcon, XIcon } from '../icons';
+import { ChevronDownIcon, SearchIcon, XIcon } from '../icons';
+import { Button } from '../actions';
+import { DropdownMenu } from '../overlays';
 import { Pagination } from '../navigation';
 import { Table, type TableColumn, type TableProps, type TableSort } from './index';
 
@@ -12,6 +14,8 @@ export interface DataTableColumn<T> extends TableColumn<T> {
   filterable?: boolean;
   /** Text extracted from the row for client-side search. Defaults to `String(row[key] ?? '')`. */
   filterValue?: (row: T) => string;
+  /** Set `false` to leave this column out of the column menu, so it is always shown. */
+  hideable?: boolean;
 }
 
 export interface DataTableProps<T>
@@ -50,6 +54,12 @@ export interface DataTableProps<T>
   bulkActions?: (selected: Set<string>, clear: () => void) => React.ReactNode;
   /** Class for the outer wrapper around toolbar, table and pagination. */
   wrapperClassName?: string;
+  /** Show a "Columns" menu in the toolbar for hiding and showing columns. */
+  columnToggle?: boolean;
+  /** Keys of the hidden columns (controlled). */
+  hiddenColumns?: string[];
+  defaultHiddenColumns?: string[];
+  onHiddenColumnsChange?: (hidden: string[]) => void;
 }
 
 function compareValues(a: unknown, b: unknown): number {
@@ -62,6 +72,8 @@ function compareValues(a: unknown, b: unknown): number {
 }
 
 const EMPTY_SET = new Set<string>();
+const NO_COLUMNS: string[] = [];
+const columnName = <T,>(col: DataTableColumn<T>) => col.label ?? (typeof col.header === 'string' ? col.header : col.key);
 
 /**
  * Full-featured data table with built-in client-side (or manual server-side) sorting, search filtering,
@@ -95,6 +107,10 @@ export function DataTable<T>({
   toolbar,
   bulkActions,
   wrapperClassName,
+  columnToggle = false,
+  hiddenColumns: controlledHidden,
+  defaultHiddenColumns = NO_COLUMNS,
+  onHiddenColumnsChange,
   ...tableRest
 }: DataTableProps<T>) {
   const locale = useLocaleOverrides();
@@ -102,6 +118,8 @@ export function DataTable<T>({
   const [query, setQuery] = useControllableState<string>(controlledQuery, defaultQuery, onQueryChange);
   const [selection, setSelection] = useControllableState<Set<string>>(controlledSelection, defaultSelection, onSelectionChange);
   const [page, setPage] = useControllableState<number>(controlledPage, defaultPage, onPageChange);
+  const [hidden, setHidden] = useControllableState<string[]>(controlledHidden, defaultHiddenColumns, onHiddenColumnsChange);
+  const shown = React.useMemo(() => columns.filter((c) => !hidden.includes(c.key)), [columns, hidden]);
 
   const hasSelection = selectable || controlledSelection !== undefined;
 
@@ -109,14 +127,14 @@ export function DataTable<T>({
     const q = query.trim().toLowerCase();
     if (!q || filterFn === false) return data;
     if (filterFn) return data.filter((row) => filterFn(row, query));
-    const searchableCols = columns.filter((c) => c.filterable !== false);
+    const searchableCols = shown.filter((c) => c.filterable !== false);
     return data.filter((row) =>
       searchableCols.some((col) => {
         const text = col.filterValue ? col.filterValue(row) : String((row as Record<string, unknown>)[col.key] ?? '');
         return text.toLowerCase().includes(q);
       }),
     );
-  }, [data, query, filterFn, columns]);
+  }, [data, query, filterFn, shown]);
 
   const sorted = React.useMemo(() => {
     if (!sort || manualSort) return filtered;
@@ -146,7 +164,7 @@ export function DataTable<T>({
 
   return (
     <div className={cx('ui-datatable', wrapperClassName)}>
-      {searchable || toolbar ? (
+      {searchable || toolbar || columnToggle ? (
         <div className="ui-datatable__toolbar">
           {searchable ? (
             <div className="ui-input ui-datatable__search" data-size="sm">
@@ -173,7 +191,39 @@ export function DataTable<T>({
               ) : null}
             </div>
           ) : null}
-          {toolbar ? <div className="ui-datatable__actions">{toolbar}</div> : null}
+          {toolbar || columnToggle ? (
+            <div className="ui-datatable__actions">
+              {toolbar}
+              {columnToggle ? (
+                <DropdownMenu>
+                  <DropdownMenu.Trigger asChild>
+                    <Button size="sm" variant="outline" tone="neutral" endIcon={<ChevronDownIcon size="sm" />}>
+                      {locale.columns ?? 'Columns'}
+                    </Button>
+                  </DropdownMenu.Trigger>
+                  <DropdownMenu.Content align="end">
+                    {columns
+                      .filter((c) => c.hideable !== false)
+                      .map((c) => {
+                        const visible = !hidden.includes(c.key);
+                        return (
+                          <DropdownMenu.CheckboxItem
+                            key={c.key}
+                            checked={visible}
+                            // The last column on screen stays: a table needs at least one.
+                            disabled={visible && shown.length === 1}
+                            onSelect={(event) => event.preventDefault()}
+                            onCheckedChange={(on) => setHidden(on ? hidden.filter((k) => k !== c.key) : [...hidden, c.key])}
+                          >
+                            {columnName(c)}
+                          </DropdownMenu.CheckboxItem>
+                        );
+                      })}
+                  </DropdownMenu.Content>
+                </DropdownMenu>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -185,7 +235,7 @@ export function DataTable<T>({
       ) : null}
 
       <Table
-        columns={columns}
+        columns={shown}
         data={paged}
         rowKey={rowKey}
         caption={caption}

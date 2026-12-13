@@ -164,3 +164,45 @@
 .ui-table__sort:hover .ui-table__sort-icon { opacity: 0.5; }
 .ui-table__sort-icon[data-active] { opacity: 1 !important; color: var(--ui-color-accent-text); }
 .ui-table__empty { padding: 0 !important; }
+.ui-table__caption > span { display: inline-block; position: sticky; inset-inline-start: var(--ui-space-4); }
+
+/* Table: resizable columns (fixed layout once a width is set), pinned first column, expandable and virtualised rows */
+.ui-table[data-layout='fixed'] { min-width: 100%; table-layout: fixed; }
+/* Fixed layout keeps the widths it measured, wrapping as before rather than truncating what wrapped in auto layout. */
+.ui-table[data-layout='fixed'] td { overflow-wrap: anywhere; }
+.ui-table[data-layout='fixed'] th { white-space: normal; }
+:where(.ui-table th[data-key]) { position: relative; }
+.ui-table__resize {
+  position: absolute; z-index: 1; inset-block: 0; inset-inline-end: -5px; width: 10px;
+  cursor: col-resize; touch-action: none;
+}
+.ui-table__resize::after {
+  content: ''; position: absolute; inset-block: 25%; inset-inline-start: 4px; width: 2px;
+  border-radius: var(--ui-radius-full); background: var(--ui-color-border-strong); opacity: 0;
+}
+.ui-table th:hover .ui-table__resize::after { opacity: 1; }
+/* Inset ring: it stays inside the header cell, so it hides with the column when that scrolls under a pinned one. */
+.ui-table .ui-table__resize:focus-visible { outline-offset: calc(-1 * var(--ui-focus-ring-width)); }
+.ui-table__resize:is(:hover, :active, :focus-visible)::after { inset-block: 4px; width: 3px; background: var(--ui-color-accent); opacity: 1; }
+.ui-table-wrap[data-pinned] [data-pinned] { position: sticky; z-index: 1; background: var(--ui-color-surface-raised); }
+.ui-table-wrap[data-pinned] th[data-pinned] { z-index: 2; background: var(--ui-color-surface-subtle); }
+.ui-table-wrap[data-pinned][data-sticky] th { z-index: 2; }
+.ui-table-wrap[data-pinned][data-sticky] th[data-pinned] { z-index: 3; }
+.ui-table-wrap[data-pinned] tbody tr:hover > [data-pinned] { background: var(--ui-color-surface-subtle); }
+.ui-table-wrap[data-pinned] tbody tr[data-selected] > [data-pinned] { background: var(--ui-color-accent-subtle); }
+.ui-table-wrap[data-pinned] [data-pinned='edge'] { box-shadow: inset -1px 0 0 var(--ui-color-border); }
+[dir='rtl'] .ui-table-wrap[data-pinned] [data-pinned='edge'] { box-shadow: inset 1px 0 0 var(--ui-color-border); }
+.ui-table__expand { width: 44px; padding-inline: var(--ui-space-2) 0 !important; }
+.ui-table__expand-button {
+  display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+  border: 0; border-radius: var(--ui-radius-sm); background: transparent; color: var(--ui-color-text-secondary); cursor: pointer;
+}
+.ui-table__expand-button:hover { background: var(--ui-color-surface-muted); color: var(--ui-color-text-primary); }
+.ui-table__expand-button:focus-visible { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: 1px; }
+.ui-table__expand-button svg { transition: rotate var(--ui-duration-fast) var(--ui-easing-standard); }
+[dir='rtl'] .ui-table__expand-button svg { rotate: 180deg; }
+.ui-table__expand-button[aria-expanded='true'] svg { rotate: 90deg; }
+.ui-table tbody tr[data-expanded] td { border-bottom-color: transparent; }
+.ui-table .ui-table__detail td { height: auto; padding-block: var(--ui-space-2) var(--ui-space-4); white-space: normal; }
+.ui-table__spacer td { padding: 0 !important; border: 0 !important; }
+.ui-table tbody .ui-table__spacer:hover { background: none; }

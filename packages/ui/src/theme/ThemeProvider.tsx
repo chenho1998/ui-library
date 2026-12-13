@@ -44,6 +44,11 @@ export interface Locale {
   browseFiles?: string;
   /** Rating: accessible label for each star, e.g. "3 of 5 stars". */
   ratingValue?: (value: number, max: number) => string;
+  /** Table and DataTable: the expand-column heading, each row's expand button, resize handles and the column menu. */
+  details?: string;
+  showDetails?: (name: string) => string;
+  resizeColumn?: (name: string) => string;
+  columns?: string;
   /** Charts (@chenho1998/ui/charts): the table-view toggle, and the hint read with a chart's name. */
   chartTable?: string;
   chartHint?: string;
