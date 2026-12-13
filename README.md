@@ -1,4 +1,4 @@
-# @yourorg/ui — component library
+# @chenho1998/ui — component library
 
 [![Live Storybook](https://img.shields.io/badge/Storybook-Live%20Preview-2c5df5?logo=storybook&logoColor=white)](https://chenho1998.github.io/ui-library/)
 
@@ -15,10 +15,10 @@ handling complex overlay, focus, keyboard and ARIA behaviour.
 
 | Package | What it is |
 | --- | --- |
-| `packages/tokens` → `@yourorg/tokens` | Token source (`src/tokens.json`), OKLCH palette generator, CSS variables + TS + Tailwind v4 preset (`@yourorg/tokens/tailwind.css`). The build **fails** if any text/background pair misses WCAG contrast. ([Design tokens](https://chenho1998.github.io/ui-library/?path=/docs/foundations-design-tokens--docs)) |
-| `packages/icons` → `@yourorg/icons` | Standalone, tree-shakeable 40-icon SVG set and `createIcon` helper (`sideEffects: false`), also re-exported by name from `@yourorg/ui`. ([Icons preview](https://chenho1998.github.io/ui-library/?path=/docs/foundations-icons--docs)) |
-| `packages/ui` → `@yourorg/ui` | Components, `ThemeProvider` (`dir` + `LOCALES`), `createTheme`, `withFont`, `withScaling`, `core.css`, `expressive.css`, `styles.css`. |
-| `apps/storybook` → `@yourorg/storybook` | Storybook 10 docs site: branded sidebar, interactive Theme Builder, templates, playgrounds, inline scheme/theme/density/font/RTL switchers, and Playwright visual regression suite. ([Live site](https://chenho1998.github.io/ui-library/)) |
+| `packages/tokens` → `@chenho1998/tokens` | Token source (`src/tokens.json`), OKLCH palette generator, CSS variables + TS + Tailwind v4 preset (`@chenho1998/tokens/tailwind.css`). The build **fails** if any text/background pair misses WCAG contrast. ([Design tokens](https://chenho1998.github.io/ui-library/?path=/docs/foundations-design-tokens--docs)) |
+| `packages/icons` → `@chenho1998/icons` | Standalone, tree-shakeable 40-icon SVG set and `createIcon` helper (`sideEffects: false`), also re-exported by name from `@chenho1998/ui`. ([Icons preview](https://chenho1998.github.io/ui-library/?path=/docs/foundations-icons--docs)) |
+| `packages/ui` → `@chenho1998/ui` | Components, `ThemeProvider` (`dir` + `LOCALES`), `createTheme`, `withFont`, `withScaling`, `core.css`, `expressive.css`, `styles.css`. |
+| `apps/storybook` → `@chenho1998/storybook` | Storybook 10 docs site: branded sidebar, interactive Theme Builder, templates, playgrounds, inline scheme/theme/density/font/RTL switchers, and Playwright visual regression suite. ([Live site](https://chenho1998.github.io/ui-library/)) |
 
 ## Quick start
 
@@ -28,7 +28,7 @@ Requires Node 22+ (see `.nvmrc`).
 pnpm install
 pnpm build            # tokens → icons → ui (contrast checks + minified CSS budget run here)
 pnpm lint             # ESLint (TypeScript, React hooks, jsx-a11y) and Stylelint
-pnpm typecheck        # tsc across @yourorg/icons, @yourorg/ui and @yourorg/storybook
+pnpm typecheck        # tsc across @chenho1998/icons, @chenho1998/ui and @chenho1998/storybook
 pnpm test             # 140 unit, interaction and axe accessibility tests
 pnpm size             # bundle-size budgets
 pnpm storybook        # http://localhost:6006
@@ -38,9 +38,13 @@ pnpm test:visual      # Playwright visual regression against built Storybook
 
 ## Using it in an app
 
+```bash
+pnpm add @chenho1998/ui    # also installs @chenho1998/tokens and @chenho1998/icons
+```
+
 ```tsx
-import '@yourorg/ui/styles.css';
-import { ThemeProvider, Toaster, Button, TextField, toast } from '@yourorg/ui';
+import '@chenho1998/ui/styles.css';
+import { ThemeProvider, Toaster, Button, TextField, toast } from '@chenho1998/ui';
 
 export function App() {
   return (
@@ -83,7 +87,7 @@ are outlined with `border-input`, which the token build keeps at 3:1 or more on 
 One theme switch restyles every component, in light and dark; there is nothing else to import or wrap ([compare all side by side](https://chenho1998.github.io/ui-library/?path=/story/getting-started-themes--gallery) · [full catalog & design review](docs/THEMES.md)):
 
 ```tsx
-import { ThemeProvider, pixelTheme } from '@yourorg/ui';
+import { ThemeProvider, pixelTheme } from '@chenho1998/ui';
 
 <ThemeProvider theme={pixelTheme}>…</ThemeProvider>
 ```
@@ -129,7 +133,7 @@ background).
 Any theme can use one font everywhere (except code) via `FONT_STACKS` (`inter`, `roboto`, `plusJakartaSans`, `dmSans`, `ibmPlexSans`, `spaceGrotesk`, `lora`, `openDyslexic`, `system`, `jetbrainsMono`, plus the expressive theme faces):
 
 ```tsx
-import { FONT_STACKS, withFont, animeTheme } from '@yourorg/ui';
+import { FONT_STACKS, withFont, animeTheme } from '@chenho1998/ui';
 
 <ThemeProvider theme={withFont(undefined, FONT_STACKS.roboto)}>…</ThemeProvider>
 <ThemeProvider theme={withFont(animeTheme, FONT_STACKS.openDyslexic, { displayWeight: 700 })}>…</ThemeProvider>
@@ -151,7 +155,7 @@ Overlays portal into the `ThemeProvider` root, so dialogs and menus inherit the 
 
 | Category | Components | Preview |
 | --- | --- | --- |
-| Foundations | Design tokens (`@yourorg/tokens`), `ThemeProvider`, `createTheme`, `withFont`, `withScaling`, 8 themes (Default + 7 built-in presets), `@yourorg/icons` (40 icons + `createIcon`) | [Design tokens](https://chenho1998.github.io/ui-library/?path=/docs/foundations-design-tokens--docs) · [Icons](https://chenho1998.github.io/ui-library/?path=/docs/foundations-icons--docs) · [Themes](https://chenho1998.github.io/ui-library/?path=/story/getting-started-themes--gallery) |
+| Foundations | Design tokens (`@chenho1998/tokens`), `ThemeProvider`, `createTheme`, `withFont`, `withScaling`, 8 themes (Default + 7 built-in presets), `@chenho1998/icons` (40 icons + `createIcon`) | [Design tokens](https://chenho1998.github.io/ui-library/?path=/docs/foundations-design-tokens--docs) · [Icons](https://chenho1998.github.io/ui-library/?path=/docs/foundations-icons--docs) · [Themes](https://chenho1998.github.io/ui-library/?path=/story/getting-started-themes--gallery) |
 | Inputs & Actions | [Button](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-button--docs), IconButton, CopyButton, SplitButton, ButtonGroup, Link, Field, Fieldset, TextField, PasswordField, Textarea, [TagInput](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-taginput--docs), Checkbox, RadioGroup, Switch, Select, Slider, NumberField, Combobox (single, multiple, async), DatePicker (+ Calendar), DateRangePicker, TimePicker, [ColorPicker](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-colorpicker--docs), [SegmentedControl](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-segmentedcontrol--docs), ToggleGroup, [PinInput](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-pininput--docs), [FileUpload](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-fileupload--docs), [Rating](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-rating--docs) | [Button](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-button--docs) · [Text & Forms](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-text-forms--docs) · [TagInput](https://chenho1998.github.io/ui-library/?path=/docs/inputs-actions-taginput--docs) |
 | Data Display | [DataTable](https://chenho1998.github.io/ui-library/?path=/docs/data-display-datatable--docs), [Charts](https://chenho1998.github.io/ui-library/?path=/docs/data-display-charts--docs) (Sparkline, ProgressCircle, BarList, Meter), [CodeBlock](https://chenho1998.github.io/ui-library/?path=/docs/data-display-codeblock--docs) (+ Code), [Carousel](https://chenho1998.github.io/ui-library/?path=/docs/data-display-carousel--docs), Card, Blockquote, Avatar (+ AvatarGroup), Badge, Tag, Accordion, Table, EmptyState, [Timeline](https://chenho1998.github.io/ui-library/?path=/docs/data-display-timeline--docs), [TreeView](https://chenho1998.github.io/ui-library/?path=/docs/data-display-treeview--docs), [Stat](https://chenho1998.github.io/ui-library/?path=/docs/data-display-stat--docs), [DescriptionList](https://chenho1998.github.io/ui-library/?path=/docs/data-display-descriptionlist--docs) | [DataTable](https://chenho1998.github.io/ui-library/?path=/docs/data-display-datatable--docs) · [Charts](https://chenho1998.github.io/ui-library/?path=/docs/data-display-charts--docs) · [CodeBlock](https://chenho1998.github.io/ui-library/?path=/docs/data-display-codeblock--docs) |
 | Feedback | [Banner](https://chenho1998.github.io/ui-library/?path=/docs/feedback-banner--docs), Alert (soft, outline, accent), Toast (`toast()` + `.info`/`.success`/`.warning`/`.error`/`.promise` + `<Toaster />`), Spinner, Progress, Skeleton | [Banner](https://chenho1998.github.io/ui-library/?path=/docs/feedback-banner--docs) · [Alerts & Toasts](https://chenho1998.github.io/ui-library/?path=/docs/feedback-alerts-toasts--docs) |
@@ -184,4 +188,16 @@ Overlays portal into the `ThemeProvider` root, so dialogs and menus inherit the 
 ## Releasing
 
 Every PR that changes a package runs `pnpm changeset`. On `main`, the Changesets action opens a release PR; merging it
-publishes `@yourorg/tokens`, `@yourorg/icons`, and `@yourorg/ui` together and updates their changelogs.
+publishes `@chenho1998/tokens`, `@chenho1998/icons`, and `@chenho1998/ui` together, as public packages, and updates
+their changelogs.
+
+Publishing is off until two one-time settings exist in the GitHub repository (Settings → Secrets and variables →
+Actions):
+
+1. A repository **secret** `NPM_TOKEN`: an npm automation or granular access token that can publish to the
+   `@chenho1998` scope.
+2. A repository **variable** `ENABLE_RELEASE` set to `true`.
+
+## License
+
+[MIT](LICENSE)

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { DatePicker, DateRangePicker, Grid, TimePicker } from '@yourorg/ui';
+import { DatePicker, DateRangePicker, Grid, TimePicker } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Inputs & Actions/Date & Time Pickers', parameters: { controls: { disable: true } } } satisfies Meta;

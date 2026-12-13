@@ -1,0 +1,33 @@
+# @chenho1998/icons
+
+A tree-shakeable set of 40 SVG icons for React, plus a `createIcon` helper for making your own. The same icons are
+re-exported by name from [`@chenho1998/ui`](https://www.npmjs.com/package/@chenho1998/ui).
+
+**[Icons in Storybook](https://chenho1998.github.io/ui-library/?path=/docs/foundations-icons--docs)** ·
+[Source](https://github.com/chenho1998/ui-library/tree/main/packages/icons)
+
+## Install
+
+```bash
+pnpm add @chenho1998/icons
+```
+
+Requires React 18.2 or 19. You don't need to install it separately if you use `@chenho1998/ui`.
+
+## Use
+
+```tsx
+import { SearchIcon, createIcon } from '@chenho1998/icons';
+
+<SearchIcon />;                   // decorative: hidden from assistive tech
+<SearchIcon label="Search" />;    // meaningful: role="img" with an accessible name
+<SearchIcon size="lg" />;         // sizes, or a number in px
+
+const SparkIcon = createIcon('SparkIcon', <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z" />);
+```
+
+Icons draw a 24 × 24 stroke in `currentColor`, so they take the surrounding text colour.
+
+## License
+
+MIT

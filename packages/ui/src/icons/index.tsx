@@ -1,4 +1,4 @@
-// Icons live in the standalone @yourorg/icons package and are re-exported by name here to preserve tree-shaking.
+// Icons live in the standalone @chenho1998/icons package and are re-exported by name here to preserve tree-shaking.
 export {
   createIcon,
   type IconProps,
@@ -42,4 +42,4 @@ export {
   EyeOffIcon,
   ExternalLinkIcon,
   RefreshIcon,
-} from '@yourorg/icons';
+} from '@chenho1998/icons';

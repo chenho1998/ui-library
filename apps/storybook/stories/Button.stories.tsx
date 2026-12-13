@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, ButtonGroup, CopyButton, DropdownMenu, IconButton, Link, MoreIcon, PlusIcon, SplitButton, Stack, Text, Tooltip, toast } from '@yourorg/ui';
+import { Button, ButtonGroup, CopyButton, DropdownMenu, IconButton, Link, MoreIcon, PlusIcon, SplitButton, Stack, Text, Tooltip, toast } from '@chenho1998/ui';
 import { DemoFrame } from './PreviewKit';
 
 const meta = {
@@ -192,12 +192,12 @@ export const CopyButtons: Story = {
       description="One-click clipboard copy with checkmark feedback, customisable labels and polite ARIA live confirmation."
       badge="v0.4"
       maxWidth={680}
-      code={`<CopyButton value="pnpm add @yourorg/ui" label="Copy command" variant="solid" tone="accent" />
+      code={`<CopyButton value="pnpm add @chenho1998/ui" label="Copy command" variant="solid" tone="accent" />
 <CopyButton value="https://chenho1998.github.io/ui-library/" label="Copy URL" />
 <CopyButton value="pk_live_98a7bc65d4" aria-label="Copy API key" />`}
     >
       <Stack direction="row" gap={3} align="center" wrap>
-        <CopyButton value="pnpm add @yourorg/ui" label="Copy command" variant="solid" tone="accent" />
+        <CopyButton value="pnpm add @chenho1998/ui" label="Copy command" variant="solid" tone="accent" />
         <CopyButton value="https://chenho1998.github.io/ui-library/" label="Copy URL" />
         <CopyButton value="pk_live_98a7bc65d4" aria-label="Copy API key" />
       </Stack>

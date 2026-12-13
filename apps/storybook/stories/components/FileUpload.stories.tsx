@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { FileUpload, toast } from '@yourorg/ui';
+import { FileUpload, toast } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Inputs & Actions/FileUpload', parameters: { controls: { disable: true } } } satisfies Meta;

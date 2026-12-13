@@ -2,7 +2,7 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Badge, BarList, Card, Grid, ProgressCircle, Sparkline, Stack, Stat, Text, type SparklineProps,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const SERIES = [38, 42, 40, 51, 49, 62, 58, 71, 68, 84, 81, 96];

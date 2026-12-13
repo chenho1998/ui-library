@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, Rating, Stack, Text, toast } from '@yourorg/ui';
+import { Badge, Rating, Stack, Text, toast } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Inputs & Actions/Rating', parameters: { controls: { disable: true } } } satisfies Meta;

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Alert, Badge, Button, Card, Heading, Progress, Stack, Switch, Text, TextField, ThemeProvider, animeTheme, brutalistTheme,
   editorialTheme, neonTheme, pixelTheme, sketchTheme, terminalTheme, withFont, withScaling, type ColorScheme, type Theme,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 import { resolveStorybookScaling, resolveStorybookTheme, storybookFonts } from './themeConfig';
 
 const meta = {

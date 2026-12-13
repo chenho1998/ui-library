@@ -15,8 +15,8 @@ const config: StorybookConfig = {
     cfg.resolve ??= {};
     cfg.resolve.alias = {
       ...(cfg.resolve.alias as Record<string, string>),
-      '@yourorg/ui': uiSrc,
-      '@yourorg/icons': iconsSrc,
+      '@chenho1998/ui': uiSrc,
+      '@chenho1998/icons': iconsSrc,
     };
     return cfg;
   },

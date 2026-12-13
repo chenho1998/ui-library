@@ -7,16 +7,16 @@
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
-    "build": "pnpm --filter @yourorg/tokens build && pnpm --filter @yourorg/icons build && pnpm --filter @yourorg/ui build",
-    "test": "pnpm --filter @yourorg/ui test",
-    "typecheck": "pnpm --filter @yourorg/icons typecheck && pnpm --filter @yourorg/ui typecheck && pnpm --filter @yourorg/storybook typecheck",
+    "build": "pnpm --filter @chenho1998/tokens build && pnpm --filter @chenho1998/icons build && pnpm --filter @chenho1998/ui build",
+    "test": "pnpm --filter @chenho1998/ui test",
+    "typecheck": "pnpm --filter @chenho1998/icons typecheck && pnpm --filter @chenho1998/ui typecheck && pnpm --filter @chenho1998/storybook typecheck",
     "lint": "eslint . && stylelint \"packages/**/*.css\"",
-    "storybook": "pnpm --filter @yourorg/storybook dev",
-    "build-storybook": "pnpm --filter @yourorg/storybook build",
-    "test:visual": "pnpm --filter @yourorg/storybook test:visual",
-    "test:visual:update": "pnpm --filter @yourorg/storybook test:visual:update",
+    "storybook": "pnpm --filter @chenho1998/storybook dev",
+    "build-storybook": "pnpm --filter @chenho1998/storybook build",
+    "test:visual": "pnpm --filter @chenho1998/storybook test:visual",
+    "test:visual:update": "pnpm --filter @chenho1998/storybook test:visual:update",
     "changeset": "changeset",
-    "size": "pnpm --filter @yourorg/ui size"
+    "size": "pnpm --filter @chenho1998/ui size"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

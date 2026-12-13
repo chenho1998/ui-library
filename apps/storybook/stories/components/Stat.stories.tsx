@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Card, ChartIcon, CheckIcon, Grid, SettingsIcon, Stat, UsersIcon } from '@yourorg/ui';
+import { Card, ChartIcon, CheckIcon, Grid, SettingsIcon, Stat, UsersIcon } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Data Display/Stat', parameters: { controls: { disable: true } } } satisfies Meta;

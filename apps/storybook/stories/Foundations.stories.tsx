@@ -1,9 +1,9 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { tokens, STEPS } from '@yourorg/tokens';
+import { tokens, STEPS } from '@chenho1998/tokens';
 import {
   Badge, Card, FONT_STACKS, Grid, Heading, SearchIcon, SegmentedControl, Stack, Text, TextField, toast,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 
 const meta = {
   title: 'Foundations/Design tokens',

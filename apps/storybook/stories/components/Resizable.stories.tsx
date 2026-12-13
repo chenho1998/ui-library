@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, Box, FolderIcon, Heading, Resizable, Stack, Text, TreeView } from '@yourorg/ui';
+import { Badge, Box, FolderIcon, Heading, Resizable, Stack, Text, TreeView } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = {

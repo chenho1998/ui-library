@@ -9,7 +9,7 @@ export { animeTheme, pixelTheme, brutalistTheme, sketchTheme, neonTheme, editori
 
 // Layout and type
 export * from './layout';
-// Icons (from @yourorg/icons; named re-exports preserve full tree-shaking)
+// Icons (from @chenho1998/icons; named re-exports preserve full tree-shaking)
 export {
   createIcon,
   type IconProps,
@@ -20,7 +20,7 @@ export {
   CalendarIcon, MoreIcon, InboxIcon,
   HomeIcon, SettingsIcon, UsersIcon, FolderIcon, FileIcon, ChartIcon, BellIcon, ClockIcon, UploadIcon, StarIcon, MenuIcon, PanelLeftIcon,
   CopyIcon, TrashIcon, EditIcon, FilterIcon, SunIcon, MoonIcon, EyeIcon, EyeOffIcon, ExternalLinkIcon, RefreshIcon,
-} from '@yourorg/icons';
+} from '@chenho1998/icons';
 // Actions
 export * from './actions';
 // Forms

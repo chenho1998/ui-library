@@ -1,12 +1,12 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { contrast, generatePalette } from '@yourorg/tokens';
+import { contrast, generatePalette } from '@chenho1998/tokens';
 import {
   Alert, Avatar, Badge, Card, Code, CodeBlock, ColorPicker, DropdownMenu, FONT_STACKS, Grid, Heading,
   LOCALES, MoonIcon, Pagination, PasswordField, ProgressCircle, SegmentedControl, Sparkline, SplitButton, Stack, Stat,
   SunIcon, Tabs, TagInput, Text, ThemeProvider, createTheme, useTheme, withFont, type ColorScheme, type Direction,
   type LocaleKey,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 
 const meta = {
   title: 'Getting Started/Theme Builder',
@@ -64,8 +64,8 @@ export const Builder: Story = {
       [brandScale, brand],
     );
 
-    const tsSnippet = `import '@yourorg/ui/core.css';
-import { ThemeProvider, createTheme${fontKey !== 'default' ? ', withFont, FONT_STACKS' : ''}${localeKey !== 'en' ? ', LOCALES' : ''} } from '@yourorg/ui';
+    const tsSnippet = `import '@chenho1998/ui/core.css';
+import { ThemeProvider, createTheme${fontKey !== 'default' ? ', withFont, FONT_STACKS' : ''}${localeKey !== 'en' ? ', LOCALES' : ''} } from '@chenho1998/ui';
 
 const baseTheme = createTheme({
   brand: '${brand}',
@@ -91,10 +91,10 @@ export function AppRoot({ children }: { children: React.ReactNode }) {
   --ui-radius-lg: ${RADIUS_PRESETS[radiusKey].lg};${radiusKey === 'pill' ? '\n  --ui-button-radius: 9999px;\n  --ui-input-radius: 9999px;' : ''}
 }`;
 
-    const tailwindSnippet = `/* app.css — Tailwind CSS v4 + @yourorg/tokens */
+    const tailwindSnippet = `/* app.css — Tailwind CSS v4 + @chenho1998/tokens */
 @import "tailwindcss";
-@import "@yourorg/ui/core.css";
-@import "@yourorg/tokens/tailwind.css";
+@import "@chenho1998/ui/core.css";
+@import "@chenho1998/tokens/tailwind.css";
 
 /* Use semantic token utilities anywhere:
    bg-ui-accent text-ui-text-on-accent rounded-ui-md shadow-ui-sm */`;
@@ -321,7 +321,7 @@ export function AppRoot({ children }: { children: React.ReactNode }) {
               <Tabs.Content value="tw">
                 <Stack gap={3}>
                   <Alert tone="info" variant="outline" title="Zero-duplication Tailwind v4 bridge">
-                    Import <Code>@yourorg/tokens/tailwind.css</Code> to expose every <Code>--ui-*</Code> variable as native Tailwind utilities.
+                    Import <Code>@chenho1998/tokens/tailwind.css</Code> to expose every <Code>--ui-*</Code> variable as native Tailwind utilities.
                   </Alert>
                   <CodeBlock language="css" title="app.css" code={tailwindSnippet} showLineNumbers />
                 </Stack>

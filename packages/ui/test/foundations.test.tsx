@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { contrast, tokens } from '@yourorg/tokens';
+import { contrast, tokens } from '@chenho1998/tokens';
 import { Alert, Avatar, AvatarGroup, Grid, ThemeProvider, animeTheme, createTheme, withFont, withScaling, FONT_STACKS } from '../src';
 import { axeViolations, renderUI } from './utils';
 

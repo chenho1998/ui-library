@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Button, Checkbox, Combobox, DatePicker, Fieldset, Grid, NumberField, PasswordField, Radio, RadioGroup, SearchIcon,
   Select, Slider, Stack, Switch, TextField, Textarea, type ComboboxOption,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 import { DemoFrame } from './PreviewKit';
 
 const meta = {

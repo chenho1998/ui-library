@@ -1,5 +1,5 @@
 ---
-'@yourorg/ui': minor
+'@chenho1998/ui': minor
 ---
 
 Align the built-in themes with their personality designs:

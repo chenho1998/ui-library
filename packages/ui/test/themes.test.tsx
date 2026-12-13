@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { contrast, semanticRefs, tokens } from '@yourorg/tokens';
+import { contrast, semanticRefs, tokens } from '@chenho1998/tokens';
 import {
   Button, FONT_STACKS, ThemeProvider, animeTheme, brutalistTheme, createTheme, editorialTheme, neonTheme, pixelTheme, sketchTheme,
   terminalTheme, withFont, type Theme,

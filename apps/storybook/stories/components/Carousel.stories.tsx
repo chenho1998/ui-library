@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Badge, Card, Carousel, ChartIcon, CheckIcon, Heading, SettingsIcon, Stack, SunIcon, Text,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = {

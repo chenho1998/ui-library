@@ -61,7 +61,7 @@ v0.4 refreshes the default look. No props were removed; each visual change below
 - **Forms**: <a href="?path=/docs/inputs-actions-taginput--docs" target="_top"><code>TagInput</code></a>, <a href="?path=/docs/inputs-actions-text-forms--docs" target="_top"><code>PasswordField</code></a> (visibility toggle + 4-step strength meter), <a href="?path=/docs/inputs-actions-text-forms--docs" target="_top"><code>Fieldset</code></a>, and `clearable` + `onCreateOption` on <a href="?path=/docs/inputs-actions-text-forms--docs" target="_top"><code>Combobox</code></a>.
 - **Data Display & Charts**: <a href="?path=/docs/data-display-codeblock--docs" target="_top"><code>CodeBlock</code></a> &amp; <code>Code</code>, zero-dependency <a href="?path=/docs/data-display-charts--docs" target="_top"><code>Sparkline</code></a>, <a href="?path=/docs/data-display-charts--docs" target="_top"><code>ProgressCircle</code></a> &amp; <a href="?path=/docs/data-display-charts--docs" target="_top"><code>BarList</code></a>, <a href="?path=/docs/data-display-tables-cards--docs" target="_top"><code>AvatarGroup</code></a>, `Avatar` `status` presence dots, and `Blockquote`.
 - **Feedback & Navigation**: <a href="?path=/docs/feedback-alerts-toasts--docs" target="_top"><code>Meter</code></a> (`low` / `high` / `optimum` quota gauge), `Grid stretch`, vertical/icon/badge <a href="?path=/docs/navigation-layout-tabs-pagination--docs" target="_top"><code>Tabs</code></a>, and <a href="?path=/docs/navigation-layout-tabs-pagination--docs" target="_top"><code>Pagination</code></a> item-range summaries, `pageSizeOptions` &amp; `compact` mobile mode.
-- **Theming, Fonts, i18n & CSS**: `createTheme({ scaling })` &amp; `withScaling()`, 6 new `FONT_STACKS` (`roboto`, `plusJakartaSans`, `dmSans`, `ibmPlexSans`, `lora`, `jetbrainsMono`), `ThemeProvider` `dir="rtl"` + `LOCALES` (`en`, `zh`, `ja`, `es`, `ar`), modular `@yourorg/ui/core.css` + `@yourorg/ui/expressive.css`, and `@yourorg/tokens/tailwind.css` — explore them in the <a href="?path=/story/getting-started-theme-builder--builder" target="_top">Interactive Theme Builder</a>.
+- **Theming, Fonts, i18n & CSS**: `createTheme({ scaling })` &amp; `withScaling()`, 6 new `FONT_STACKS` (`roboto`, `plusJakartaSans`, `dmSans`, `ibmPlexSans`, `lora`, `jetbrainsMono`), `ThemeProvider` `dir="rtl"` + `LOCALES` (`en`, `zh`, `ja`, `es`, `ar`), modular `@chenho1998/ui/core.css` + `@chenho1998/ui/expressive.css`, and `@chenho1998/tokens/tailwind.css` — explore them in the <a href="?path=/story/getting-started-theme-builder--builder" target="_top">Interactive Theme Builder</a>.
 
 ## Upgrading to v0.3
 
@@ -69,19 +69,19 @@ v0.4 refreshes the default look. No props were removed; each visual change below
 
 Workspace tooling (Vitest 5, Stylelint 18, ESLint 10) now requires **Node 22.22.2+**, **24.15+**, or **26+**. Run `nvm use` in the repo root to pick up `.nvmrc` (`22`). Runtime browser support for published packages is unchanged (ES2020+, React 18.2+ or React 19).
 
-### 2. Standalone `@yourorg/icons` package
+### 2. Standalone `@chenho1998/icons` package
 
-Icons now live in their own tree-shakeable package, `@yourorg/icons` (40 icons + `createIcon`, `sideEffects: false`) — <a href="?path=/docs/foundations-icons--docs" target="_top">browse the Icons gallery</a>.
+Icons now live in their own tree-shakeable package, `@chenho1998/icons` (40 icons + `createIcon`, `sideEffects: false`) — <a href="?path=/docs/foundations-icons--docs" target="_top">browse the Icons gallery</a>.
 
-- **No breaking change**: Every icon and `createIcon` is still re-exported by name from `@yourorg/ui`.
-- **Recommended for apps that only want icons**: install `@yourorg/icons` directly:
+- **No breaking change**: Every icon and `createIcon` is still re-exported by name from `@chenho1998/ui`.
+- **Recommended for apps that only want icons**: install `@chenho1998/icons` directly:
 
 ```tsx
 // Still works:
-import { CheckIcon, PlusIcon } from '@yourorg/ui';
+import { CheckIcon, PlusIcon } from '@chenho1998/ui';
 
 // Lighter if you don't need full UI components:
-import { CheckIcon, PlusIcon } from '@yourorg/icons';
+import { CheckIcon, PlusIcon } from '@chenho1998/icons';
 ```
 
 ### 3. Lighter `ScrollArea`, `Avatar`, and `Progress`
@@ -137,7 +137,7 @@ import { CheckIcon, PlusIcon } from '@yourorg/icons';
     </tr>
     <tr>
       <td>Inline <code>&lt;svg&gt;</code> icons</td>
-      <td><a href="?path=/docs/foundations-icons--docs" target="_top"><code>@yourorg/icons</code></a> or <code>createIcon('MyIcon', &lt;path … /&gt;)</code></td>
+      <td><a href="?path=/docs/foundations-icons--docs" target="_top"><code>@chenho1998/icons</code></a> or <code>createIcon('MyIcon', &lt;path … /&gt;)</code></td>
     </tr>
   </tbody>
 </table>

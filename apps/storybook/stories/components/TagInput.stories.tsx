@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Grid, Stack, TagInput, Text } from '@yourorg/ui';
+import { Grid, Stack, TagInput, Text } from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = {

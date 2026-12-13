@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Button, ChartIcon, CommandPalette, FileIcon, HomeIcon, Kbd, PlusIcon, SearchIcon, SettingsIcon, Stack, Text, UsersIcon,
   toast, type CommandItem,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 import { DemoFrame } from '../PreviewKit';
 
 const meta = { title: 'Overlays & Utilities/CommandPalette', parameters: { controls: { disable: true } } } satisfies Meta;

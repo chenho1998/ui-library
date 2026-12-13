@@ -4,7 +4,7 @@ import {
   Alert, AlertDialog, Avatar, Badge, Breadcrumbs, Button, Card, ColorPicker, Container, Divider, Grid, Heading,
   MoonIcon, Progress, Radio, RadioGroup, SegmentedControl, Select, Stack, SunIcon, Switch, Tabs, Text, TextField,
   Textarea, ThemeProvider, createTheme, toast, useTheme,
-} from '@yourorg/ui';
+} from '@chenho1998/ui';
 
 const meta = {
   title: 'Templates/Settings Page',
