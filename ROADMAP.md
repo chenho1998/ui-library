@@ -5,19 +5,10 @@ link to the pull request.
 
 ## Upcoming
 
-### Release
-
-- [ ] **Publish the first release to npm.** The packages are named `@chenho1998/*`, publish as public, and ship an MIT
-      license. Still to do in the GitHub repository settings: add the `NPM_TOKEN` secret and set the
-      `ENABLE_RELEASE=true` variable. Because unreleased changesets are pending, `changesets/action` first opens a
-      "Version Packages" pull request that bumps the packages to `0.5.0`; merging it publishes them.
-
-### Visual tests
-
-- [ ] **Regenerate the macOS visual baselines** for `themes-gallery-light`, `themes-gallery-dark` and
-      `app-shell-anime` on a Mac with `pnpm test:visual:update`. The Linux baselines CI uses are current; the
-      `-darwin` copies still show the themes from before
-      [#10](https://github.com/chenho1998/ui-library/pull/10).
+The v0.5 work is planned item by item, with what "done" means for each, in [docs/PLAN.md](docs/PLAN.md):
+theme coverage for every component, Linux-only visual baselines, a `@chenho1998/ui/charts` entry point, the first npm
+release, and the components other libraries have that this one lacks (forms, charts, navigation menu, Toggle,
+AspectRatio, hooks, icons, DataTable upgrades, selectable cards, sortable lists, inline editing and images).
 
 ## Recently done
 

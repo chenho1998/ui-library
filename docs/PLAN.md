@@ -1,0 +1,85 @@
+# v0.5 plan: theme coverage, release readiness and component gaps
+
+This plan comes from a review of `main` at `fd8498c` (13 Dec 2026):
+
+- **Health:** lint, typecheck, 140 tests, size budgets, the Storybook build and CI on `main` all pass. Nothing is
+  published to npm yet.
+- **Themes:** the expressive theme stylesheet (`packages/ui/src/styles/expressive.css`) never targets PinInput,
+  SegmentedControl, Menubar, Collapsible, Fieldset, Kbd or the FileUpload drop zone, so under every built-in theme
+  they keep the default look while the inputs and cards around them change.
+- **Gaps:** compared with shadcn/ui, Radix Themes, Mantine, Chakra, MUI, Ant Design and React Aria, the library has
+  no form-level state, no full charts, no top navigation menu, no Toggle or AspectRatio, few hooks, a basic DataTable,
+  and 40 icons.
+
+Each item lists what "done" means. When an item is finished it is ticked and gets a **Verified** line that records
+how it was checked. Items marked **(you)** need a repository owner and cannot be done from a pull request.
+
+## Phase 1: Theme coverage (before the first npm release)
+
+- [ ] **1. Theme the components the expressive stylesheet misses.** PinInput boxes, SegmentedControl, Menubar,
+      Collapsible, Fieldset, Kbd and the FileUpload drop zone get the theme's outline width, ink colour and offset
+      shadow; Checkbox, Radio and the Slider thumb get the theme's hard shadow instead of the default soft one.
+      *Done when* every one of them has the same outline as a TextField under each of the 7 built-in themes.
+- [ ] **2. Guard theme coverage with tests.** A *Theme coverage* story renders every control and surface; a
+      Playwright spec loads it under every built-in theme and fails if any control or surface is missing the
+      theme's outline; visual snapshots of the story are taken under each theme.
+      *Done when* the spec fails on `main`'s CSS and passes after item 1.
+
+## Phase 2: Release readiness
+
+- [ ] **3. Keep one set of visual baselines (Linux).** Remove the `-darwin` snapshots, drop the platform from the
+      snapshot path, skip the visual suite with an explanation on other platforms, and add an on-demand workflow
+      that regenerates the Linux baselines in CI.
+      *Done when* no `-darwin` file is left and the suite passes on Linux.
+- [ ] **4. Ship big optional features as their own entry point.** Add `@chenho1998/ui/charts` (its own JS entry, its
+      own `charts.css`, also bundled into `styles.css`), give each new heavy component a size budget, and only raise
+      the "Everything" budget by what the main entry actually grows.
+      *Done when* `import { LineChart } from '@chenho1998/ui/charts'` builds, gets `'use client'`, and has a budget.
+- [ ] **5. Publish 0.5.0 to npm (you).** Add the `NPM_TOKEN` repository secret, set the `ENABLE_RELEASE` variable to
+      `true`, merge this work, then merge the "Version Packages" pull request the release job opens.
+
+## Phase 3: Small additions
+
+- [ ] **6. `Toggle`:** a single pressed/not-pressed button (`aria-pressed`), sizes and variants like ToggleGroup.
+- [ ] **7. `AspectRatio`:** keeps media at a fixed ratio.
+- [ ] **8. Hooks:** `useDisclosure`, `useMediaQuery`, `useClipboard` and `useDebouncedValue`; `CopyButton` uses
+      `useClipboard`.
+- [ ] **9. Icons:** add ArrowLeft, ArrowRight, Download, Mail, Lock, User, LogOut, Link, Heart, GripVertical, Image
+      and Globe (40 → 52), and document how to use another icon set with the library's sizes.
+
+## Phase 4: Larger components
+
+- [ ] **10. Forms:** `useForm` (values, per-field and whole-form validation, sync or async, touched state,
+      submit handling, reset) and `Form` (renders `<form noValidate>`, moves focus to the first invalid field on
+      submit). Fields are wired with `form.getInputProps(name)`.
+- [ ] **11. `NavigationMenu`:** a top navigation bar with dropdown panels (Radix Navigation Menu), keyboard and
+      screen-reader support, themed like the other menus.
+- [ ] **12. Charts (`@chenho1998/ui/charts`):** `LineChart`, `AreaChart`, `BarChart` and `DonutChart` in SVG, with
+      axes, grid lines, legend, keyboard-reachable tooltips, a screen-reader data table, and colours from tokens.
+- [ ] **13. DataTable upgrades:** column visibility menu, column resizing, sticky header and pinned first column,
+      expandable rows, and virtualised rows for large unpaginated data.
+
+## Phase 5: Medium additions
+
+- [ ] **14. `CheckboxCard` and `RadioCard`:** large selectable cards for plans and settings.
+- [ ] **15. `SortableList`:** drag to reorder, with a keyboard alternative (Space to pick up, arrows to move, Space
+      to drop, Escape to cancel) and screen-reader announcements.
+- [ ] **16. `Editable`:** inline text that turns into an input; Enter saves, Escape cancels.
+- [ ] **17. `Image`:** shows a fallback when the image fails and a skeleton while it loads.
+
+## Phase 6: Accessibility
+
+- [ ] **18. Screen-reader test scripts.** `docs/SCREEN_READER_TESTING.md` lists what to check per component with
+      NVDA, JAWS, VoiceOver and TalkBack. Running the passes is a manual job for the team **(you)**.
+
+## Phase 7: Wrap-up
+
+- [ ] **19. Docs and release notes:** README counts and measurements, Storybook docs pages and sidebar order,
+      changesets, and the roadmap.
+- [ ] **20. Final check of every item**, one by one, with the results recorded here.
+
+## Not planned
+
+These exist in one or two of the libraries above but are niche, heavy, or better served by a dedicated package:
+guided tours (Ant Design Tour), Cascader, Transfer, TreeSelect, QR code, watermark, a rich-text editor and a full
+event calendar.
