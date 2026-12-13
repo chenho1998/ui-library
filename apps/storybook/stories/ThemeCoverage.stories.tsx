@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Accordion, Alert, Avatar, Badge, Banner, Button, Card, Checkbox, CheckboxCard, CodeBlock, Collapsible, Combobox, DatePicker, Editable, Fieldset,
-  FileUpload, Grid, Heading, Kbd, Menubar, NavigationMenu, NumberField, Pagination, PasswordField, PinInput, Progress, Radio, RadioCardGroup, RadioGroup,
+  FileUpload, Grid, Heading, Image, Kbd, Menubar, NavigationMenu, NumberField, Pagination, PasswordField, PinInput, Progress, Radio, RadioCardGroup, RadioGroup,
   SegmentedControl, Select, Sidebar, Slider, SortableList, Stack, Stepper, Switch, Table, Tabs, Tag, TagInput, Text, Textarea, TextField,
   TimePicker, Toggle, ToggleGroup, HomeIcon, InboxIcon,
 } from '@chenho1998/ui';
@@ -32,6 +32,9 @@ const steps = [
   { title: 'Workspace', description: 'Name' },
   { title: 'Launch', description: 'Publish' },
 ];
+
+const SCENE =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90'%3E%3Crect width='160' height='90' fill='%23cfe3ea'/%3E%3Ccircle cx='122' cy='26' r='12' fill='%23f6b27a'/%3E%3Cpath d='M0 90 50 38l26 26 22-18 62 44z' fill='%233f7c98'/%3E%3C/svg%3E";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -135,6 +138,11 @@ export const Coverage: Story = {
             <Text size="sm">Grouped fields.</Text>
           </Fieldset>
           <FileUpload label="File upload" />
+          <Grid columns={2} gap={3}>
+            {/* Inline picture and no src: neither touches the network, so the page stays deterministic. */}
+            <Image src={SCENE} alt="Harbour at dusk" ratio={16 / 9} />
+            <Image alt="Product photo" ratio={16 / 9} />
+          </Grid>
         </Section>
       </Grid>
 

@@ -164,7 +164,19 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
       click-away saving and cancelling; values line up with the labels beside them; no console errors. On the theme
       coverage page, open and closed, and the spec checks the open field takes the theme's control border. Everything
       budget 106 KB (105.2 measured).
-- [ ] **17. `Image`:** shows a fallback when the image fails and a skeleton while it loads.
+- [x] **17. `Image`:** shows a fallback when the image fails and a skeleton while it loads.
+      **Verified:** the frame holds its space (`ratio`, `height`, or 16:9 until the picture arrives), pulses a skeleton
+      while loading and fades the picture in; a picture the browser already has shows at once with no skeleton. A
+      failure tries `fallbackSrc` once, then shows a picture icon or your `fallback`, still named by `alt`; `alt=""`
+      keeps both hidden from screen readers. A new `src` starts over. 8 tests (each of those, axe while loading and
+      failed). In a browser, light and dark, LTR and RTL, and under brutalist, terminal and pixel: three 4:3 covers fill
+      their frames; with the network slowed, Reload shows skeletons in frames of the same size (cards do not move by a
+      pixel) and the pictures arrive; a dropped request shows the fallback at the same size; fallbackSrc, custom
+      fallback, `fit="contain"` and `radius="full"` (which follows the theme's full radius, square in the square
+      themes); no console errors besides the deliberate 404. Expressive themes frame a picture like their other
+      surfaces, except a cover directly inside a card, which the card already frames. On the theme coverage page
+      (loaded and failed), checked against the surface recipe. Sizes: core.css 17.44 KB (budget 17.5), styles.css
+      19.08 KB (budget raised to 19.5), Everything 105.7 KB (budget 106).
 
 ## Phase 6: Accessibility
 

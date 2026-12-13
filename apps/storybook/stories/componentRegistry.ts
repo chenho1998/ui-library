@@ -78,6 +78,7 @@ const NAV_ORDER: NavEntry[] = [
   { title: 'Data Display/SegmentedBar', category: 'Data Display', label: 'SegmentedBar', href: '?path=/docs/data-display-segmentedbar--docs' },
   { title: 'Data Display/CodeBlock', category: 'Data Display', label: 'CodeBlock', href: '?path=/docs/data-display-codeblock--docs' },
   { title: 'Data Display/Carousel', category: 'Data Display', label: 'Carousel', href: '?path=/docs/data-display-carousel--docs' },
+  { title: 'Data Display/Image', category: 'Data Display', label: 'Image', href: '?path=/docs/data-display-image--docs' },
   { title: 'Data Display/Tables & Cards', category: 'Data Display', label: 'Tables & Cards', href: '?path=/docs/data-display-tables-cards--docs' },
   { title: 'Data Display/DescriptionList', category: 'Data Display', label: 'DescriptionList', href: '?path=/docs/data-display-descriptionlist--docs' },
   { title: 'Data Display/Stat', category: 'Data Display', label: 'Stat', href: '?path=/docs/data-display-stat--docs' },
@@ -463,6 +464,20 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { name: '--ui-color-surface', kind: 'color', role: 'Previous / Next control fill' },
       { name: '--ui-color-border', kind: 'color', role: 'Control button border' },
       { name: '--ui-color-focus-ring', kind: 'color', role: 'Keyboard focus outline' },
+    ],
+  },
+
+  'Data Display/Image': {
+    packageName: '@chenho1998/ui',
+    since: 'v0.5',
+    sourcePath: 'packages/ui/src/data/Image.tsx',
+    cssPath: 'packages/ui/src/data/more.css',
+    imports: ['Image'],
+    summary: 'A picture in a frame that holds its space while it loads, shows a skeleton until the picture fades in, and falls back to fallbackSrc and then an icon (or your own content) if it fails. Screen readers hear the alt text either way.',
+    tokens: [
+      { name: '--ui-color-surface-muted', kind: 'color', role: 'Skeleton and fallback fill' },
+      { name: '--ui-color-text-secondary', kind: 'color', role: 'Fallback icon and text' },
+      { name: '--ui-radius-md', kind: 'radius', role: 'Default corner rounding (radius prop picks another step)' },
     ],
   },
 

@@ -20,7 +20,7 @@ const CONTROLS = [
 ];
 const SURFACES = [
   '.ui-card', '.ui-alert', '.ui-banner', '.ui-collapsible', ".ui-fieldset[data-variant='card']", '.ui-table-wrap', '.ui-codeblock',
-  '.ui-navigation-menu__content', '.ui-choice-card', '.ui-sortable__item',
+  '.ui-navigation-menu__content', '.ui-choice-card', '.ui-sortable__item', '.ui-image',
 ];
 /** Smaller bordered parts: their border uses the theme ink (side: which border to read). */
 const INKED: Array<{ selector: string; side: 'top' | 'inline-end' }> = [

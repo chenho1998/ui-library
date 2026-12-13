@@ -96,3 +96,17 @@
 .ui-sortable[data-dragging] .ui-sortable__handle { cursor: grabbing; }
 .ui-sortable__handle:disabled { cursor: not-allowed; opacity: 0.45; }
 .ui-sortable__content { flex: 1; min-width: 0; }
+
+/* Image: the frame keeps its space (ratio, height, or 16:9 until the picture arrives); the picture fades in over the
+   skeleton. A transparent picture shows what is behind it once loaded. */
+.ui-image { position: relative; display: block; overflow: hidden; inline-size: 100%; max-inline-size: 100%; }
+.ui-image:not([data-status='loaded']) { background: var(--ui-color-surface-muted); }
+.ui-image__img { display: block; inline-size: 100%; block-size: auto; transition: opacity var(--ui-duration-slow) var(--ui-easing-standard); }
+.ui-image[data-sized] .ui-image__img { position: absolute; inset: 0; block-size: 100%; }
+.ui-image[data-status='loading'] .ui-image__img { opacity: 0; }
+.ui-image__skeleton { position: absolute; inset: 0; border-radius: 0; }
+.ui-image__fallback {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: var(--ui-space-2);
+  color: var(--ui-color-text-secondary); font-size: var(--ui-text-sm); text-align: center;
+}
+.ui-image__icon { inline-size: min(32px, 40%); block-size: auto; }
