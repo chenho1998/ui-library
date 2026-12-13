@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { linuxOnly } from './platform';
+
+linuxOnly();
 
 interface VisualCase {
   name: string;

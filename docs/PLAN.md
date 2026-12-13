@@ -32,10 +32,15 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
 
 ## Phase 2: Release readiness
 
-- [ ] **3. Keep one set of visual baselines (Linux).** Remove the `-darwin` snapshots, drop the platform from the
+- [x] **3. Keep one set of visual baselines (Linux).** Remove the `-darwin` snapshots, drop the platform from the
       snapshot path, skip the visual suite with an explanation on other platforms, and add an on-demand workflow
       that regenerates the Linux baselines in CI.
       *Done when* no `-darwin` file is left and the suite passes on Linux.
+      **Verified:** 18 `-darwin` files removed and the `-linux` suffix dropped; the suite finds all 25 baselines on
+      Linux, and with the platform faked as macOS all 25 tests are skipped. `visual-baselines.yml` parses as YAML; it
+      can only really be tested by running it on GitHub. Two older baselines (`banner-tones-light`,
+      `app-shell-default`) differ from this container's rendering by 2–3% of pixels (fonts) but pass in CI, so they
+      were left alone.
 - [ ] **4. Ship big optional features as their own entry point.** Add `@chenho1998/ui/charts` (its own JS entry, its
       own `charts.css`, also bundled into `styles.css`), give each new heavy component a size budget, and only raise
       the "Everything" budget by what the main entry actually grows.

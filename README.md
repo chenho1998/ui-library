@@ -33,7 +33,7 @@ pnpm test             # 140 unit, interaction and axe accessibility tests
 pnpm size             # bundle-size budgets
 pnpm storybook        # http://localhost:6006
 pnpm build-storybook  # static build in apps/storybook/storybook-static
-pnpm test:visual      # Playwright visual regression against built Storybook
+pnpm test:visual      # Playwright visual regression against built Storybook (Linux only, see below)
 ```
 
 ## Using it in an app
@@ -184,6 +184,15 @@ Overlays portal into the `ThemeProvider` root, so dialogs and menus inherit the 
 - **Manual screen-reader passes** (NVDA, JAWS, VoiceOver, TalkBack) and an external accessibility audit are still to do; automated axe checks pass.
 - **Chromatic** is wired in `ci.yml` (`chromaui/action@v18`) and activates automatically once a `CHROMATIC_PROJECT_TOKEN` repository secret is added.
 - Figma library and Code Connect are design-side work and not part of this repo.
+
+## Visual tests
+
+`pnpm test:visual` compares screenshots of the built Storybook with the baselines in
+`apps/storybook/visual/__snapshots__`, and checks that every built-in theme restyles every component
+(`visual/theme-coverage.spec.ts`). There is one set of baselines, rendered on Linux like CI; on macOS and Windows the
+suite is skipped because text renders differently there. After an intended visual change, update the baselines on
+Linux with `pnpm test:visual:update`, or run the **Update visual baselines** workflow (Actions → Run workflow → your
+branch), which re-renders them on CI's runner and commits the ones that changed.
 
 ## Releasing
 

@@ -1,14 +1,13 @@
 import { defineConfig, devices } from '@playwright/test';
-import { existsSync } from 'node:fs';
 
 const port = Number(process.env.STORYBOOK_PORT ?? 6007);
 const baseURL = `http://127.0.0.1:${port}`;
-// Locally reuse system Chrome when installed so developers don't have to download Chromium first; CI uses Playwright Chromium.
-const useChromeChannel = !process.env.CI && process.platform === 'darwin' && existsSync('/Applications/Google Chrome.app');
 
 export default defineConfig({
   testDir: './visual',
-  snapshotPathTemplate: '{testDir}/__snapshots__/{arg}-{platform}{ext}',
+  // One set of baselines, rendered on Linux like CI. On other systems the suite is skipped (see visual/platform.ts);
+  // to update baselines from a Mac, run the "Update visual baselines" workflow on your branch.
+  snapshotPathTemplate: '{testDir}/__snapshots__/{arg}{ext}',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
@@ -29,10 +28,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-        ...(useChromeChannel ? { channel: 'chrome' } : {}),
-      },
+      use: { ...devices['Desktop Chrome'] },
     },
   ],
   webServer: {

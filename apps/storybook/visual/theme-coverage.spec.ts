@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { linuxOnly } from './platform';
+
+linuxOnly();
 
 /**
  * Checks that every built-in expressive theme restyles every control and surface, using the
