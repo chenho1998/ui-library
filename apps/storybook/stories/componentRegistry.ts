@@ -82,6 +82,7 @@ const NAV_ORDER: NavEntry[] = [
   { title: 'Navigation & Layout/Sidebar', category: 'Navigation & Layout', label: 'Sidebar', href: '?path=/docs/navigation-layout-sidebar--docs' },
   { title: 'Navigation & Layout/Stepper', category: 'Navigation & Layout', label: 'Stepper', href: '?path=/docs/navigation-layout-stepper--docs' },
   { title: 'Navigation & Layout/Menus', category: 'Navigation & Layout', label: 'Menus', href: '?path=/docs/navigation-layout-menus--docs' },
+  { title: 'Navigation & Layout/NavigationMenu', category: 'Navigation & Layout', label: 'NavigationMenu', href: '?path=/docs/navigation-layout-navigationmenu--docs' },
   { title: 'Navigation & Layout/Tabs & Pagination', category: 'Navigation & Layout', label: 'Tabs & Pagination', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
   { title: 'Navigation & Layout/Collapsible', category: 'Navigation & Layout', label: 'Collapsible', href: '?path=/docs/navigation-layout-collapsible--docs' },
   { title: 'Navigation & Layout/AspectRatio', category: 'Navigation & Layout', label: 'AspectRatio', href: '?path=/docs/navigation-layout-aspectratio--docs' },
@@ -694,6 +695,27 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { name: '--ui-color-surface-subtle', kind: 'color', role: 'Keycap background' },
       { name: '--ui-color-border-strong', kind: 'color', role: 'Keycap edge & scrollbar thumb' },
       { name: '--ui-radius-sm', kind: 'radius', role: 'Keycap corner radius' },
+    ],
+  },
+
+  'Navigation & Layout/NavigationMenu': {
+    packageName: '@chenho1998/ui',
+    since: 'v0.5',
+    sourcePath: 'packages/ui/src/navigation/NavigationMenu.tsx',
+    cssPath: 'packages/ui/src/navigation/more.css',
+    imports: ['NavigationMenu'],
+    summary: 'A site header with sections that open panels of links on hover or click, built on Radix Navigation Menu; links take an icon and a description, and work with router links through asChild.',
+    keyboard: [
+      { keys: ['Tab'], action: 'Move between sections and into an open panel' },
+      { keys: ['ArrowLeft', 'ArrowRight'], action: 'Move between sections (reversed in right-to-left text)' },
+      { keys: ['Enter', 'Space'], action: 'Open or close the focused section' },
+      { keys: ['Escape'], action: 'Close the panel and return focus to its section' },
+    ],
+    tokens: [
+      { name: '--ui-color-surface-overlay', kind: 'color', role: 'Panel background' },
+      { name: '--ui-color-surface-muted', kind: 'color', role: 'Hovered or open section' },
+      { name: '--ui-color-accent-subtle', kind: 'color', role: 'Hovered link in a panel' },
+      { name: '--ui-color-accent-text', kind: 'color', role: 'Current page' },
     ],
   },
 

@@ -38,6 +38,13 @@ export * from './data';
 // More components: navigation, inputs, overlays and utilities, data display, pickers
 export { Sidebar, useSidebar, type SidebarProps, type SidebarItemProps, type SidebarGroupProps, type SidebarSubmenuProps } from './navigation/Sidebar';
 export { Stepper, type StepperProps, type StepperStep } from './navigation/Stepper';
+export {
+  NavigationMenu,
+  type NavigationMenuProps,
+  type NavigationMenuContentProps,
+  type NavigationMenuLinkProps,
+  type NavigationMenuPanelProps,
+} from './navigation/NavigationMenu';
 export { ContextMenu, Menubar } from './overlays/menus';
 export { CommandPalette, HoverCard, Kbd, ScrollArea, type CommandItem, type CommandPaletteProps, type ScrollAreaProps } from './overlays/more';
 export {

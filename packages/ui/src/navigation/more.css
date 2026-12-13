@@ -115,3 +115,49 @@ button.ui-stepper__button:focus-visible { outline: var(--ui-focus-ring-width) so
 }
 .ui-menubar__trigger:is(:hover, [data-highlighted], [data-state='open']) { background: var(--ui-color-surface-muted); }
 .ui-menubar__trigger:focus-visible { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: 1px; }
+
+/* NavigationMenu: panels open under their own item (no shared viewport), so they line up with the trigger. */
+.ui-navigation-menu { position: relative; display: flex; }
+.ui-navigation-menu__list { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ui-navigation-menu__item { position: relative; }
+.ui-navigation-menu__trigger,
+.ui-navigation-menu__list > .ui-navigation-menu__item > .ui-navigation-menu__link {
+  display: inline-flex; align-items: center; gap: var(--ui-space-1);
+  height: 36px; padding-inline: var(--ui-space-3); border: 0; border-radius: var(--ui-radius-md);
+  background: transparent; color: var(--ui-color-text-primary);
+  font: inherit; font-size: var(--ui-text-sm); font-weight: var(--ui-font-weight-medium);
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.ui-navigation-menu__trigger:is(:hover, [data-state='open']),
+.ui-navigation-menu__list > .ui-navigation-menu__item > .ui-navigation-menu__link:hover { background: var(--ui-color-surface-muted); }
+.ui-navigation-menu__list > .ui-navigation-menu__item > .ui-navigation-menu__link[data-active] { color: var(--ui-color-accent-text); }
+.ui-navigation-menu__chevron { color: var(--ui-color-text-secondary); transition: transform var(--ui-duration-fast) var(--ui-easing-standard); }
+.ui-navigation-menu__trigger[data-state='open'] .ui-navigation-menu__chevron { transform: rotate(180deg); }
+.ui-navigation-menu__trigger:focus-visible,
+.ui-navigation-menu__link:focus-visible { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: 1px; }
+.ui-navigation-menu__content {
+  position: absolute; inset-block-start: calc(100% + 6px); inset-inline-start: 0;
+  width: max-content; max-width: calc(100vw - var(--ui-space-8));
+  padding: var(--ui-space-2);
+  transform-origin: top left;
+}
+.ui-navigation-menu__content[data-align='center'] { inset-inline-start: 50%; translate: -50% 0; transform-origin: top center; }
+.ui-navigation-menu__content[data-align='end'] { inset-inline: auto 0; transform-origin: top right; }
+.ui-navigation-menu[dir='rtl'] .ui-navigation-menu__content[data-align='center'] { translate: 50% 0; }
+.ui-navigation-menu[dir='rtl'] .ui-navigation-menu__content[data-align='start'] { transform-origin: top right; }
+.ui-navigation-menu[dir='rtl'] .ui-navigation-menu__content[data-align='end'] { transform-origin: top left; }
+.ui-navigation-menu__panel {
+  display: grid; grid-template-columns: repeat(var(--_columns, 1), minmax(0, 15rem)); gap: var(--ui-space-1);
+  margin: 0; padding: 0; list-style: none;
+}
+.ui-navigation-menu__panel .ui-navigation-menu__link {
+  display: block; height: 100%; padding: var(--ui-space-2) var(--ui-space-3); border-radius: var(--ui-radius-sm);
+  color: var(--ui-color-text-primary); font-size: var(--ui-text-sm); font-weight: var(--ui-font-weight-medium);
+  line-height: var(--ui-leading-sm); text-decoration: none;
+}
+.ui-navigation-menu__panel .ui-navigation-menu__link:is(:hover, :focus-visible) { background: var(--ui-color-accent-subtle); color: var(--ui-color-accent-text); }
+.ui-navigation-menu__panel .ui-navigation-menu__link[data-active] { color: var(--ui-color-accent-text); }
+.ui-navigation-menu__link[data-rich] { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--ui-space-3); align-items: start; }
+.ui-navigation-menu__link[data-rich='text'] { grid-template-columns: 1fr; }
+.ui-navigation-menu__link-icon { grid-row: span 2; display: inline-flex; padding-top: 2px; color: var(--ui-color-text-secondary); }
+.ui-navigation-menu__link-description { font-weight: var(--ui-font-weight-regular); font-size: var(--ui-text-xs); line-height: var(--ui-leading-xs); color: var(--ui-color-text-secondary); }

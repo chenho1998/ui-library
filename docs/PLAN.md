@@ -72,8 +72,15 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
       empty submit focused "Workspace name" and showed 5 errors, "acme" showed the async error, a valid submit set
       `aria-busy` and showed the success toast, no console errors. Form + useForm + TextField is 2.9 KB gzip (budget
       4 KB). Checkbox and Switch gained an `error` prop for this.
-- [ ] **11. `NavigationMenu`:** a top navigation bar with dropdown panels (Radix Navigation Menu), keyboard and
+- [x] **11. `NavigationMenu`:** a top navigation bar with dropdown panels (Radix Navigation Menu), keyboard and
       screen-reader support, themed like the other menus.
+      **Verified:** 5 tests (labelled `nav`, panel buttons with `aria-expanded`, `aria-current` on the active link,
+      Escape closes and returns focus, arrow keys reversed under `dir="rtl"`, `align="end"`, router links through
+      `asChild` keep the icon and description, axe open and closed). In a browser: hover and Enter open a panel, Tab
+      enters it, Escape closes it back on its trigger, ArrowRight moves to the next section, an `align="end"` panel's
+      right edge meets its item's, a router link click marks the new page current; no console errors. Panels use the
+      menu surface, so the theme coverage test checks them under all 7 themes (passes). 13.2 KB gzip on its own
+      (budget 14 KB); the whole library grew 96.9 → 100.3 KB, so that budget is now 101 KB.
 - [ ] **12. Charts (`@chenho1998/ui/charts`):** `LineChart`, `AreaChart`, `BarChart` and `DonutChart` in SVG, with
       axes, grid lines, legend, keyboard-reachable tooltips, a screen-reader data table, and colours from tokens.
 - [ ] **13. DataTable upgrades:** column visibility menu, column resizing, sticky header and pinned first column,

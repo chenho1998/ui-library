@@ -11,10 +11,12 @@ const budgets = [
   { name: 'Dialog, including its primitive', imports: 'Dialog', kb: 15 },
   { name: 'Typical page: Button, TextField, Dialog', imports: 'Button, TextField, Dialog, ThemeProvider', kb: 30 },
   { name: 'Form with useForm and TextField', imports: 'Form, useForm, TextField', kb: 4 },
+  { name: 'NavigationMenu, including its primitive', imports: 'NavigationMenu', kb: 14 },
   // Raised from 70 KB in v0.2 and 90 KB in v0.4 as the suite grew to 60 components; single imports are unaffected.
   // v0.5 raises it only by what the main entry measurably grew: 94.5 → 96.9 KB for Toggle, AspectRatio, hooks,
-  // 12 icons and Form. Big optional features ship from their own entry points (e.g. @chenho1998/ui/charts) instead.
-  { name: 'Everything', imports: '*', kb: 98 },
+  // 12 icons and Form, then → 100.3 KB for NavigationMenu (most of it the Radix primitive). Big optional features
+  // ship from their own entry points (e.g. @chenho1998/ui/charts) instead.
+  { name: 'Everything', imports: '*', kb: 101 },
 ];
 
 let failed = false;

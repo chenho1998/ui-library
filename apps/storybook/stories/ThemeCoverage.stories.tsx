@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Accordion, Alert, Avatar, Badge, Banner, Button, Card, Checkbox, CodeBlock, Collapsible, Combobox, DatePicker, Fieldset,
-  FileUpload, Grid, Heading, Kbd, Menubar, NumberField, Pagination, PasswordField, PinInput, Progress, Radio, RadioGroup,
+  FileUpload, Grid, Heading, Kbd, Menubar, NavigationMenu, NumberField, Pagination, PasswordField, PinInput, Progress, Radio, RadioGroup,
   SegmentedControl, Select, Sidebar, Slider, Stack, Stepper, Switch, Table, Tabs, Tag, TagInput, Text, Textarea, TextField,
   TimePicker, Toggle, ToggleGroup, HomeIcon, InboxIcon,
 } from '@chenho1998/ui';
@@ -156,6 +156,27 @@ export const Coverage: Story = {
           </Tabs>
           <Pagination defaultPage={2} pageCount={5} />
           <Stepper steps={steps} current={1} aria-label="Stepper" />
+        </Section>
+
+        <Section title="NavigationMenu (open)">
+          <div style={{ height: 220 }}>
+            <NavigationMenu aria-label="Site" defaultValue="product">
+              <NavigationMenu.List>
+                <NavigationMenu.Item value="product">
+                  <NavigationMenu.Trigger>Product</NavigationMenu.Trigger>
+                  <NavigationMenu.Content>
+                    <NavigationMenu.Panel>
+                      <NavigationMenu.Link href="#" icon={<HomeIcon />} description="Dashboards and reports">Analytics</NavigationMenu.Link>
+                      <NavigationMenu.Link href="#" icon={<InboxIcon />} description="Alerts by email">Alerts</NavigationMenu.Link>
+                    </NavigationMenu.Panel>
+                  </NavigationMenu.Content>
+                </NavigationMenu.Item>
+                <NavigationMenu.Item>
+                  <NavigationMenu.Link href="#" active>Pricing</NavigationMenu.Link>
+                </NavigationMenu.Item>
+              </NavigationMenu.List>
+            </NavigationMenu>
+          </div>
         </Section>
 
         <Section title="Sidebar">

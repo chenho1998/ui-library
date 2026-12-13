@@ -148,6 +148,8 @@ export const useLocale = () => {
 };
 /** Internal hook returning only caller-supplied locale overrides, so single-component bundles omit unused defaults. */
 export const useLocaleOverrides = () => React.useContext(ThemeContext).localeOverrides;
+/** Internal hook returning the writing direction, for primitives whose arrow keys follow it. */
+export const useDirection = () => React.useContext(ThemeContext).dir;
 /** Container that overlays portal into, so they inherit the theme's CSS variables. */
 export const usePortalContainer = () => React.useContext(ThemeContext).portalContainer ?? undefined;
 
