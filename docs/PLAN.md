@@ -124,7 +124,19 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
 
 ## Phase 5: Medium additions
 
-- [ ] **14. `CheckboxCard` and `RadioCard`:** large selectable cards for plans and settings.
+- [x] **14. `CheckboxCard` and `RadioCard`:** large selectable cards for plans and settings.
+      **Verified:** `CheckboxCard` (alone, or in `CheckboxCardGroup`, which keeps a list of values) and `RadioCard` in
+      `RadioCardGroup`. Each card is a `<label>` around a real Radix checkbox or radio, so a click anywhere on it
+      toggles; the title alone names the control and the price (`meta`) and description are its description; `icon`,
+      extra content, `columns`, and `indicator` start, end or none. 7 tests (click anywhere, accessible name and
+      description, values added and removed and submitted with the form, group disabled and error, controlled,
+      columns, arrow keys reversed in RTL and skipping a disabled card, axe). In a browser, light and dark, LTR and RTL,
+      and under brutalist and neon: clicking a description selects, arrow keys move and select, the focus ring sits on
+      the card rather than the hidden-away control, a disabled card ignores clicks and is dimmed, `indicator="end"`
+      and `"none"` place or hide the control, the price sits at the title's inline end; no console errors. Radix
+      selects a radio only when a key is held for a moment, as real keys are; an instant synthetic key press moves
+      focus without selecting, the same as the existing `RadioGroup`. Cards are on the theme coverage page, which now
+      also checks that themes restyle them and their checked state. Everything budget 104 KB (103.3 measured).
 - [ ] **15. `SortableList`:** drag to reorder, with a keyboard alternative (Space to pick up, arrows to move, Space
       to drop, Escape to cancel) and screen-reader announcements.
 - [ ] **16. `Editable`:** inline text that turns into an input; Enter saves, Escape cancels.

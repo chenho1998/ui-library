@@ -20,7 +20,7 @@ const CONTROLS = [
 ];
 const SURFACES = [
   '.ui-card', '.ui-alert', '.ui-banner', '.ui-collapsible', ".ui-fieldset[data-variant='card']", '.ui-table-wrap', '.ui-codeblock',
-  '.ui-navigation-menu__content',
+  '.ui-navigation-menu__content', '.ui-choice-card',
 ];
 /** Smaller bordered parts: their border uses the theme ink (side: which border to read). */
 const INKED: Array<{ selector: string; side: 'top' | 'inline-end' }> = [
@@ -36,7 +36,7 @@ const INKED: Array<{ selector: string; side: 'top' | 'inline-end' }> = [
 const CHANGED = [
   ...CONTROLS, ...SURFACES, ...INKED.map((i) => i.selector),
   '.ui-checkbox', '.ui-radio', '.ui-slider__thumb', '.ui-switch', '.ui-avatar', '.ui-badge', '.ui-tag',
-  ".ui-segmented__item[data-state='on']", ".ui-toggle[data-state='on']",
+  ".ui-segmented__item[data-state='on']", ".ui-toggle[data-state='on']", ".ui-choice-card:has(> [data-state='checked'])",
 ];
 /** Must not keep the default soft shadow (their shadow must differ from the un-themed one). */
 const SHADOW_CHANGED = ['.ui-checkbox', '.ui-radio', '.ui-slider__thumb', '.ui-pin__box'];

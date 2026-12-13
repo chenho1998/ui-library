@@ -167,3 +167,33 @@
 .ui-password[data-score='4'] .ui-password__bar[data-filled] { background: var(--ui-color-success); }
 .ui-password__label { margin: 0; font-size: var(--ui-text-xs); color: var(--ui-color-text-secondary); }
 .ui-combobox__create-text { display: inline-flex; align-items: center; gap: var(--ui-space-1); color: var(--ui-color-accent-text); font-weight: var(--ui-font-weight-medium); }
+
+/* CheckboxCard and RadioCard: the whole card is the label of the control inside it */
+.ui-choice-card-group { display: grid; gap: var(--ui-space-2); }
+.ui-choice-card-group__items {
+  display: grid; gap: var(--ui-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ui-choice-card-min, 14rem)), 1fr));
+}
+.ui-choice-card-group__items[data-columns] { grid-template-columns: repeat(var(--_columns), minmax(0, 1fr)); }
+.ui-choice-card {
+  position: relative; display: flex; gap: var(--ui-space-3); align-items: flex-start;
+  padding: var(--ui-space-4); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-lg);
+  background: var(--ui-color-surface-raised); cursor: pointer; user-select: none;
+  transition: border-color var(--ui-duration-fast) var(--ui-easing-standard), background-color var(--ui-duration-fast) var(--ui-easing-standard);
+}
+.ui-choice-card:hover { border-color: var(--ui-color-border-strong); }
+.ui-choice-card:has(> [data-state='checked']) { border-color: var(--ui-color-accent); background: var(--ui-color-accent-subtle); box-shadow: inset 0 0 0 1px var(--ui-color-accent); }
+.ui-choice-card:has(> [aria-invalid='true']) { border-color: var(--ui-color-danger); }
+.ui-choice-card:has(> :focus-visible) { outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: var(--ui-focus-ring-offset); }
+.ui-choice-card > .ui-choice-card__control:focus-visible { outline: none; }
+.ui-choice-card:has(> :disabled) { opacity: 0.55; cursor: not-allowed; }
+.ui-choice-card[data-indicator='end'] > .ui-choice-card__control { order: 1; }
+.ui-choice-card[data-indicator='none'] > .ui-choice-card__control { position: absolute; opacity: 0; pointer-events: none; }
+.ui-choice-card__icon { display: flex; padding-block: 2px; color: var(--ui-color-text-secondary); }
+.ui-choice-card:has(> [data-state='checked']) .ui-choice-card__icon { color: var(--ui-color-accent-text); }
+.ui-choice-card__body { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.ui-choice-card__header { display: flex; gap: var(--ui-space-2); align-items: baseline; justify-content: space-between; }
+.ui-choice-card__label { font-size: var(--ui-text-md); font-weight: var(--ui-font-weight-medium); line-height: var(--ui-leading-md); }
+.ui-choice-card__meta { color: var(--ui-color-text-secondary); font-size: var(--ui-text-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-choice-card__description { color: var(--ui-color-text-secondary); font-size: var(--ui-text-sm); line-height: var(--ui-leading-sm); }
+.ui-choice-card__content { margin-top: var(--ui-space-2); font-size: var(--ui-text-sm); line-height: var(--ui-leading-sm); }

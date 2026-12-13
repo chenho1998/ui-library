@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  Accordion, Alert, Avatar, Badge, Banner, Button, Card, Checkbox, CodeBlock, Collapsible, Combobox, DatePicker, Fieldset,
-  FileUpload, Grid, Heading, Kbd, Menubar, NavigationMenu, NumberField, Pagination, PasswordField, PinInput, Progress, Radio, RadioGroup,
+  Accordion, Alert, Avatar, Badge, Banner, Button, Card, Checkbox, CheckboxCard, CodeBlock, Collapsible, Combobox, DatePicker, Fieldset,
+  FileUpload, Grid, Heading, Kbd, Menubar, NavigationMenu, NumberField, Pagination, PasswordField, PinInput, Progress, Radio, RadioCardGroup, RadioGroup,
   SegmentedControl, Select, Sidebar, Slider, Stack, Stepper, Switch, Table, Tabs, Tag, TagInput, Text, Textarea, TextField,
   TimePicker, Toggle, ToggleGroup, HomeIcon, InboxIcon,
 } from '@chenho1998/ui';
@@ -82,6 +82,11 @@ export const Coverage: Story = {
             <Radio value="a" label="Monthly" />
             <Radio value="b" label="Yearly" />
           </RadioGroup>
+          <RadioCardGroup label="Radio cards" defaultValue="team" columns={2}>
+            <RadioCardGroup.Item value="free" label="Free" meta="$0" description="Radio card" />
+            <RadioCardGroup.Item value="team" label="Team" meta="$12" description="Checked radio card" />
+          </RadioCardGroup>
+          <CheckboxCard label="Checkbox card" description="A card that is one checkbox." />
           <Switch label="Switch" defaultChecked />
           <Slider label="Slider" defaultValue={[40]} />
           <Stack direction="row" gap={2} wrap>

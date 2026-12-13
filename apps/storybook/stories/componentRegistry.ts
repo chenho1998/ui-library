@@ -67,6 +67,7 @@ const NAV_ORDER: NavEntry[] = [
   { title: 'Inputs & Actions/FileUpload', category: 'Inputs & Actions', label: 'FileUpload', href: '?path=/docs/inputs-actions-fileupload--docs' },
   { title: 'Inputs & Actions/PinInput', category: 'Inputs & Actions', label: 'PinInput', href: '?path=/docs/inputs-actions-pininput--docs' },
   { title: 'Inputs & Actions/Rating', category: 'Inputs & Actions', label: 'Rating', href: '?path=/docs/inputs-actions-rating--docs' },
+  { title: 'Inputs & Actions/CheckboxCard & RadioCard', category: 'Inputs & Actions', label: 'CheckboxCard & RadioCard', href: '?path=/docs/inputs-actions-checkboxcard-radiocard--docs' },
   { title: 'Inputs & Actions/SegmentedControl', category: 'Inputs & Actions', label: 'SegmentedControl', href: '?path=/docs/inputs-actions-segmentedcontrol--docs' },
   { title: 'Data Display/DataTable', category: 'Data Display', label: 'DataTable', href: '?path=/docs/data-display-datatable--docs' },
   { title: 'Data Display/Charts', category: 'Data Display', label: 'Charts', href: '?path=/docs/data-display-charts--docs' },
@@ -285,6 +286,27 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
       { name: '--ui-color-border-input', kind: 'color', role: 'Cell outline' },
       { name: '--ui-color-focus-ring', kind: 'color', role: 'Active digit focus ring' },
       { name: '--ui-radius-md', kind: 'radius', role: 'Cell corner radius' },
+    ],
+  },
+
+  'Inputs & Actions/CheckboxCard & RadioCard': {
+    packageName: '@chenho1998/ui',
+    since: 'v0.5',
+    sourcePath: 'packages/ui/src/forms/ChoiceCard.tsx',
+    cssPath: 'packages/ui/src/forms/more.css',
+    imports: ['CheckboxCard', 'CheckboxCardGroup', 'RadioCard', 'RadioCardGroup'],
+    summary: 'Large selectable cards for plans and settings: the whole card is the label of a real checkbox or radio, named by its title, with the price and description read after it.',
+    keyboard: [
+      { keys: ['Tab'], action: 'Move to a checkbox card, or into a radio card group' },
+      { keys: ['Space'], action: 'Check or uncheck the focused checkbox card' },
+      { keys: ['←', '→', '↑', '↓'], action: 'In a radio card group, move to and select the next card (left and right reversed in RTL)' },
+    ],
+    tokens: [
+      { name: '--ui-color-accent', kind: 'color', role: 'Checked card border and ring' },
+      { name: '--ui-color-accent-subtle', kind: 'color', role: 'Checked card tint' },
+      { name: '--ui-color-border', kind: 'color', role: 'Card border' },
+      { name: '--ui-radius-lg', kind: 'radius', role: 'Card corner radius' },
+      { name: '--ui-choice-card-min', kind: 'size', role: 'Narrowest card before the grid wraps (default 14rem)' },
     ],
   },
 
