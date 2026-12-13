@@ -6,7 +6,7 @@ import { Editable } from '../src';
 import { axeViolations, renderUI } from './utils';
 
 const preview = () => screen.getByRole('button', { name: /^Project name/ });
-const field = () => screen.getByRole('textbox', { name: 'Project name' });
+const field = () => screen.getByRole<HTMLInputElement>('textbox', { name: 'Project name' });
 
 describe('Editable', () => {
   it('opens on click with the text selected, saves on Enter, and returns focus to the preview', async () => {
