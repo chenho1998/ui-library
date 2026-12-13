@@ -180,8 +180,17 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
 
 ## Phase 6: Accessibility
 
-- [ ] **18. Screen-reader test scripts.** `docs/SCREEN_READER_TESTING.md` lists what to check per component with
+- [x] **18. Screen-reader test scripts.** `docs/SCREEN_READER_TESTING.md` lists what to check per component with
       NVDA, JAWS, VoiceOver and TalkBack. Running the passes is a manual job for the team **(you)**.
+      **Verified:** 120 checks with unique IDs, grouped by Storybook page; a script checks that every component page
+      and every exported component is covered (layout primitives, Select's parts and ThemeProvider aside) and that
+      every cross-reference points at a check. The names, counts and phrases it tells testers to listen for were read
+      from the code and the stories, not guessed (for example "Picked up Review onboarding designs. Position 2 of 5.",
+      "Digit 1 of 4", "Details for …"). It sets out which screen reader and browser pairs make a full pass, the keys for
+      each, browse versus focus mode, and a results log. Checks marked **high risk** are the ones the code suggests may
+      fail: custom arrow-key widgets in NVDA and JAWS browse mode (chart, resize handles, SortableList), and
+      SortableList on touch screen readers, whose handle reacts to key presses but not to a screen reader's click or
+      double-tap. Those need a real screen reader to settle, so they are written as checks rather than changed blind.
 
 ## Phase 7: Wrap-up
 
