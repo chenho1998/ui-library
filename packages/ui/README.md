@@ -1,6 +1,6 @@
 # @chenho1998/ui
 
-A themeable, accessible React component library: 63 components built on design tokens, with Radix UI handling complex
+A themeable, accessible React component library: 102 components built on design tokens, with Radix UI handling complex
 overlay, focus, keyboard and ARIA behaviour. Ships 8 themes, light and dark colour schemes, density scaling and RTL.
 
 **[Live Storybook](https://chenho1998.github.io/ui-library/)** ·

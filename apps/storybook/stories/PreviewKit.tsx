@@ -5,7 +5,11 @@ import {
   SettingsIcon, Sparkline, Stack, Stat, SunIcon, Switch, TagInput, Text, TextField, ThemeProvider, toast,
   type ColorScheme,
 } from '@chenho1998/ui';
+import * as UI from '@chenho1998/ui';
+import * as Charts from '@chenho1998/ui/charts';
+import * as Icons from '@chenho1998/icons';
 import { navigateTop, useDocsGlobals } from './DocsChrome';
+import { CURRENT_VERSION } from './componentRegistry';
 import { resolveStorybookTheme } from './themeConfig';
 
 function CodeGlyph() {
@@ -310,18 +314,25 @@ interface DirectoryCategory {
   items: DirectoryItem[];
 }
 
+/** React components the packages export (layout primitives and Select's parts included; ThemeProvider and icons not). */
+const isComponent = ([name, value]: [string, unknown]) =>
+  /^[A-Z]/.test(name) && !name.endsWith('Icon') && name !== 'ThemeProvider' &&
+  (typeof value === 'function' || (typeof value === 'object' && value !== null && '$$typeof' in value));
+const COMPONENT_COUNT = Object.entries(UI).filter(isComponent).length + Object.entries(Charts).filter(isComponent).length;
+const ICON_COUNT = Object.keys(Icons).filter((name) => name.endsWith('Icon') && name !== 'createIcon').length;
+
 const DIRECTORY: DirectoryCategory[] = [
   {
     id: 'Foundations',
     title: 'Foundations & Theming',
-    summary: 'OKLCH colour scales, 44 WCAG contrast checks, 8 themes, density scaling, 17 font stacks and 40 SVG icons.',
+    summary: `OKLCH colour scales, 48 WCAG contrast checks, 8 themes, density scaling, 17 font stacks and ${ICON_COUNT} SVG icons.`,
     items: [
       { name: 'Design tokens', href: '?path=/docs/foundations-design-tokens--docs' },
       { name: 'ThemeProvider', href: '?path=/story/getting-started-themes--gallery' },
       { name: 'createTheme', href: '?path=/story/getting-started-themes--gallery' },
       { name: 'withFont', href: '?path=/docs/foundations-design-tokens--docs' },
-      { name: 'withScaling', href: '?path=/story/getting-started-themes--gallery', isNew: true },
-      { name: 'Icons (40)', href: '?path=/docs/foundations-icons--docs' },
+      { name: 'withScaling', href: '?path=/story/getting-started-themes--gallery' },
+      { name: `Icons (${ICON_COUNT})`, href: '?path=/docs/foundations-icons--docs' },
     ],
   },
   {
@@ -331,16 +342,17 @@ const DIRECTORY: DirectoryCategory[] = [
     items: [
       { name: 'Button', href: '?path=/docs/inputs-actions-button--docs' },
       { name: 'IconButton', href: '?path=/docs/inputs-actions-button--docs' },
-      { name: 'CopyButton', href: '?path=/docs/inputs-actions-button--docs', isNew: true },
-      { name: 'SplitButton', href: '?path=/docs/inputs-actions-button--docs', isNew: true },
+      { name: 'Toggle', href: '?path=/docs/inputs-actions-button--docs', isNew: true },
+      { name: 'CopyButton', href: '?path=/docs/inputs-actions-button--docs' },
+      { name: 'SplitButton', href: '?path=/docs/inputs-actions-button--docs' },
       { name: 'ButtonGroup', href: '?path=/docs/inputs-actions-button--docs' },
       { name: 'Link', href: '?path=/docs/inputs-actions-button--docs' },
       { name: 'Field', href: '?path=/docs/inputs-actions-text-forms--docs' },
-      { name: 'Fieldset', href: '?path=/docs/inputs-actions-text-forms--docs', isNew: true },
+      { name: 'Fieldset', href: '?path=/docs/inputs-actions-text-forms--docs' },
       { name: 'TextField', href: '?path=/docs/inputs-actions-text-forms--docs' },
-      { name: 'PasswordField', href: '?path=/docs/inputs-actions-text-forms--docs', isNew: true },
+      { name: 'PasswordField', href: '?path=/docs/inputs-actions-text-forms--docs' },
       { name: 'Textarea', href: '?path=/docs/inputs-actions-text-forms--docs' },
-      { name: 'TagInput', href: '?path=/docs/inputs-actions-taginput--docs', isNew: true },
+      { name: 'TagInput', href: '?path=/docs/inputs-actions-taginput--docs' },
       { name: 'Select', href: '?path=/docs/inputs-actions-text-forms--docs' },
       { name: 'Combobox', href: '?path=/docs/inputs-actions-text-forms--docs' },
       { name: 'NumberField', href: '?path=/docs/inputs-actions-text-forms--docs' },
@@ -358,6 +370,10 @@ const DIRECTORY: DirectoryCategory[] = [
       { name: 'PinInput', href: '?path=/docs/inputs-actions-pininput--docs' },
       { name: 'FileUpload', href: '?path=/docs/inputs-actions-fileupload--docs' },
       { name: 'Rating', href: '?path=/docs/inputs-actions-rating--docs' },
+      { name: 'Form & useForm', href: '?path=/docs/inputs-actions-form--docs', isNew: true },
+      { name: 'CheckboxCard', href: '?path=/docs/inputs-actions-checkboxcard-radiocard--docs', isNew: true },
+      { name: 'RadioCard', href: '?path=/docs/inputs-actions-checkboxcard-radiocard--docs', isNew: true },
+      { name: 'Editable', href: '?path=/docs/inputs-actions-editable--docs', isNew: true },
     ],
   },
   {
@@ -366,16 +382,21 @@ const DIRECTORY: DirectoryCategory[] = [
     summary: 'Sortable data grids, syntax code blocks, carousels, name-coloured avatars, trees, stats and timelines.',
     items: [
       { name: 'DataTable', href: '?path=/docs/data-display-datatable--docs' },
-      { name: 'Sparkline', href: '?path=/docs/data-display-charts--docs', isNew: true },
-      { name: 'ProgressCircle', href: '?path=/docs/data-display-charts--docs', isNew: true },
-      { name: 'BarList', href: '?path=/docs/data-display-charts--docs', isNew: true },
-      { name: 'CodeBlock', href: '?path=/docs/data-display-codeblock--docs', isNew: true },
-      { name: 'Code', href: '?path=/docs/data-display-codeblock--docs', isNew: true },
+      { name: 'SortableList', href: '?path=/docs/data-display-sortablelist--docs', isNew: true },
+      { name: 'LineChart & AreaChart', href: '?path=/docs/data-display-linechart--docs', isNew: true },
+      { name: 'BarChart', href: '?path=/docs/data-display-barchart--docs', isNew: true },
+      { name: 'SegmentedBar', href: '?path=/docs/data-display-segmentedbar--docs', isNew: true },
+      { name: 'Sparkline', href: '?path=/docs/data-display-charts--docs' },
+      { name: 'ProgressCircle', href: '?path=/docs/data-display-charts--docs' },
+      { name: 'BarList', href: '?path=/docs/data-display-charts--docs' },
+      { name: 'CodeBlock', href: '?path=/docs/data-display-codeblock--docs' },
+      { name: 'Code', href: '?path=/docs/data-display-codeblock--docs' },
       { name: 'Carousel', href: '?path=/docs/data-display-carousel--docs' },
+      { name: 'Image', href: '?path=/docs/data-display-image--docs', isNew: true },
       { name: 'Table', href: '?path=/docs/data-display-tables-cards--docs' },
       { name: 'Card', href: '?path=/docs/data-display-tables-cards--docs' },
       { name: 'Avatar', href: '?path=/docs/data-display-tables-cards--docs' },
-      { name: 'AvatarGroup', href: '?path=/docs/data-display-tables-cards--docs', isNew: true },
+      { name: 'AvatarGroup', href: '?path=/docs/data-display-tables-cards--docs' },
       { name: 'Badge', href: '?path=/docs/data-display-tables-cards--docs' },
       { name: 'Tag', href: '?path=/docs/data-display-tables-cards--docs' },
       { name: 'Accordion', href: '?path=/docs/data-display-tables-cards--docs' },
@@ -395,7 +416,7 @@ const DIRECTORY: DirectoryCategory[] = [
       { name: 'Alert', href: '?path=/docs/feedback-alerts-toasts--docs' },
       { name: 'Toaster & toast()', href: '?path=/docs/feedback-alerts-toasts--docs' },
       { name: 'Progress', href: '?path=/docs/feedback-alerts-toasts--docs' },
-      { name: 'Meter', href: '?path=/docs/feedback-alerts-toasts--docs', isNew: true },
+      { name: 'Meter', href: '?path=/docs/feedback-alerts-toasts--docs' },
       { name: 'Spinner', href: '?path=/docs/feedback-alerts-toasts--docs' },
       { name: 'Skeleton', href: '?path=/docs/feedback-alerts-toasts--docs' },
     ],
@@ -410,13 +431,15 @@ const DIRECTORY: DirectoryCategory[] = [
       { name: 'Stepper', href: '?path=/docs/navigation-layout-stepper--docs' },
       { name: 'Menubar', href: '?path=/docs/navigation-layout-menus--docs' },
       { name: 'ContextMenu', href: '?path=/docs/navigation-layout-menus--docs' },
+      { name: 'NavigationMenu', href: '?path=/docs/navigation-layout-navigationmenu--docs', isNew: true },
       { name: 'Tabs', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
       { name: 'Breadcrumbs', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
       { name: 'Pagination', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
       { name: 'Collapsible', href: '?path=/docs/navigation-layout-collapsible--docs' },
+      { name: 'AspectRatio', href: '?path=/docs/navigation-layout-aspectratio--docs', isNew: true },
       { name: 'Box / Stack / Grid', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
       { name: 'Container / Divider', href: '?path=/docs/navigation-layout-tabs-pagination--docs' },
-      { name: 'Blockquote', href: '?path=/docs/data-display-tables-cards--docs', isNew: true },
+      { name: 'Blockquote', href: '?path=/docs/data-display-tables-cards--docs' },
     ],
   },
   {
@@ -434,10 +457,11 @@ const DIRECTORY: DirectoryCategory[] = [
       { name: 'HoverCard', href: '?path=/docs/overlays-utilities-hovercard--docs' },
       { name: 'Kbd', href: '?path=/docs/overlays-utilities-kbd-scrollarea--docs' },
       { name: 'ScrollArea', href: '?path=/docs/overlays-utilities-kbd-scrollarea--docs' },
+      { name: 'Hooks', href: '?path=/docs/overlays-utilities-hooks--docs', isNew: true },
       { name: 'App Shell Template', href: '?path=/story/templates-app-shell--dashboard' },
       { name: 'Settings Template', href: '?path=/story/templates-settings-page--settings-page' },
-      { name: 'Auth Template', href: '?path=/story/templates-authentication--authentication-flow', isNew: true },
-      { name: 'Pricing & Billing Template', href: '?path=/story/templates-pricing-billing--pricing-and-billing', isNew: true },
+      { name: 'Auth Template', href: '?path=/story/templates-authentication--authentication-flow' },
+      { name: 'Pricing & Billing Template', href: '?path=/story/templates-pricing-billing--pricing-and-billing' },
     ],
   },
 ];
@@ -453,13 +477,13 @@ const GUIDE_CARDS = [
   {
     title: 'Design Tokens',
     badge: 'OKLCH · 17 fonts',
-    desc: 'Inspect 44 contrast-checked semantic roles, palettes, font stacks, spacing, focus halos and shadows.',
+    desc: 'Inspect contrast-checked semantic roles (48 checks), palettes, font stacks, spacing, focus halos and shadows.',
     href: '?path=/docs/foundations-design-tokens--docs',
     icon: <ChartIcon size="sm" />,
   },
   {
     title: 'Icons Library',
-    badge: '40 icons',
+    badge: `${ICON_COUNT} icons`,
     desc: 'Search and copy tree-shakeable stroke icons from @chenho1998/icons or build custom icons with createIcon().',
     href: '?path=/docs/foundations-icons--docs',
     icon: <FolderIcon size="sm" />,
@@ -480,8 +504,8 @@ const GUIDE_CARDS = [
   },
   {
     title: 'Migration Guide',
-    badge: 'v0.4',
-    desc: 'Upgrading to v0.4 & v0.3: layered dark surfaces, field focus halos, density scaling and opt-out recipes.',
+    badge: 'v0.5',
+    desc: 'Upgrading to v0.5, v0.4 and v0.3: what changes, the new components, layered dark surfaces, focus halos and opt-out recipes.',
     href: '?path=/docs/getting-started-migration-guide--docs',
     icon: <ExternalLinkIcon size="sm" />,
   },
@@ -565,10 +589,10 @@ export function IntroLanding() {
           <Grid minChildWidth="320px" gap={6} stretch style={{ alignItems: 'center' }}>
             <Stack gap={4}>
               <Stack direction="row" gap={2} align="center" wrap>
-                <Badge tone="accent" variant="solid" style={{ height: 24, paddingInline: 10 }}>v0.4</Badge>
-                <Badge tone="neutral" variant="outline" style={{ height: 24, paddingInline: 11 }}>63 Components</Badge>
+                <Badge tone="accent" variant="solid" style={{ height: 24, paddingInline: 10 }}>{CURRENT_VERSION}</Badge>
+                <Badge tone="neutral" variant="outline" style={{ height: 24, paddingInline: 11 }}>{COMPONENT_COUNT} Components</Badge>
                 <Badge tone="neutral" variant="outline" style={{ height: 24, paddingInline: 11 }}>5 Locales · RTL</Badge>
-                <Badge tone="success" variant="subtle" style={{ height: 24, paddingInline: 11 }}>140 Tests · WCAG AA</Badge>
+                <Badge tone="success" variant="subtle" style={{ height: 24, paddingInline: 11 }}>axe-tested · WCAG AA</Badge>
               </Stack>
 
               <Stack gap={2}>
@@ -885,8 +909,8 @@ export function IntroLanding() {
                             <Badge tone="success">134 tests</Badge>
                           </Stack>
                         </Stack>
-                        <Alert tone="success" title="All 44 contrast checks passed">
-                          22 semantic pairs verified across light &amp; dark surfaces.
+                        <Alert tone="success" title="All 48 contrast checks passed">
+                          24 semantic pairs verified across light &amp; dark surfaces.
                         </Alert>
                         <CodeBlock surface="surface" language="tsx" title="Live snippet" code={studioSnippet} />
                       </Stack>
@@ -937,7 +961,7 @@ export function IntroLanding() {
                   Component directory
                 </Heading>
                 <Text size="sm" tone="secondary">
-                  Browse all 63 accessible components, theming utilities and full-page templates. Click any pill to open its interactive docs.
+                  Browse all {COMPONENT_COUNT} components, theming utilities and full-page templates. Click any pill to open its interactive docs.
                 </Text>
               </Stack>
               <div style={{ width: 260, maxWidth: '100%' }}>
@@ -945,7 +969,7 @@ export function IntroLanding() {
                   size="sm"
                   label="Filter components"
                   hideLabel
-                  placeholder="Filter 63 components…"
+                  placeholder={`Filter ${COMPONENT_COUNT} components…`}
                   value={dirQuery}
                   onChange={(e) => setDirQuery(e.target.value)}
                   startAdornment={<SearchIcon size="sm" />}

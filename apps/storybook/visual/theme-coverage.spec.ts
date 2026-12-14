@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { waitForFonts } from './fonts';
 import { linuxOnly } from './platform';
 
 linuxOnly();
@@ -54,7 +55,7 @@ for (const theme of themes) {
       waitUntil: 'networkidle',
     });
     await expect(page.locator('#storybook-root [data-ui-style]').first()).toBeVisible();
-    await page.evaluate(() => document.fonts.ready);
+    await waitForFonts(page);
 
     const problems = await page.evaluate(
       ({ controls, surfaces, inked, changed, shadowChanged }) => {

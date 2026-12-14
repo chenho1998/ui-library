@@ -137,7 +137,7 @@ export const componentRegistry: Record<string, ComponentDocMeta> = {
     since: 'v0.3',
     sourcePath: 'packages/icons/src/index.tsx',
     imports: ['SearchIcon', 'CheckIcon', 'PlusIcon', 'createIcon'],
-    summary: '40 tree-shakeable 24px stroke SVG icons in a zero-dependency standalone package, plus createIcon() for custom icons.',
+    summary: '52 tree-shakeable 24px stroke SVG icons in a zero-dependency standalone package, plus createIcon() for custom icons.',
     tokens: [
       { name: '--ui-icon-sm', kind: 'size', role: 'Small icon dimension (16px)' },
       { name: '--ui-icon-md', kind: 'size', role: 'Default medium icon dimension (20px)' },

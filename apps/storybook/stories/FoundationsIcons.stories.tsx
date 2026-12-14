@@ -10,7 +10,7 @@ const meta = {
     controls: { disable: true },
     docs: {
       description: {
-        component: '40 tree-shakeable SVG icons from `@chenho1998/icons` (also re-exported from `@chenho1998/ui`), plus `createIcon` for custom icons.',
+        component: '52 tree-shakeable SVG icons from `@chenho1998/icons` (also re-exported from `@chenho1998/ui`), plus `createIcon` for custom icons.',
       },
     },
   },

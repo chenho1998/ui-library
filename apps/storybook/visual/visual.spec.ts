@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { waitForFonts } from './fonts';
 import { linuxOnly } from './platform';
 
 linuxOnly();
@@ -58,7 +59,7 @@ for (const c of cases) {
       const root = page.locator('#storybook-root .ui-theme').first();
       await expect(root).toBeVisible();
     }
-    await page.evaluate(() => document.fonts.ready);
+    await waitForFonts(page);
 
     expect(errors, `Console/page errors in ${c.name}`).toEqual([]);
     await expect(page).toHaveScreenshot(`${c.name}.png`, { fullPage: true });

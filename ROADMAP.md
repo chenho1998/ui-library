@@ -5,10 +5,23 @@ link to the pull request.
 
 ## Upcoming
 
-The v0.5 work is planned item by item, with what "done" means for each, in [docs/PLAN.md](docs/PLAN.md):
-theme coverage for every component, Linux-only visual baselines, a `@chenho1998/ui/charts` entry point, the first npm
-release, and the components other libraries have that this one lacks (forms, charts, navigation menu, Toggle,
-AspectRatio, hooks, icons, DataTable upgrades, selectable cards, sortable lists, inline editing and images).
+The v0.5 work is planned item by item, with what "done" means for each and how each was checked, in
+[docs/PLAN.md](docs/PLAN.md). It is built on the `claude/vibrant-albattani-jpsyln` branch and waits for review: theme
+coverage for every component, Linux-only visual baselines, the `@chenho1998/ui/charts` entry point (LineChart,
+AreaChart, BarChart, SegmentedBar), and the components other libraries have that this one lacked (Form and `useForm`,
+NavigationMenu, Toggle, AspectRatio, four hooks, twelve icons, DataTable upgrades, CheckboxCard and RadioCard,
+SortableList, Editable and Image).
+
+Still to do after it merges:
+
+- **Publish 0.5.0 to npm** (plan item 5): add the `NPM_TOKEN` secret and the `ENABLE_RELEASE` variable, then merge the
+  "Version Packages" pull request the release job opens.
+- **Manual screen-reader passes** with [docs/SCREEN_READER_TESTING.md](docs/SCREEN_READER_TESTING.md), starting with the
+  checks marked high risk. If reordering a SortableList turns out impossible with a touch screen reader, add a
+  "Move up / Move down" alternative.
+- **Finish the locale packs**: translate the 41 to 43 strings each of `zh`, `ja`, `es` and `ar` still falls back to
+  English for, and have native speakers check them, screen-reader phrases especially.
+- **Chromatic**: add the `CHROMATIC_PROJECT_TOKEN` secret to turn on the job that is already in CI.
 
 ## Recently done
 

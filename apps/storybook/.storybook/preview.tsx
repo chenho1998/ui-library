@@ -102,15 +102,16 @@ const preview: Preview = {
       },
     },
     options: {
+      // Same order as NAV_ORDER in stories/componentRegistry.ts (the docs pages' own navigation); keep the two in step.
       storySort: {
         order: [
           'Getting Started', ['Introduction', 'Usage guidelines', 'Themes', 'Theme Builder', 'Migration guide'],
           'Foundations', ['Design tokens', 'Icons'],
-          'Inputs & Actions', ['Button', 'Text & Forms', 'TagInput', 'ColorPicker', 'Date & Time Pickers', 'FileUpload', 'PinInput', 'Rating', 'SegmentedControl'],
-          'Data Display', ['DataTable', 'Charts', 'CodeBlock', 'Carousel', 'Tables & Cards', 'DescriptionList', 'Stat', 'Timeline', 'TreeView'],
+          'Inputs & Actions', ['Button', 'Text & Forms', 'Form', 'TagInput', 'ColorPicker', 'Date & Time Pickers', 'FileUpload', 'PinInput', 'Rating', 'CheckboxCard & RadioCard', 'Editable', 'SegmentedControl'],
+          'Data Display', ['DataTable', 'SortableList', 'Charts', 'LineChart', 'BarChart', 'SegmentedBar', 'CodeBlock', 'Carousel', 'Image', 'Tables & Cards', 'DescriptionList', 'Stat', 'Timeline', 'TreeView'],
           'Feedback', ['Banner', 'Alerts & Toasts'],
-          'Navigation & Layout', ['Resizable', 'Sidebar', 'Stepper', 'Menus', 'Tabs & Pagination', 'Collapsible'],
-          'Overlays & Utilities', ['CommandPalette', 'Dialogs & Drawers', 'HoverCard', 'Kbd & ScrollArea'],
+          'Navigation & Layout', ['Resizable', 'Sidebar', 'Stepper', 'Menus', 'NavigationMenu', 'Tabs & Pagination', 'Collapsible', 'AspectRatio'],
+          'Overlays & Utilities', ['CommandPalette', 'Dialogs & Drawers', 'HoverCard', 'Kbd & ScrollArea', 'Hooks'],
           'Templates', ['App Shell', 'Settings Page', 'Authentication', 'Pricing & Billing'],
         ],
       },

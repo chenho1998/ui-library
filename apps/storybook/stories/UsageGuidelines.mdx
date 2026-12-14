@@ -94,8 +94,9 @@ Interactive components follow one consistent convention (powered by `useControll
 
 ## CSS cascade layers, modular bundles & Tailwind v4
 
-- **All-in-one bundle**: `@chenho1998/ui/styles.css` (16.8 KB gzip) includes tokens, all 63 components, and the 7 expressive themes (`editorialTheme`, `terminalTheme`, `animeTheme`, `pixelTheme`, `brutalistTheme`, `sketchTheme`, `neonTheme`) inside `@layer ui.reset, ui.tokens, ui.components`.
-- **Lean core bundle**: Import `@chenho1998/ui/core.css` (15.4 KB gzip) when your app only uses the default or `createTheme()` palettes, and load `@chenho1998/ui/expressive.css` only where needed.
+- **All-in-one bundle**: `@chenho1998/ui/styles.css` (19.1 KB gzip) includes tokens, every component, and the 7 expressive themes (`editorialTheme`, `terminalTheme`, `animeTheme`, `pixelTheme`, `brutalistTheme`, `sketchTheme`, `neonTheme`) inside `@layer ui.reset, ui.tokens, ui.components`.
+- **Lean core bundle**: Import `@chenho1998/ui/core.css` (17.4 KB gzip) when your app only uses the default or `createTheme()` palettes, and load `@chenho1998/ui/expressive.css` only where needed.
+- **Charts**: `LineChart`, `AreaChart`, `BarChart` and `SegmentedBar` come from `@chenho1998/ui/charts`; import `@chenho1998/ui/charts.css` (1.0 KB gzip) once, next to `styles.css` or `core.css`. Apps without charts load neither.
 - **Tailwind CSS v4 bridge**: Import `@chenho1998/tokens/tailwind.css` after `@chenho1998/ui/core.css` to expose every semantic token as native Tailwind utilities (`bg-ui-accent`, `text-ui-text-secondary`, `rounded-ui-md`, `shadow-ui-sm`).
 
 ## Internationalization (`LOCALES`) & RTL (`dir="rtl"`)

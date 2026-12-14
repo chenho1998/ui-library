@@ -6,8 +6,45 @@ import { DocFooterNav, GuideHeader } from './DocsChrome';
 <GuideHeader
   eyebrow="Getting Started"
   title="Migration guide"
-  description="Everything you need to upgrade cleanly to v0.4 — refined OKLCH surfaces & focus halos, modular CSS + Tailwind v4 preset, RTL & locale packs, and 12 new components."
+  description="What changes when you upgrade to v0.5 (new components, a charts entry point, themes that restyle everything) and to v0.4 (refined surfaces and focus halos, modular CSS, RTL and locale packs)."
 />
+
+## Upgrading to v0.5
+
+v0.5 adds components and removes no props. Three changes can show up in an existing app:
+
+<table>
+  <thead>
+    <tr>
+      <th style={{ width: '50%' }}>Change</th>
+      <th>What to do</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The built-in themes (<code>editorialTheme</code>, <code>terminalTheme</code>, <code>animeTheme</code>, <code>pixelTheme</code>, <code>brutalistTheme</code>, <code>sketchTheme</code>, <code>neonTheme</code>) now restyle every component. PinInput, SegmentedControl, ToggleGroup, Menubar, Collapsible, card Fieldsets, Kbd, the FileUpload drop zone, Sidebar edges and Stepper markers used to keep the default look under them; Checkbox, Radio and the Slider thumb now use the theme's shadow.</td>
+      <td>Nothing in code. If you keep screenshot tests of pages that use a built-in theme, update their baselines. Your own <code>createTheme(&#123; style &#125;)</code> themes get the same fixes.</td>
+    </tr>
+    <tr>
+      <td><a href="?path=/docs/inputs-actions-button--docs" target="_top"><code>CopyButton</code></a> shows "Copied" and calls <code>onCopy</code> only once the clipboard has accepted the text.</td>
+      <td>Nothing, unless your code relied on <code>onCopy</code> running when copying failed (for example on a page served over plain HTTP).</td>
+    </tr>
+    <tr>
+      <td>The undocumented <code>.ui-focusable</code> CSS class is gone.</td>
+      <td>Remove it from your markup. Focus rings are unchanged: every focusable element inside a theme still gets one.</td>
+    </tr>
+  </tbody>
+</table>
+
+### New in v0.5
+
+- **Charts in their own entry point**: <a href="?path=/docs/data-display-linechart--docs" target="_top"><code>LineChart</code></a> (and <code>AreaChart</code>), <a href="?path=/docs/data-display-barchart--docs" target="_top"><code>BarChart</code></a> and <a href="?path=/docs/data-display-segmentedbar--docs" target="_top"><code>SegmentedBar</code></a> come from <code>@chenho1998/ui/charts</code> with their own <code>@chenho1998/ui/charts.css</code>, so apps without charts never load them. Each reads its values with the arrow keys and can show them as a table. <code>Sparkline</code>, <code>ProgressCircle</code> and <code>BarList</code> stay in <code>@chenho1998/ui</code>.
+- **Forms**: <a href="?path=/docs/inputs-actions-form--docs" target="_top"><code>Form</code></a> and <code>useForm</code> (values, per-field or whole-form validation, sync or async, focus on the first error when submitting); <code>Checkbox</code> and <code>Switch</code> take an <code>error</code>.
+- **Inputs & Actions**: <a href="?path=/docs/inputs-actions-button--docs" target="_top"><code>Toggle</code></a>, <a href="?path=/docs/inputs-actions-checkboxcard-radiocard--docs" target="_top"><code>CheckboxCard</code></a> and <code>RadioCard</code> (with groups), and <a href="?path=/docs/inputs-actions-editable--docs" target="_top"><code>Editable</code></a> for text edited in place.
+- **Data Display**: <a href="?path=/docs/data-display-sortablelist--docs" target="_top"><code>SortableList</code></a> (drag or keyboard), <a href="?path=/docs/data-display-image--docs" target="_top"><code>Image</code></a> (skeleton while loading, fallback on failure), and a <a href="?path=/docs/data-display-datatable--docs" target="_top"><code>DataTable</code></a> column menu, resizable and pinned columns, expandable rows and virtualised rows.
+- **Navigation & Layout**: <a href="?path=/docs/navigation-layout-navigationmenu--docs" target="_top"><code>NavigationMenu</code></a> and <a href="?path=/docs/navigation-layout-aspectratio--docs" target="_top"><code>AspectRatio</code></a>.
+- **Utilities**: the <a href="?path=/docs/overlays-utilities-hooks--docs" target="_top"><code>hooks</code></a> <code>useDisclosure</code>, <code>useMediaQuery</code>, <code>useClipboard</code> and <code>useDebouncedValue</code>, and 12 new icons (52 in all).
+- **New locale strings** for the new components (for example <code>reorder</code>, <code>sortablePickedUp</code>, <code>edit</code>, <code>save</code>, <code>cancel</code>, <code>chartTable</code>). Every one has an English default. The built-in <code>zh</code>, <code>ja</code>, <code>es</code> and <code>ar</code> packs do not translate them yet (nor some v0.4 strings), so pass your own translations in <code>ThemeProvider</code>'s <code>locale</code> when you use those components in another language.
 
 ## Upgrading to v0.4
 

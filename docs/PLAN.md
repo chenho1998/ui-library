@@ -194,8 +194,27 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
 
 ## Phase 7: Wrap-up
 
-- [ ] **19. Docs and release notes:** README counts and measurements, Storybook docs pages and sidebar order,
+- [x] **19. Docs and release notes:** README counts and measurements, Storybook docs pages and sidebar order,
       changesets, and the roadmap.
+      **Verified:** README: 102 components (counted from the built packages), 52 icons, 229 tests, 25 visual cases, 48
+      contrast checks, and every size from `size.mjs` and the CSS build; the components table lists everything added
+      in this plan, and all of its Storybook links exist in the built index. The Introduction page now counts
+      components and icons from the packages and reads its version from `package.json`, so those numbers cannot go
+      stale; its directory gained the 16 new entries (106 links, none broken). Usage guidelines, the Icons and
+      Design tokens pages and the Themes gallery had old figures (63 components, 40 icons, 44 checks, CSS sizes):
+      fixed. The migration guide has an "Upgrading to v0.5" section (no props removed; three changes that can show up:
+      themes restyling more, CopyButton's `onCopy` timing, the removed `.ui-focusable` class), its 50 links checked.
+      Sidebar order now matches the docs navigation (checked against the built index). Changesets reviewed: one per
+      change, none breaking. Roadmap: what waits for review and what remains (publishing, the screen-reader passes,
+      locale packs, Chromatic).
+      **Found and fixed:** seven visual baselines were stale. Five were left behind by the Toggles story, the new icons
+      and the Themes gallery wording; two had been captured before the page's font loaded, because
+      `document.fonts.ready` only waits for faces already requested. Both specs now load every face the page's text
+      uses before the screenshot (`visual/fonts.ts`). The seven were regenerated and reviewed, and the 25 cases then
+      passed twice in a row unchanged.
+      **Found, not fixed (recorded in the README and roadmap):** the built-in `zh`, `ja`, `es` and `ar` locale packs
+      translate 33 to 35 of the 76 strings; the rest, most components since v0.4, fall back to English. Translations
+      need native speakers to check them.
 - [ ] **20. Final check of every item**, one by one, with the results recorded here.
 
 ## Not planned

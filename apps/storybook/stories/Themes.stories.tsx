@@ -102,7 +102,7 @@ export const Gallery: Story = {
           <Stack gap={1}>
             <Heading level={1} size="xl">One component library. Eight distinct personalities.</Heading>
             <Text size="sm" tone="secondary">
-              Same components, completely different vibes: every theme restyles all 63 components from a single <code>ThemeProvider</code> prop.
+              Same components, completely different vibes: every theme restyles every component from a single <code>ThemeProvider</code> prop.
               Switch the Scheme toolbar to compare light and dark modes.
             </Text>
           </Stack>

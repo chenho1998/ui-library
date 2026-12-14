@@ -142,7 +142,7 @@ export const Explorer: Story = {
         </Stack>
 
         <Stack direction="row" gap={2} align="center" wrap>
-          <Badge tone="success" size="sm">44 contrast checks verified</Badge>
+          <Badge tone="success" size="sm">48 contrast checks verified</Badge>
           <Badge tone="neutral" variant="outline" size="sm">Click any token to copy var(--ui-*)</Badge>
           <Text size="xs" tone="secondary">
             Switch the Scheme or Theme toolbar above to inspect live remapped values.
