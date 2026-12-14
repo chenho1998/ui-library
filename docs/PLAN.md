@@ -215,7 +215,37 @@ how it was checked. Items marked **(you)** need a repository owner and cannot be
       **Found, not fixed (recorded in the README and roadmap):** the built-in `zh`, `ja`, `es` and `ar` locale packs
       translate 33 to 35 of the 76 strings; the rest, most components since v0.4, fall back to English. Translations
       need native speakers to check them.
-- [ ] **20. Final check of every item**, one by one, with the results recorded here.
+- [x] **20. Final check of every item**, one by one, with the results recorded here.
+      **Verified** on `d11c795`. Whole repository: lint, typecheck (icons, ui, storybook and the tests), build, 48
+      contrast checks, 229 tests in 16 files, 11 of 11 size budgets, CSS budgets (core 17.4 of 17.5 KB, styles 19.1 of
+      19.5 KB, charts 1.0 of 2 KB), 25 of 25 visual cases. Every Storybook page (151, 46 of them docs pages) was
+      rendered in light/default/LTR, dark/brutalist/RTL and dark/neon/LTR: none rendered empty or logged an error
+      (the stories' deliberate 404s aside). Then item by item:
+      - **1.** The theme coverage spec passes under all 7 themes.
+      - **2.** The guard still works: with PinInput taken out of the theme's control list and Image out of its surface
+        list in the built CSS, the spec failed under all 7 themes and named both (".ui-pin__box: border width 1px,
+        TextField has 2px", ".ui-image: no shadow, Card has one"); with the CSS restored, all 25 cases pass.
+      - **3.** No `-darwin` snapshot is left (25 Linux baselines). With the platform faked as macOS, all 25 cases are
+        skipped. `visual-baselines.yml` runs on demand, only off `main`.
+      - **4.** `exports` lists `./charts` and `./charts.css`. No chart code or chart CSS is in `index.js`, `styles.css` or
+        `core.css`. `npm pack --dry-run` includes the four `charts.*` files.
+      - **5.** Not done; it needs a repository owner. The release job runs only on `main` with `ENABLE_RELEASE` set to
+        `true` and publishes with `NPM_TOKEN`; the changesets config publishes with public access.
+      - **6, 7, 9.** `Toggle` and `AspectRatio` are exported and unit-tested; 52 icons, excluding `createIcon`.
+      - **8.** All four hooks are exported. On the Hooks page the dialog opens and closes, and the search filters after
+        the debounce.
+      - **10.** On the Form page, an empty submit focuses the first field and shows 5 errors. "acme" shows the async
+        error. A valid submit sets `aria-busy` and shows the toast.
+      - **11.** Hover opens a panel under 4 themes, Enter opens it, Escape closes it with focus back on its trigger,
+        arrow keys move between sections (reversed in RTL), and `aria-current` is set.
+      - **12.** Hover and keyboard tooltips work, the live region reads the values, Escape hides the tooltip, the Table
+        button swaps in the table, and the bar and segment tooltips work.
+      - **13–17.** Each component's browser script was run in light/default/LTR and dark/brutalist/RTL, with no failures.
+        Every check passed in both: DataTable 27, CheckboxCard/RadioCard 16, SortableList 15, Editable 16 and Image 17.
+        Image also passed in dark/terminal/RTL and light/pixel/LTR.
+      - **18.** 120 checks, with no duplicate IDs and no broken cross-references. Every component page is covered.
+      - **19.** The sidebar matches the docs navigation. The README, Introduction and migration guide links resolve.
+        The Introduction shows 102 components and 52 icons.
 
 ## Not planned
 
